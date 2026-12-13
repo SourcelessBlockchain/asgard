@@ -14,7 +14,7 @@ This document supersedes earlier assumptions in this repo. Four things were wron
 
 | # | I built | The truth | Source |
 |---|---------|-----------|--------|
-| 1 | Single ledger | **Multi-ledger — one ledger per token** | `SourceLessNet-AMS/web/src/lib/ledgers/`: STRLedger, WSTRLedger, CCOSLedger, ARSSLedger, STARWLedger, STRUSDLedger, WNFTLedger, coordinated by LedgerManager |
+| 1 | Single ledger | **Multi-ledger — one ledger per token** | One ledger per token (STR, WSTR, CCOS, ARSS, STARW, STR_USD, WNFT), coordinated by one ledger manager |
 | 2 | Per-transaction fees | **No fees** | `SOURCELESS_OFFICIAL_SPEC.md` "ZERO FEES"; `FINAL_TOKENOMICS_SPECS.md` "Gas-Free System"; confirmed as the design rule |
 | 3 | Address alone is identity | **Every user must hold an allocated and proved STR.domain** | `STR_DOMAIN_PUBLIC_IDENTITY.md`, `STR_DOMAIN_FORMAT_SPEC.md`; confirmed as the only rule |
 | 4 | `strzk13<40hex>` addresses | **`zk13str_<40hex>_<4hex>`** | `STR_DOMAIN_PUBLIC_IDENTITY.md`: `zk13str_fe9cc876f250756e8ba51a109ac4070811262af9_551d` |
