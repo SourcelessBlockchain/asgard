@@ -213,10 +213,7 @@ the fork it was meant to heal.
 reorganised** (`finalityStatus` `src/core/blockchain.ts:16105`). The line that actually refuses a reorganisation is
 a second one, the **irreversible line**, and it rises only at a height where the node measured a
 quorum of **Valkyrie** attestations — a seated validator's signed judgement that a block is good
-(`irreversibleHeight` `src/core/blockchain.ts:14613`; fork choice reads it as `irreversible` `src/core/skuld.ts:1509`). On Asgard that quorum is 876 of 1,313
-seats and has never been reached, so the line is **-1** and protects no height; a branch forking below
-the depth line is judged by fork choice on its merits, and every node ranks branches in the same
-order, so they converge rather than refuse each other. Live `getStatus` on 2026-10-29 at height 17109
+(`irreversibleHeight` `src/core/blockchain.ts:14613`; fork choice reads it as `irreversible` `src/core/skuld.ts:1509`). Live `getStatus` on 2026-10-29 at height 17109
 answered `finalityBacking: { depthLine: 17098, irreversibleLine: -1, backed: false }`. **Read
 `finalityBacking.backed` before treating a payment as irreversible.** At the gaps measured above, the
 twelve-block depth itself took a median of about **14 minutes** after the block carrying a payment
@@ -374,11 +371,6 @@ for a smaller device.
 | **Codex** | This documentation, searchable: `node docs/site/codex.mjs --open`. |
 | **Observatory** | Everything running on your machine, on one page: `node deploy/local/observatory.mjs --open`. |
 
-A convention worth knowing because it runs through all of them: **an unmeasured value is reported
-as `unknown` with a reason, never zero-filled.** A metric that could not be measured is *omitted*
-from `/metrics` rather than exported as `0`, so absence is answerable by the same primitive as a
-dead process.
-
 ---
 
 ## 13. What is not finished
@@ -391,14 +383,7 @@ Stated here rather than left for you to discover.
   [MAINNET.md](MAINNET.md) §1.
 - **The ZK13 reference provider is a reference implementation.** Prover-chosen statement, no anonymity
   set, no nullifier ledger — and nothing on any path produces or verifies a proof from it. **Talos**
-  exists to keep it out of production. The ZK13 ring is a different construction: a block may carry a
-  ring attestation, and a node refuses a block with one that does not verify.
-- **Quorum gates nothing yet, on Asgard.** Valkyrie attestations are collected and the irreversible
-  line waits for a quorum that has never been reached, so no height is protected from a reorg (§6).
-- **Post-quantum is declared in more places than it is enforced.** The gap is measured in
-  PQ_ENFORCEMENT_GAP.
-- **Retention budgets are observed, not enforced** (§11).
-- **Several components are built and unreached**: Arecibo's offer path. Sleipnir's lookup runs only
+  exists to keep it out of production. Sleipnir's lookup runs only
   when an operator opts in with `--peer-lookup`. Hvergelmir (a faster state store) is no longer one of
   them: it backs the node's chain snapshot, opt-in with `SOURCELESS_HVERGELMIR=true` or
   `strblk node --hvergelmir`, and is off by default.

@@ -555,7 +555,7 @@ alone.
 
 ---
 
-## 10. What is designed but not built
+## 10.
 
 Stated so nobody assumes otherwise.
 

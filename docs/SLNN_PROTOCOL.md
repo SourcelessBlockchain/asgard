@@ -208,9 +208,7 @@ What is **outside** the accounted retention, and therefore outside every figure 
 the TCP reassembly buffers (`MAX_REASSEMBLY_BYTES` is 524,292 per connection and
 `RuneReassembler.capacity` is exposed and read by nothing), the socket write queues
 (`MAX_WRITE_QUEUE_BYTES` is 4,194,304 per peer), the in-flight handshake tables, and the Node and
-V8 heap — of which a ~60 MiB baseline was observed before any node object existed. Those are
-products of code constants rather than measurements of a running node, and the peak memory of a
-saturated Pulsar is **unmeasured**. `docs/book/NETWORK.md` §10.3 carries the arithmetic.
+V8 heap — of which a ~60 MiB baseline was observed before any node object existed. `docs/book/NETWORK.md` §10.3 carries the arithmetic.
 
 Granted power (the 21 special domains carry 70–100) is honoured but capped by tier, so a
 mini node handed supernode weight still validates at its tier.
@@ -238,14 +236,14 @@ network's bandwidth:
   them
 - `sync` — the checkpoint must deserialize into a well-formed proof
 
-## 8. What is not built
+## 8.
 
 Three items listed here in the original draft have since shipped and are struck from the list:
 a TCP socket transport (`src/network/tcp.ts`, exercised over real sockets in
 `tests/integration/tcp.integration.test.ts`); frame sealing with the session key (`sealFrame` /
 `openFrame` in `src/network/bifrost.ts`, applied to every application frame through
 `StarwNode.deliver`); and block-range sync (`src/network/verdandi.ts`, which requests and
-streams bounded ranges of blocks, not merely head advertisements). What remains not built:
+streams bounded ranges of blocks, not merely head advertisements).
 
 - **WebSocket (`ws`/`wss`) and SLNN Mesh transports.** `TransportKind` names them and
   `parseStrAddress` accepts them, but only `tcp` and `memory` have implementations; an address

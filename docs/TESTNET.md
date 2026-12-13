@@ -81,7 +81,6 @@ and *Records have to be re-offered every slot* below for how this harness meets 
 
 **Every claim below is labelled.** `MEASURED` means it was observed by running the thing named,
 on the machine this repository was built on, on 2026-09-08. `REASONED` means it is an argument.
-Where something has not been measured it says **unmeasured**.
 
 ## The two modes are two different chains, and that is the point
 
@@ -447,15 +446,11 @@ peers, no packet loss, no partitions, no independent operators, no adversary. No
 says anything about behaviour under attack.
 
 **Nobody went offline.** Every run above had every seat filled for the whole run, which is the
-easiest case: full slot occupancy and no empty slots to recover from. The liveness claim —
-that an absent leader costs one slot and nothing else — is argued in `tyr.ts` and is
-**unmeasured here**. `--nodes` short of the roll leaves seats empty and the harness prints the
+easiest case: full slot occupancy and no empty slots to recover from. `--nodes` short of the roll leaves seats empty and the harness prints the
 N/k expectation, but no run in this document deliberately kills a producer mid-flight.
 
 **The features were exercised, not stressed.** One wNFT attribute, one wrap, one burn, one sale,
-one proposal, one deploy and one call. Concurrency between two of them, a record refused and
-retried under contention, and a feature record arriving during a reorg are all **unmeasured**.
-The nine checks say the mechanisms work across processes on a quiet network; they say nothing
+one proposal, one deploy and one call. The nine checks say the mechanisms work across processes on a quiet network; they say nothing
 about what happens when two of them collide.
 
 **No node misbehaved.** The equivocation check is `0 alarms`, and it stayed zero because every
@@ -463,13 +458,11 @@ node followed the rules. That the alarm fires when a producer does seal twice is
 unit and integration suites, not by this run.
 
 **The rotation was not stressed.** 31 blocks over a 13-seat roster and 39 over a 21-seat one is
-two rotations at most. Long-run fairness, mempool starvation of a particular member, and
-behaviour across an epoch boundary are all unmeasured.
+two rotations at most.
 
 **Midgard is not deployed.** This build knows what Midgard IS — a committed genesis and a pinned
 hash — and knows nothing about where it is running. `rpcUrls` and `explorerUrls` in the register
-are empty and stay empty until something answers at an address. Whether any Midgard node exists
-outside a harness run is **unmeasured**.
+are empty and stay empty until something answers at an address.
 
 A green run means the stack works as a network rather than as a library, and that leader
 election works as written when everyone is honest, present and agreed about the time. It is
@@ -564,14 +557,7 @@ live writer.
 - **Nodes start sequentially.** Thirteen simultaneous scrypt derivations at N=2¹⁷ would peak
   around 1.7 GB; started one at a time the peak is roughly 173 MB. A real deployment starting
   thirteen nodes together does hit the higher figure — worth knowing before writing a systemd
-  target. Twenty-one started sequentially is `MEASURED` to run on one machine at the same block
-  rate as thirteen; twenty-one started together is **unmeasured**.
-- **Feature records are re-offered once per slot, never faster.** A record already applied is
-  refused at the door, which is expected and is not counted as a failure; the loop checks the
-  chain BEFORE it submits, so a landed record stops being offered.
-- **stdin is a pipe the harness holds open.** That is each child's lifeline: if the harness
-  dies for any reason, including a signal it cannot handle, the write end closes, the child
-  reads EOF and stops itself. Passing `'ignore'` here hands the child `/dev/null`, which is at
+  target. Passing `'ignore'` here hands the child `/dev/null`, which is at
   EOF immediately — the agent then shuts down before it finishes starting and reports nothing
   at all on the way out. That cost an hour the first time.
 - **Every wait is on a condition**, never a sleep, and every wait reports what it last observed

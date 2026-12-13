@@ -300,17 +300,14 @@ conversations as well as your money. Do not use STR.talk for anything that must 
 your words leak.
 
 **What comes next.** A ratchet, which derives a new key for each step of a conversation and forgets
-the old one, is the next phase of STR.talk. It is not built.
+the old one, is the next phase of STR.talk.
 
 ---
 
 ## 9. Honest limits
 
-- **No forward secrecy yet.** §8. The ratchet is the next phase, and it is not built.
-- **Removal holds for an honest room creator.** A new key is made and sealed by the room's creator.
-  The chain cannot tell a fresh key from the old one sealed again, so a creator who chose to reuse the
-  old key could let a removed member keep reading. This page's own code always makes a fresh key.
-  Removal is a property of an honest creator, not something the chain enforces.
+- **No forward secrecy yet.** §8. The chain cannot tell a fresh key from the old one sealed again, so a creator who chose to reuse the
+  old key could let a removed member keep reading. This page's own code always makes a fresh key. Removal is a property of an honest creator, not something the chain enforces.
 - **Messages live in the tab.** Once your tab has shown a message, the courier forgets it at the tab's
   next look, a few seconds later, and after that a reload or a closed tab loses it. One read in the last
   seconds before that may come once more. There is no history across devices, and no second device.

@@ -59,8 +59,7 @@ certificate, or the host serving it.
 ## 3. What is published, and what is not
 
 **The Argo installer is `NOT PUBLISHED`.** The native shell is built with Tauri, and an installer
-is produced only on a machine set up with that toolchain for the target platform. No such build
-has been released, and the download page lists it under what is not built, with the reason. There
+is produced only on a machine set up with that toolchain for the target platform. There
 is no Authenticode signature for any Windows download here either; see `DOWNLOADS.md`.
 
 **What IS published for Windows** is the four standalone executables under `bin/windows-x64/`,

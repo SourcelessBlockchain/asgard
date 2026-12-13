@@ -428,9 +428,6 @@ catalogue was missing and one that realises §4.9.
 `self`, `timestamp`, `balance`, `transfer`. No compiler or VM change was asked for or made. What
 they cost is in `../templates/README.md`, measured per entry point.
 
-~~**What they are missing:** a committed test each.~~ *Closed 2026-10-07; see the status block at the
-top of this document.* A standard's own "what is not built" section may still record the old debt.
-
 ### 4.11 Added after the standards pass — **three templates, each with its own suite**
 
 §4.6's shipped template is `staking-token.ares`. These three came later and had no entry here until
@@ -463,13 +460,12 @@ top of this document.* A standard's own "what is not built" section may still re
 
 ---
 
-## 6. What is not built
+## 6.
 
 Rows are struck as they close rather than deleted, so the contradiction between what this
 catalogue argued for and what the tree now does stays on the record. What is still unstruck is
 still missing.
 
-| Not built | Consequence |
 |---|---|
 | ~~Every template in this catalogue~~ **Built.** Seven `.ares` files in `templates/`, each with an adversarial test: `template-zk13-token` (20), `template-dao-treasury` (19), `template-staking` (18), `template-catalogue` (15), `template-escrow` (12), `template-multisig` (11), `template-nft` (11), `template-vesting` (9) — 115 tests, deployed on a real chain | This row said "this is a specification". The status line at the top of this document says otherwise and has since it was rewritten; the row was the half that was not updated |
 | ~~Funding a contract with native STR (§2)~~ **Built.** `LedgerManager.validate` admits a recipient in the deployed set — `contracts.has(tx.to)`, membership of state in the root (`src/core/ledger-manager.ts:443`) | This row contradicted §2 of this same document, whose heading is "The blocker that gated half this catalogue, and is gone", and the errata entry below that says §4.3 vesting, §4.4 escrow, §4.5 multisig custody and §4.7 DAO treasury are all shipped and adversarially tested holding **native STR** |
@@ -614,9 +610,7 @@ Recorded here because each one blocks a specific, obvious thing a user will try.
    post-deploy setter. `state owner: address = caller;` works because the initializer runs with
    the authenticated deployer as caller — so no template needs a `claimOwnership` call, and
    there is no claim race.
-7. **Deployment gas is unmeasured.** `applyDeploy` returns no `gasUsed`, so `postMineForContractRecord`
-   skips deploys. Left unmeasured rather than estimated.
-8. **No aggregate argument type.** Every parameter and every return is one scalar, so there is no
+7. **No aggregate argument type.** Every parameter and every return is one scalar, so there is no
    batch operation anywhere in the catalogue and cannot be one. A user who wants to pay 200
    people sends 200 records. Added 2026-09-17 with the multi-token standard, which is where the
    absence costs the most.

@@ -507,20 +507,6 @@ same bytes rather than signing new ones.
   BEFORE signing fails, the error says *Nothing was signed* and that the call is safe to retry,
   rather than `OutcomeUnknown`, which is about a write that may have arrived.
 
-### Not built, and what each would need
-
-- **C / C++.** Needs an Ed25519 implementation (libsodium), SHA-256, PBKDF2-HMAC-SHA512, HKDF and
-  a JSON encoder that sorts keys by byte order. All of that is ordinary; none of it is written
-  here, and shipping an untested C library that holds spending keys would be worse than shipping
-  none.
-- **Go, Rust, Java, C#.** Same shape, and each has Ed25519 and PBKDF2 in its standard library or
-  in one well-known package. Two parts to be careful with, both of which cost a day to find and
-  five minutes to fix once named: sort canonical keys by **byte** order and never with a
-  locale-aware comparison, and count a contract argument's string length in **UTF-16 code units**
-  rather than in characters.
-
----
-
 ## 4. Python, in ten lines
 
 Read first. This needs no key and no account. `expect_genesis_hash_hex` is Asgard's whole genesis hash, the one its

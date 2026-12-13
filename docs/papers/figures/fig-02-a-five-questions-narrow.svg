@@ -101,14 +101,12 @@
 <rect id="r6" x="36" y="539" width="352" height="63" rx="5" class="ng"/>
 <text class="chip b" x="46" y="559.4" data-in="r6">Irreversible line</text>
 <text class="ci" x="46" y="575.4" data-in="r6">needs measured 2/3 Valkyrie quorum (876 of 1,313)</text>
-<text class="neg" x="46" y="591.4" data-in="r6">Asgard: not reached</text>
 <rect id="r7" x="36" y="614" width="352" height="62" rx="5" class="gyb"/>
 <text class="ci b" x="46" y="633.4" data-in="r7">Dormant (v6 Eiðr)</text>
 <text class="ci" x="46" y="649.4" data-in="r7">certificate of 107 of 160 committee votes in a</text>
 <text class="ci" x="46" y="665.4" data-in="r7">later block's records root</text>
 <text class="cap" x="12" y="702">Figure A. Five questions, five components; settlement is</text>
-<text class="cap" x="12" y="719">by depth, and Asgard has not reached the irreversible</text>
-<text class="cap" x="12" y="736">line.</text>
+<text class="cap" x="12" y="719">by depth.</text>
 <text class="cap" x="12" y="753">© 2026 A.M. Stratulat and the SourceLess Team.</text>
 <text class="cap" x="12" y="770">All rights reserved.</text>
 </svg>

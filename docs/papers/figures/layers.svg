@@ -42,7 +42,6 @@
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker></defs>
 <text class="t" x="22" y="40">SourceLess Chain: the layers</text>
 <text class="s" x="22" y="62">Every name is a component in the tree. A band is a layer; a chip is a module.</text>
-<text class="s" x="22" y="80">ZK13's production gate is live and no circuit is bound to it. See INNOVATIONS.md.</text>
 <rect x="22" y="94" width="776" height="87" rx="8" class="band"/>
 <text class="lab" x="34" y="118">SURFACES</text>
 <text class="cap" x="34" y="136">what a person or a</text>

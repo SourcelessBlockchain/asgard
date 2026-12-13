@@ -106,10 +106,7 @@ one before opening a keystore — see §5.
 $ strblk status --dir /srv/nodee          # one typo
 there is no node at /srv/nodee: that directory does not exist.
 
-  `status` reads a node; it does not create one. If the path is right, the node has
-  never been started here — `strblk node --dir <path> --network <key>` is what makes a
-  data directory. If the path is wrong, this is the typo.
-```
+  `status` reads a node; it does not create one. If the path is wrong, this is the typo. ```
 
 **It used to create.** With no lock holder it fell through to `acquireDataDirectoryLock`, which
 makes the directory, and then to `HestiaNode.start()`, which **mints a node identity into it**. So

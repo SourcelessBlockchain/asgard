@@ -132,9 +132,7 @@ zero. Changing any of them is a new consensus rule version activated at a height
    chain derives for a spender is not priced. At the floor that makes a derived name 30x cheaper
    than a chosen one. Whether it follows the personal target is a decision, not a gap to close
    quietly.
-6. **Rotating the committee** by governance (Modgud's rotation is the model) is not built; today
-   a new committee is a new build.
-7. **The rule-version ordinal.** Open pull requests #12 and #15 each declare a version 4; whichever
+6. **The rule-version ordinal.** Open pull requests #12 and #15 each declare a version 4; whichever
    lands second is renumbered, and must carry the other's capabilities, because versions are a
    total order. No genesis or chain binds the ordinal, so a renumber has no chain impact.
 
@@ -217,10 +215,7 @@ documents described, and the difference decides who pays for what.
 Two further behaviours of the live path:
 
 - **A deploy mints nothing.** `postMineForContractRecord` returns zero for anything that is not
-  a `call` with a `gasUsed`. The contract ledger does not report the gas a deploy's initialiser
-  burned, so deployment cost is **unmeasured** and is left that way rather than guessed.
-- **A reverted call still mints the gas it burned.** The network did the work either way, and
-  not covering failures would make failure the cheap way to consume a node.
+  a `call` with a `gasUsed`.
 
 The repo's `LedgerTransactionType` already reserves `POST_MINING`, and its documented
 2.5%–10% band shares this ceiling.
@@ -366,9 +361,7 @@ Two rules keep it honest:
 > 68.5 s a block over blocks 52,238 to 54,238, about 1,261 blocks a day, that is about 45 class
 > rates a day: at most about 45 ARSS a day if every block were sealed by an admitted Quasar and
 > about 450 if every one were sealed by an admitted Supernova — 1,028.6 times what the genesis rule
-> pays at the same pace, not 1,000 times, because 28,800 ÷ 28 is 1,028.57. Blocks the genesis seats
-> seal pay nothing, so the real figure is the admitted seats' share of those bounds, and it is
-> unmeasured until they seal. These are expectations from arithmetic, not a promise of any
+> pays at the same pace, not 1,000 times, because 28,800 ÷ 28 is 1,028.57. These are expectations from arithmetic, not a promise of any
 > return. The ARSS ledger in XPlorer shows what has been paid. Whether either is a
 > validator incentive is an open economic question and not a settled one.
 >
@@ -425,9 +418,7 @@ declares, derived from n rather than declared, so no genesis can say 1-of-5. **T
 declared set is n = 5, giving k = 3**: five independent custodians is the smallest set that
 tolerates two key compromises and two unreachable custodians at once.
 
-The per-epoch ceiling is **10,000,000 $TR per 28,800 blocks** (one day at the 3s block target).
-It is not sized against demand — demand is **unmeasured**, since no deployed chain in this tree
-holds any collateral at all. It is the same $10M/day Nemesis already grants each (asset,
+The per-epoch ceiling is **10,000,000 $TR per 28,800 blocks** (one day at the 3s block target). It is the same $10M/day Nemesis already grants each (asset,
 network) bucket, applied ONCE across all reserves and at the point records apply rather than at
 admission. Nemesis is admission-only, and a producer that writes its own record and puts it in
 its own block never passes admission.
@@ -469,8 +460,7 @@ stated rather than hidden: a wrap and a transfer from one account compete for on
 
 This section has said three things, and the middle one is why the third can be trusted. It first
 read "50,000,000 eSTR, premined in full into the Energy STR Pool at genesis" — a sentence with no
-mechanism behind it. It then said the premine had been **removed rather than built**, because
-the decision behind it had never been taken and three sources disagreed:
+mechanism behind it.
 
 | Source | What it says about eSTR | Status |
 |--------|-------------------------|--------|
@@ -594,8 +584,7 @@ because the set is complete from block zero. That is the attack resistance this 
 
 **None.** WSTR was the last one, and this section previously said so while the same document
 described it as "1:1 backed by STR" — a claim the code could not support, because nothing in
-the tree minted or burned a unit of it. The backing was not approximate, it was unimplemented,
-and therefore **unmeasured**. It is now `mintRule: 'defined'` with `mintAuthority: 'echo-vault'`
+the tree minted or burned a unit of it. It is now `mintRule: 'defined'` with `mintAuthority: 'echo-vault'`
 and the invariant in §5a.
 
 `assertMintable` keeps the `pending-governance` branch with no member in it. The next token

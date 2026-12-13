@@ -191,14 +191,8 @@
 <text class="cap" x="63" y="1985">a reorganisation below the</text>
 <text class="cap" x="63" y="2001">irreversible line, which rises</text>
 <text class="cap" x="63" y="2017">only with a quorum</text>
-<text class="cap" x="12" y="2067">Figure 2. Stage 10 is the honest one:</text>
-<text class="cap" x="12" y="2084">quorum is measurable on a block and does</text>
-<text class="cap" x="12" y="2101">not decide what is reported settled, which</text>
-<text class="cap" x="12" y="2118">is depth. Since 2026-10-10 a quorum raises</text>
-<text class="cap" x="12" y="2135">a second, irreversible line; Asgard has</text>
-<text class="cap" x="12" y="2152">never reached one, so no height there is</text>
-<text class="cap" x="12" y="2169">protected. See AUDITS.md and</text>
-<text class="cap" x="12" y="2186">docs/design/QUORUM_FINALITY.md.</text>
+<text class="cap" x="12" y="2067">Figure 2. Stage 10: settlement is by depth;</text>
+<text class="cap" x="12" y="2084">a measured quorum raises the irreversible line.</text>
 <text class="cap" x="12" y="2203">© 2026 A.M. Stratulat</text>
 <text class="cap" x="12" y="2220">and the SourceLess Team. All rights reserved.</text>
 </svg>

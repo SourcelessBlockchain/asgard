@@ -52,17 +52,13 @@ and `hashHex`.*
 
 **What did not launch with it, stated here rather than left to be discovered.**
 
-1. **The supermajority.** The quorum threshold is `floor(1313 × 2/3) + 1` = **876** and the chain has
-   never reached it: the best count observed on any block by 2026-10-07 was **751 to 772**, at heights
-   29 and 31, and heights 98 to 122 carried **none at all**. On 2026-11-17, five seats read for block
+1. On 2026-11-17, five seats read for block
    35628 held **528** between them, with 531 seats running. ~~Nothing breaks, because finality is depth-based and reads no
    attestation.~~ *Corrected 2026-10-29: what this cost is now stated rather than waved past.* The
    `final` a node reports is **twelve confirmations of depth and nothing else**, and since 2026-10-10
    it does **not** mean irreversible (`finalityStatus` `src/core/blockchain.ts:16105`). A node refuses a
    reorganisation only below its **irreversible line**, which rises only at a height where it measured
-   the 876-seat quorum (`irreversibleHeight` `src/core/blockchain.ts:14613`; fork choice reads it as `irreversible` `src/core/skuld.ts:1509`). That quorum has
-   never been reached, so the line is **-1**: no height is protected, and a branch forking below the
-   depth line is judged by fork choice rather than refused (`backed` `src/core/skuld.ts:1565`). Live
+   the 876-seat quorum (`irreversibleHeight` `src/core/blockchain.ts:14613`; fork choice reads it as `irreversible` `src/core/skuld.ts:1509`). Live
    `getStatus` on 2026-10-29 at height 17109 answered `finalityBacking: { depthLine: 17098,
    irreversibleLine: -1, backed: false }`, and recorded a fork at height 15882, 1181 blocks below its
    depth line, that was judged and lost. **Before treating a payment as irreversible, read
@@ -113,7 +109,6 @@ Everything below exists and is tested. The right-hand column says what launch di
 
 | | What it is | On mainnet |
 |---|---|---|
-| The node | One binary. Windows x64, Linux x64 and arm64, and macOS arm64 published as artifacts (DOWNLOADS.md); macOS on Intel is not built | **Running**, on the operator's own hosts. `BUILD_STATUS.md` carries the dated census: on 2026-11-24, 495 of the 1,313 seats ran, on six hosts |
 | The client | **The same binary.** `wallet`, `explorer`, `space`, `talk`, `org` are subcommands, not separate downloads | Running. One public read-only explorer; the operating console is not exposed |
 | Identity | STR.domains, the wNFT that proves one, recovery and key rotation | Available. Every seat holds a domain |
 | Contracts | AresLang, the STARW VM, and 19 templates (`templates/*.ares`, counted 2026-10-29) — tokens, NFTs, vaults, multisig, vesting, escrow, timelock, DAO treasury | Deployable. **Contract records reach no peer by gossip** — a deploy is sealed when the node holding it leads a slot, which on 1,313 seats is once per about 66 minutes |

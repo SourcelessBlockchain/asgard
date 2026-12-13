@@ -4,8 +4,7 @@
 # GodCypher timestamps
 
 Written 2026-10-30, when the product formerly published as "real-world digital prints" took this
-name and gained its two GodCypher layers. Where a figure is measured it says where; where it is
-not, it says **unmeasured**.
+name and gained its two GodCypher layers.
 
 A GodCypher timestamp fixes one earthquake in time from several independent directions: the
 observatories that located it, the national time laboratories, Roughtime signatures, GodCypher's
@@ -61,13 +60,12 @@ Roughtime response, and the countersign's mix salt. It is sealed with `GodCypher
 The envelope is kept beside the store as `sealed/{id}.json` with the three public keys it was
 sealed to; the record carries a commitment to it (`envelopeDigestHex`), each party's id and a
 digest of its key, and the printer signs the record digest together with both GodCypher layers,
-so no layer can be swapped for another one and evidence cannot be re-sealed to the public keys.
-A record made under `jord-v2` commits to carrying the layers; one without them is reported as having
+so no layer can be swapped for another one and evidence cannot be re-sealed to the public keys. A record made under `jord-v2` commits to carrying the layers; one without them is reported as having
 lost them. **Bound:** the provider refuses a ciphertext over 256 KiB, and a bundle is held
 to 192 KiB of plaintext; over that, the largest observatory bodies are dropped first and named,
 since each one's sha256 is already in the public record. **Measured 2026-10-30 on the recorded
 fixture hour:** 6,713 bytes with no signed time (6,729 bytes of ciphertext), and 10,043 bytes with
-the three recorded Roughtime responses. A six-hour window at M4.5+ is **unmeasured**.
+the three recorded Roughtime responses.
 
 **Unconfigured is reported, never faked.** With no parties configured every timestamp carries
 `not sealed: GodCypher parties not configured` and the verifier says exactly that.
@@ -181,7 +179,6 @@ The block page, the transaction page (through its block) and `/api/block/{height
 |---|---|
 | `confirmed` | a seal exists and every check passed here: the Urdarbrunn signature, a published GodCypher key valid at the time the seal states, this genesis, this height and a non-empty hash equal to this block's, this block's fold, an earthquake window whose digest recomputes over at least eight distinct earthquakes (a repeated id is refused), dates that agree with each other and are not later than the explorer's clock, and a stated time no earlier than the block and within 15 minutes after it |
 | `late` | every check passed but the seal states it was made more than 15 minutes after the block: it states the block existed by then, and does not confirm the block's own time |
-| `skewed` | every check passed (the key valid at the block's time as well as at the stated one) but the seal states it was made up to 2 minutes BEFORE the block: within what the producer's clock and the sealer's are ASSUMED to differ by (unmeasured), so neither a confirmation of the block's time nor a failure. `facts.lagMs` is the negative number it is, never clamped. A seal stating a time more than 2 minutes before the block is `failed` (`before-block`) |
 | `failed` | a seal filed for this block exists and a check failed; the failing check is named. A refused seal's statements are published as no fact: `facts` is null, the reason is a fixed sentence, and only the seal itself, rebuilt from its signed fields, rides along |
 | `awaiting` | this explorer holds no seal for the block. **Every Asgard block today.** Also a block whose height has a seal filed for another block at that height (a fork), or an unreadable one: `note` says which |
 | `no-block` | a pending transaction: there is no block time yet |

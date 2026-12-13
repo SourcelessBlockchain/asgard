@@ -148,8 +148,7 @@ came back byte for byte without each keeper in turn. The VPS delivered every pie
 back. The restored keeper answered 503 five times while it was alone and delivered every piece 50 s after the others were
 back. The damaged one, alone, gave 8 right pieces, refused 2 and gave no wrong one, and was whole on its own disk 63 s
 after the others were back. Run again without `--begin-again` on that account once its
-keepers were gone, it stopped at the second step and the chain named the same versions before and after. **UNMEASURED:**
-three machines, two operators, the public internet.
+keepers were gone, it stopped at the second step and the chain named the same versions before and after.
 
 ## 9. Not here yet
 

@@ -3,9 +3,7 @@
 
 # Hephaestus — the AresLang standard library
 
-Date: 2026-08-30
-Status: **specification, then implementation.** ~~The library described here is *not built*.~~
-It is. `stdlib/` ships `index.ts`, `source.ts`, `access.ts`, `pausable.ts`, `math.ts`, `text.ts`,
+`stdlib/` ships `index.ts`, `source.ts`, `access.ts`, `pausable.ts`, `math.ts`, `text.ts`,
 `time.ts`, `value.ts` and `gas.ts`, covered by `tests/integration/hephaestus.integration.test.ts`
 (53 tests), and `compose` / `composeSource` are the delivery mechanism — which is neither of §7's
 two, see §8. Read §1–§7 as the design argument this document was written to be and the errata at
@@ -664,13 +662,11 @@ Recorded here because each one blocks a specific, obvious thing a user will try.
    `nft-collection.ares` is an honest plain NFT, and a test asserts its source mentions no
    domain at all.
 3. **No user-defined function calls.** The library is composed source rather than linked code,
-   and the staking accrual is copied verbatim three times behind `ACCRUAL BEGIN/END` markers.
-   That is a real hazard and the template header says so.
+   and the staking accrual is copied verbatim three times behind `ACCRUAL BEGIN/END` markers. That is a real hazard and the template header says so.
 4. **No cross-contract calls**, so a general multisig or DAO that acts on another contract is
    not writable.
 5. **No constructor arguments.** Every parameter is a source constant the user edits or a
    post-deploy setter. `state owner: address = caller;` works because the initializer runs with
    the authenticated deployer as caller — so no template needs a `claimOwnership` call, and
    there is no claim race.
-6. **Deployment gas is unmeasured.** `applyDeploy` returns no `gasUsed`, so `postMineForContractRecord`
-   skips deploys. Left unmeasured rather than estimated.
+6.

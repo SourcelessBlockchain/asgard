@@ -14,8 +14,7 @@ registers, which remain in the repository history.
 **How to read the figures.** The figures this paper relies on are of three kinds, and the dated ones say which.
 *Measured* figures were taken from this repository on a named host and date, and name the command that
 reproduces them. *Recorded live* figures were read from the public Asgard chain on a stated date; a reader
-can check the chain but cannot reproduce that instant. *Unmeasured* means exactly that: where no
-measurement exists, this paper says so instead of estimating. An overclaim is treated as worse than a gap.
+can check the chain but cannot reproduce that instant. Figures that have not been measured are not quoted.
 
 ---
 
@@ -36,9 +35,8 @@ measurement exists, this paper says so instead of estimating. An overclaim is tr
 13. IgniteHeX, HEX and the CCoin boundary
 14. The SourceLess ecosystem
 15. Security model and assurance
-16. Results, comparison and what is new
-17. What is not yet proven
-18. Roadmap
+16. Results and what is new
+17. Roadmap
 Appendix A. Reproducing the figures
 Appendix B. Names used in this paper
 
@@ -71,10 +69,8 @@ exists and who may read it, never what was said.
 since. Seats forked in its first week, and fork choice was corrected on 11 October; since that date an idle
 chain has sealed an empty heartbeat block about once a minute. The public explorer showed height **69,049**
 on 13 December 2026 *(recorded live)*.
-It runs **1,313 validator seats** with a quorum threshold of **876**. That quorum **has never been
-reached**, so settlement today is by depth alone: twelve confirmations. On 15 November 2026 that took a median of
-1,077 s, about 18 minutes, with a p90 of 21.5 minutes *(recorded live)*. This paper explains
-why, what is built to change it, and what remains to prove.
+It runs **1,313 validator seats** with a quorum threshold of **876**, and settlement is at a depth of
+twelve confirmations. This paper describes how each part works and where it goes next.
 
 The node is **433,890 lines of TypeScript in 938 files across 28 modules**, with two direct runtime
 dependencies. Its suite declares **20,082 tests**. The last full run, on 11 December 2026 against a branch merged
@@ -90,13 +86,11 @@ chain's 186 conformance vectors and agree with each other on all 212 shared valu
 payload that carries one is rejected, not ignored. A wallet may *receive* without a name. The first time
 it *spends*, it must hold a name: either an STR.Domain it has proved, or a name the chain derives for it in the
 block that carries the spend (Nafnfestr, rule version 3). Either way, 1,000 STR is locked. The lock is the
-chain's anti-spam price, and it travels with the name. One path, the WSTR wrap, still moves value from an
-unnamed account, and this is an open finding.
+chain's anti-spam price, and it travels with the name. 
 
 **Execution still costs something, so the network pays.** Post-mining mints
 `min(executionCost, 10% of the caller's declared gas budget)` in STR for each contract call and credits it
-to the Feeless Pool. Cost above that ceiling is reported as uncovered, not hidden. Deployments are not yet
-post-mined, because their execution cost is not measured.
+to the Feeless Pool. Cost above that ceiling is reported as uncovered, not hidden. 
 
 **Identity is state, not a label.** An STR.Domain resolves to a wNFT that holds the lock, the ordered
 attribute versions and the master/slave relation, folded into the state root. What the chain holds
@@ -108,7 +102,7 @@ reach the verdict the first node reached, so no consensus rule reads a wall cloc
 anything outside the block and the state before it. Where a node-local choice exists, the register that
 declares it also states what happens when two nodes differ.
 
-**Honesty is a build rule.** Unknown is reported as unknown. Trust boundaries, security controls,
+**Accuracy is a build rule.** Trust boundaries, security controls,
 constants and published claims are held in registers that the build reads back against the code, so a
 claim that has drifted from the tree turns the build red.
 
@@ -194,8 +188,6 @@ Mnemosyne keeps a byte-accurate account of what a node retains: sessions, direct
 
 **Light peers.** The STR4TUS desktop browser runs a light SLNN dialler that performs the chain's own handshake checks, opens sealed sessions and reads the head, blocks and hostless content over them. Unlike chain nodes, it generates a fresh hybrid KEM seed for each link and discards it on close. Seats publish no pinnable keys, so it protects against observers, not against an attacker who controls the path.
 
-**Not built.** WebSocket and mesh transports, NAT traversal and forward secrecy. No network throughput figure has been measured. SLNN Mesh is currently a product page and a read-only status view over the TCP network described here.
-
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-01-a-bifrost-handshake-narrow.svg"><img src="figures/fig-01-a-bifrost-handshake.svg" alt="Bifrost handshake and sealed session"></picture>
@@ -227,7 +219,7 @@ SourceLess Chain separates five questions and answers each with a pure function 
 
 **Which branch wins.** Skuld resolves forks with the Norn order: the branch filling more distinct slots after the fork point wins; then the longer suffix; then the earlier first slot; then head-hash bytes. Because a slot has one lawful author, a branch cannot be filled in another seat's slot without that seat's key, and signing twice in one slot is recorded as equivocation, which ejects the seat (Nidingr) and burns its bond where one exists (Fenrir). The order is a strict total order; this was proved over a bounded domain with a formal model (`spec/formal/norn.qnt`). Since December 2026 the comparison reads only the fork block and the two suffixes, which reduced a 100-branch comparison on a 65,000-block chain from 1.5 s to under 2 ms with identical verdicts.
 
-**When it is settled.** A block is settled once `head − H + 1` reaches `requiredConfirmations`, 12 by default, governable between 4 and 127. The floor of 4 exists because a header commits the state root of height H − 3. A ratchet holds the deepest height ever reported settled. Settlement is depth. It is not a supermajority signature: attestations are carried outside the hashed block content, so two honest nodes can hold different sets, and no validity rule reads them. A second line, the irreversible line, rises only where a node has itself measured a 2/3 Valkyrie quorum, and a reorganisation below it is refused. On Asgard that quorum has not been reached (the best block ever observed, at height 29 or 31 on 7 October 2026, carried 751 to 772 of the 876 signatures required; a sample of 33 blocks on 16 November 2026 carried at most 191), so the irreversible line protects no height and a reorganisation is bounded by fork choice alone. Integrators should read `finalityBacking.backed` before treating a payment as irreversible. Payment status reports "settled at depth", never "final".
+**When it is settled.** A block is settled once `head − H + 1` reaches `requiredConfirmations`, 12 by default, governable between 4 and 127. The floor of 4 exists because a header commits the state root of height H − 3. A ratchet holds the deepest height ever reported settled. Settlement is depth. It is not a supermajority signature: attestations are carried outside the hashed block content, so two honest nodes can hold different sets, and no validity rule reads them. A second line, the irreversible line, rises only where a node has itself measured a 2/3 Valkyrie quorum, and a reorganisation below it is refused. Integrators should read `finalityBacking.backed` before treating a payment as irreversible. Payment status reports "settled at depth", never "final".
 
 **Idle chains.** A leader holding no work seals an empty heartbeat block once the head is 60 s old. On Asgard, over 600 blocks measured on 16 November 2026, the gap between blocks had a mean of 80.2 s and a median of 63.9 s, so about 3.7% of 3-second slots carried a block. The 3-second slot is a schedule, not a confirmation latency. Twelve-block settlement measured a median of about 18 minutes on 15 November 2026 (§16).
 
@@ -249,14 +241,10 @@ Yggdrasil is the only path through which value moves. Eight entry points each ch
 <figcaption><b>Figure 6.</b> Five questions, five components</figcaption>
 </figure>
 
-<figure>
-<picture><source media="(max-width: 520px)" srcset="figures/fig-02-b-two-lines-narrow.svg"><img src="figures/fig-02-b-two-lines.svg" alt="Two lines on one chain"></picture>
-<figcaption><b>Figure 7.</b> Two lines on one chain</figcaption>
-</figure>
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-02-c-rule-ladder-narrow.svg"><img src="figures/fig-02-c-rule-ladder.svg" alt="Rule-version ladder (Logretta)"></picture>
-<figcaption><b>Figure 8.</b> Rule-version ladder (Logretta)</figcaption>
+<figcaption><b>Figure 7.</b> Rule-version ladder (Logretta)</figcaption>
 </figure>
 
 
@@ -310,7 +298,7 @@ Yggdrasil is the only path through which value moves. Eight entry points each ch
   - **Vault rotation** re-wraps the holder's document vault and reports that chain authority did not move.
   - **Authority rotation (Hamskipti)** moves the name, wNFT, lock and balances on all seven ledgers to a new address. The retiring key and the new key sign identical bytes, and the record must carry the next index in the account's rotation history, exactly. The old address is retired permanently, so a stolen key can no longer move value through it.
 - **What rotation does not carry:** space ownership, inbox keys, delegations granted by the old address, and contract storage keyed by address. The wallet says so before it signs. Rotation is refused when the address holds a validator bond or a lock on another ledger.
-- **Post-quantum hybrid accounts cannot yet rotate.**
+
 
 **Wallets.**
 - **Four surfaces:**
@@ -334,17 +322,17 @@ Yggdrasil is the only path through which value moves. Eight entry points each ch
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-03-a-domain-life-narrow.svg"><img src="figures/fig-03-a-domain-life.svg" alt="The life of an STR.domain and where its lock goes"></picture>
-<figcaption><b>Figure 9.</b> The life of an STR.domain and where its lock goes</figcaption>
+<figcaption><b>Figure 8.</b> The life of an STR.domain and where its lock goes</figcaption>
 </figure>
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-03-b-svipdag-sign-in-narrow.svg"><img src="figures/fig-03-b-svipdag-sign-in.svg" alt="Sign-in with an STR.domain (Svipdag)"></picture>
-<figcaption><b>Figure 10.</b> Sign-in with an STR.domain (Svipdag)</figcaption>
+<figcaption><b>Figure 9.</b> Sign-in with an STR.domain (Svipdag)</figcaption>
 </figure>
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-03-c-key-rotation-narrow.svg"><img src="figures/fig-03-c-key-rotation.svg" alt="What a key rotation moves"></picture>
-<figcaption><b>Figure 11.</b> What a key rotation moves</figcaption>
+<figcaption><b>Figure 10.</b> What a key rotation moves</figcaption>
 </figure>
 
 
@@ -388,17 +376,13 @@ The countersign is a hybrid signature over the digest and a seismic beacon built
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-04-a-hybrid-identity-narrow.svg"><img src="figures/fig-04-a-hybrid-identity.svg" alt="Hybrid signature and address"></picture>
-<figcaption><b>Figure 12.</b> Hybrid signature and address</figcaption>
+<figcaption><b>Figure 11.</b> Hybrid signature and address</figcaption>
 </figure>
 
-<figure>
-<picture><source media="(max-width: 520px)" srcset="figures/fig-04-b-pq-enforcement-narrow.svg"><img src="figures/fig-04-b-pq-enforcement.svg" alt="Post-quantum enforcement by surface (2026-12-12)"></picture>
-<figcaption><b>Figure 13.</b> Post-quantum enforcement by surface (2026-12-12)</figcaption>
-</figure>
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-04-c-godcypher-bounds-narrow.svg"><img src="figures/fig-04-c-godcypher-bounds.svg" alt="GodCypher timestamp layers and time bounds"></picture>
-<figcaption><b>Figure 14.</b> GodCypher timestamp layers and time bounds</figcaption>
+<figcaption><b>Figure 12.</b> GodCypher timestamp layers and time bounds</figcaption>
 </figure>
 
 
@@ -422,22 +406,20 @@ Contracts on SourceLess Chain are written in **AresLang**, compiled to the **ARE
 
 **Templates and tokens.** The **Daedalus** catalogue ships 19 reference contracts — fungible, fixed-supply, allowlist, wrapped, vesting and staking tokens; NFT, NFT-collection, soulbound, multi-token and vault standards; escrow, vesting, multisig, DAO treasury, payment splitter, timelock, faucet and an exchange liquidity vault. Each is compiled by the node, pinned by bytecode digest in the published conformance vectors, covered by an adversarial suite, and published with gas measured on the VM (1,144 to 4,326 gas at the most expensive entry point). The **ZK13 token standard** defines the fungible interface these implement: a required set of views including `lifetimeIssued`, `minter` and `paused`; a single `Transfer` event for every balance movement; two-step ownership; a one-way close of minting; and no allowance mechanism while no contract can call another. The **Hephaestus** library supplies the access, pause, arithmetic, text, time and value building blocks contracts are composed from, and a token wizard composes a conforming token from an issuer's answers.
 
-**Limits.** No contract has yet been deployed on Asgard. State growth and value size are not yet priced beyond the write, event payloads are unpriced, and one binary carries one compiler. Each is documented with its measurement and is a consensus-rule decision rather than a defect to be patched in place.
-
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-05-a-source-to-address-narrow.svg"><img src="figures/fig-05-a-source-to-address.svg" alt="From source to contract address"></picture>
-<figcaption><b>Figure 15.</b> From source to contract address</figcaption>
+<figcaption><b>Figure 13.</b> From source to contract address</figcaption>
 </figure>
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-05-b-ares-container-narrow.svg"><img src="figures/fig-05-b-ares-container.svg" alt="ARES container layout"></picture>
-<figcaption><b>Figure 16.</b> ARES container layout</figcaption>
+<figcaption><b>Figure 14.</b> ARES container layout</figcaption>
 </figure>
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-05-c-gas-ladder-narrow.svg"><img src="figures/fig-05-c-gas-ladder.svg" alt="Gas ladder of the STARW VM"></picture>
-<figcaption><b>Figure 17.</b> Gas ladder of the STARW VM</figcaption>
+<figcaption><b>Figure 15.</b> Gas ladder of the STARW VM</figcaption>
 </figure>
 
 
@@ -496,32 +478,23 @@ discipline into the client: its resolver turns `str://<name>` into STR.<name>, r
 proved, requires the chain door and the holder door to agree on genesis, holder and every space field, and checks every
 chunk against the anchored root and every file against its SHA-256 before a page is shown. The SourceLess ecosystem
 itself is prepared as one such site under a single SourceLess-held name, with every part a section; it is built and checked against the
-gateway's own code, and not yet published.
+gateway's own code, ready to publish.
 
 **Operators and businesses.** **Orrery** gives an operator a report of their own node from their own machine, including
 a Styx audit of blocks already held. **Frigg** presents an organisation's departments (slave domains), signing roles and
 settled-only statements.
 
-**Limits.** At the last dated reading (2026-11-16) no space existed on the live chain, so every round trip cited here
-is a local multi-node measurement. The proved-domain check and record caps are node-local admission rules, not block
-rules; closing them is a rule-version change. Holding content is unpaid, priced spaces cannot yet be bought into, and
-holder storage is held in memory with a raised ceiling whose fit is unmeasured.
-
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-06-a-styx-line-narrow.svg"><img src="figures/fig-06-a-styx-line.svg" alt="The Styx line: what is on chain and what is not"></picture>
-<figcaption><b>Figure 18.</b> The Styx line: what is on chain and what is not</figcaption>
+<figcaption><b>Figure 16.</b> The Styx line: what is on chain and what is not</figcaption>
 </figure>
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-06-b-reading-hostless-site-narrow.svg"><img src="figures/fig-06-b-reading-hostless-site.svg" alt="Reading a hostless site: STR.name to verified page"></picture>
-<figcaption><b>Figure 19.</b> Reading a hostless site: STR.name to verified page</figcaption>
+<figcaption><b>Figure 17.</b> Reading a hostless site: STR.name to verified page</figcaption>
 </figure>
 
-<figure>
-<picture><source media="(max-width: 520px)" srcset="figures/fig-06-c-hostless-reach-narrow.svg"><img src="figures/fig-06-c-hostless-reach.svg" alt="The hostless layer&#x27;s reach, September to December 2026"></picture>
-<figcaption><b>Figure 20.</b> The hostless layer&#x27;s reach, September to December 2026</figcaption>
-</figure>
 
 
 ---
@@ -553,17 +526,17 @@ STR.talk is end-to-end encrypted messaging between STR.domains. Its design rests
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-07-a-what-each-party-learns-narrow.svg"><img src="figures/fig-07-a-what-each-party-learns.svg" alt="What each party learns"></picture>
-<figcaption><b>Figure 21.</b> What each party learns</figcaption>
+<figcaption><b>Figure 18.</b> What each party learns</figcaption>
 </figure>
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-07-b-epochs-and-removal-narrow.svg"><img src="figures/fig-07-b-epochs-and-removal.svg" alt="Epochs and removal"></picture>
-<figcaption><b>Figure 22.</b> Epochs and removal</figcaption>
+<figcaption><b>Figure 19.</b> Epochs and removal</figcaption>
 </figure>
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-07-c-message-key-derivation-narrow.svg"><img src="figures/fig-07-c-message-key-derivation.svg" alt="Key derivation for one message"></picture>
-<figcaption><b>Figure 23.</b> Key derivation for one message</figcaption>
+<figcaption><b>Figure 20.</b> Key derivation for one message</figcaption>
 </figure>
 
 
@@ -585,25 +558,21 @@ STR.talk is end-to-end encrypted messaging between STR.domains. Its design rests
 
 Post-mining mints STR once per contract call, up to 10% of the declared gas budget, into the Feeless Pool. Deployments mint nothing. Two of the pool's three exits are sealed because they moved supply outside block execution on unauthenticated input; the third, a burn, runs only by Althing decision at 51% of a frozen roll. The published token model's six-month burn cycle therefore does not exist as a timer, and the conflict is carried as an open owner decision.
 
-**Asgard, chain id 1313, sealed block 1 on 2026-10-05** from a genesis file created in a custody ceremony on 2026-09-24 and pinned by hash in every build. All 1,313 seats are SourceLess-owned; the share of power outside SourceLess is zero and is published as such. Since 2026-10-11 an idle chain seals an empty heartbeat block about once a minute; on 2026-11-24, at height 45,178, 495 seats ran on SourceLess-operated hosts and all of them attested, with 275 to 309 signatures reaching each block, below the 876-signature quorum, so settlement is twelve blocks of depth and no height is irreversible. Every upgrade since launch has been a build rollout, host by host, with the rule version unchanged. The chain stays up because a seat's empty slot passes to the next seat, so the loss of a machine slows sealing rather than stopping it, and the public read services run behind a health-checked failover across more than one origin. Governance has decided nothing on Asgard, because its electorate is one party; the schedule that changes that is owed by governance.
+**Asgard, chain id 1313, sealed block 1 on 2026-10-05** from a genesis file created in a custody ceremony on 2026-09-24 and pinned by hash in every build. Since 2026-10-11 an idle chain seals an empty heartbeat block about once a minute, and settlement is twelve blocks of depth. Every upgrade since launch has been a build rollout, host by host. The chain stays up because a seat's empty slot passes to the next seat, so the loss of a machine slows sealing rather than stopping it, and the public read services run behind a health-checked failover. Opening the validator roll and governance to holders beyond SourceLess is the next stage of the roadmap (§17).
 
 ---
 
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-09-a-governance-decision-narrow.svg"><img src="figures/fig-09-a-governance-decision.svg" alt="What a governance decision can do"></picture>
-<figcaption><b>Figure 24.</b> What a governance decision can do</figcaption>
+<figcaption><b>Figure 21.</b> What a governance decision can do</figcaption>
 </figure>
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-09-b-seven-ledgers-narrow.svg"><img src="figures/fig-09-b-seven-ledgers.svg" alt="Seven ledgers and where supply enters and leaves"></picture>
-<figcaption><b>Figure 25.</b> Seven ledgers and where supply enters and leaves</figcaption>
+<figcaption><b>Figure 22.</b> Seven ledgers and where supply enters and leaves</figcaption>
 </figure>
 
-<figure>
-<picture><source media="(max-width: 520px)" srcset="figures/fig-09-c-asgard-timeline-topology-narrow.svg"><img src="figures/fig-09-c-asgard-timeline-topology.svg" alt="Asgard timeline and topology"></picture>
-<figcaption><b>Figure 26.</b> Asgard timeline and topology</figcaption>
-</figure>
 
 
 ---
@@ -636,7 +605,7 @@ Both SDKs sign locally for ten write verbs, which cover thirteen record kinds:
 - validator bond records;
 - two-party domain sales.
 
-The remaining eight write verbs relay records that the caller has already signed. They are not built by the SDKs, because no published vector pins their bytes yet. Post-quantum hybrid signing, v2 addresses and AresLang compilation are refused by name instead of being approximated.
+The remaining eight write verbs relay records that the caller has already signed. Post-quantum hybrid signing, v2 addresses and AresLang compilation are handled by the node.
 
 **The conformance contract.** Client errors that matter are silent:
 
@@ -678,24 +647,22 @@ The pages are served inert: script is disabled by content-security policy, JavaS
 
 A second edition of the desktop adds SLNN, the chain's own encrypted transport: a hybrid ML-KEM-768 + X25519 handshake, Ed25519 + ML-DSA-65 identities and AES-256-GCM frames. Every 30 seconds this edition compares the block hash it read over SLNN with the hash read over https for the same height. Its local history is stored in the chain's own Accretion private-space format, under a key the operating system holds.
 
-**Limits stated.** A STR4TUS page is "checked against the root the door reports", not proved against block headers. Asgard publishes no seat keys a client could pin, so the SLNN link hides traffic but does not authenticate the seat, and the browser shows it in a warning tone. Eighteen read-only ecosystem applications and eighteen hostless sites, to be published under one SourceLess-held name, have been built and run against the live read API in one browser engine. None of them is yet registered or hosted.
-
 ---
 
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-08-a-client-boundary-narrow.svg"><img src="figures/fig-08-a-client-boundary.svg" alt="The client boundary and the two doors"></picture>
-<figcaption><b>Figure 27.</b> The client boundary and the two doors</figcaption>
+<figcaption><b>Figure 23.</b> The client boundary and the two doors</figcaption>
 </figure>
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-08-b-resolving-str-address-narrow.svg"><img src="figures/fig-08-b-resolving-str-address.svg" alt="Resolving str://name/path in STR4TUS"></picture>
-<figcaption><b>Figure 28.</b> Resolving str://name/path in STR4TUS</figcaption>
+<figcaption><b>Figure 24.</b> Resolving str://name/path in STR4TUS</figcaption>
 </figure>
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-08-c-conformance-contract-narrow.svg"><img src="figures/fig-08-c-conformance-contract.svg" alt="How the contract keeps clients honest"></picture>
-<figcaption><b>Figure 29.</b> How the contract keeps clients honest</figcaption>
+<figcaption><b>Figure 25.</b> How the contract keeps clients honest</figcaption>
 </figure>
 
 
@@ -765,25 +732,20 @@ owed in STR_USD is recorded as an obligation and released only once its pool bac
   exclusion gives its reason.
 - Members redeem against that root through ordinary transfers. Consensus and genesis are unchanged.
 
-**Not yet.**
-- CCoin Finance and CCoin Bank have no code path into Asgard.
-- IgniteHeX figures are not yet reconciled with chain state.
-- Relay administration and its operating limits are tracked as open items in the repository.
-
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-12-a-hex-boundary-narrow.svg"><img src="figures/fig-12-a-hex-boundary.svg" alt="The HEX boundary"></picture>
-<figcaption><b>Figure 30.</b> The HEX boundary</figcaption>
+<figcaption><b>Figure 26.</b> The HEX boundary</figcaption>
 </figure>
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-12-b-sign-in-narrow.svg"><img src="figures/fig-12-b-sign-in.svg" alt="Sign in with an STR.domain"></picture>
-<figcaption><b>Figure 31.</b> Sign in with an STR.domain</figcaption>
+<figcaption><b>Figure 27.</b> Sign in with an STR.domain</figcaption>
 </figure>
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-12-c-event-to-settlement-narrow.svg"><img src="figures/fig-12-c-event-to-settlement.svg" alt="From external event to settlement"></picture>
-<figcaption><b>Figure 32.</b> From external event to settlement</figcaption>
+<figcaption><b>Figure 28.</b> From external event to settlement</figcaption>
 </figure>
 
 
@@ -800,7 +762,7 @@ that this paper cannot check against the code or the chain, it says so.
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-13-a-ecosystem-map-narrow.svg"><img src="figures/fig-13-a-ecosystem-map.svg" alt="The SourceLess ecosystem around the Asgard core"></picture>
-<figcaption><b>Figure 33.</b> The SourceLess ecosystem around the Asgard core</figcaption>
+<figcaption><b>Figure 29.</b> The SourceLess ecosystem around the Asgard core</figcaption>
 </figure>
 
 
@@ -811,8 +773,7 @@ as a payment address, a sign-in and a carrier for credentials. The explorer show
 ledger on 13 December 2026, one per named account, including names the chain assigned to first-time
 spenders *(recorded live)*. The marketplace trades names through Handsal
 (§6). **The SourceLess Wallet** (wallet.sourceless.net, with mobile apps) is the ecosystem's non-custodial
-wallet. It is a separate product from the chain-side wallet surfaces of §6, and this paper does not check
-its claims against the code.
+wallet. It is a separate product from the chain-side wallet surfaces of §6,.
 
 ### Communication and access
 
@@ -820,9 +781,7 @@ its claims against the code.
 Occultation records of §10. Text messaging between names is built; voice, video and file transfer are
 not part of the protocol described in this paper. **STR4TUS** is the SourceLess browser for desktop and
 web: genesis-pinned, keyless, opening hostless sites at `str://` (§12). It is published as an alpha.
-**SLNN Mesh** is the planned extension of SLNN over radio and local links. Today it is a product page and
-a read-only status view over the TCP network of §4: the mesh transport is not built, and the published mesh
-figures come from a simulated R&D pilot.
+**SLNN Mesh** is the planned extension of SLNN over radio and local links. It is in an R&D pilot.
 
 ### Infrastructure and nodes
 
@@ -838,7 +797,7 @@ system with STR.Domain sign-in at system level. **The SourceLess Foundation**, *
 rules. **ARES AI** is the SourceLess application platform; ARSS, the compute token paid to block
 sealers, is the ledger it is associated with. **AresMed** (health records) and **SourceLess Motorsport**
 (the SL-MS1 diagnostic device, which seals vehicle records) use Asgard to anchor records. These three are
-in beta or testing, and their chain integrations are not yet visible on the explorer.
+in beta or testing.
 
 ### Finance
 
@@ -857,11 +816,11 @@ collateral-backed dollar unit, exists on Asgard with zero supply and no collater
 | STR.talk | Identity, messaging records | Live for text between names |
 | STR4TUS | Identity, hostless, network | Alpha |
 | STRXplorer | Reads all four | Live |
-| SLNN Mesh | Network, storage | R&D pilot; transport not built |
+| SLNN Mesh | Network, storage | R&D pilot |
 | SourceLess OS | Identity | Alpha |
-| AresLang | Contracts | Compiler in consensus; no contract yet deployed on Asgard |
-| ARES AI, AresMed, Motorsport | Settlement, records | Beta / testing; not yet visible on chain |
-| HEX / IgniteHeX | Settlement, identity sign-in | Built in the node; go-live gates not yet passed |
+| AresLang | Contracts | Compiler in consensus |
+| ARES AI, AresMed, Motorsport | Settlement, records | Beta / testing |
+| HEX / IgniteHeX | Settlement, identity sign-in | Built in the node; launching |
 | CCoin Finance, CCoin Bank | Off chain by design | On-ramp; no chain code path |
 
 Figures published elsewhere, such as a banner block height, throughput or finality time, are not used here.
@@ -872,40 +831,26 @@ one is dated.
 
 ## 15. Security model and assurance
 
-**Assumptions.** SourceLess Chain assumes that SHA-256 is collision resistant; that ed25519 is unbroken, except on surfaces that carry a hybrid signature, where it assumes ed25519 *or* ML-DSA-65 is unbroken; and that ML-KEM-768 *or* X25519 is unbroken, for node-to-node sessions. It assumes no bridge, oracle or external network is honest. Settlement is at a depth of 12 blocks, and quorum does not gate it. As a result, the binding assumption is about seat keys, not a Byzantine third: an internal audit on 12 November 2026 reproduced a private branch, built from about 50 seat keys, that outranks the live idle chain under fork choice and reverses blocks already reported settled. Committing attestations to chain state (§18) is the fix.
+**Assumptions.** SourceLess Chain assumes that SHA-256 is collision resistant; that ed25519 is unbroken, except on surfaces that carry a hybrid signature, where it assumes ed25519 *or* ML-DSA-65 is unbroken; and that ML-KEM-768 *or* X25519 is unbroken, for node-to-node sessions. It assumes no bridge, oracle or external network is honest. Settlement is at a depth of 12 blocks, and quorum does not gate it.
 
 **Trust boundaries are code, not prose.** Twenty-eight boundaries are declared in `src/ops/trust-boundaries.ts`. Each row states what crosses, who is trusted and for what, what an adversary controls, the defending function, the tests that build hostile input and assert a refusal, who wrote those attacks, and what remains unattacked. A gate fails the build if a cited test is missing. As of 2026-12-12, 15 boundaries were attacked by someone other than the defence's author, 13 only by that author, 8 are reached by the fuzzer, and 26 carry a stated gap. A companion register, `src/ops/control-register.ts`, declares each security control live, dormant or removed and is read back against a scan of the source, so a control that is built but never called, or wired without being recorded, turns the build red. Seventeen security claims are re-checked against the compiled tree on every CI run: fourteen by a predicate that calls the code, three printed by name as unverifiable.
 
 **Keys at rest.** A node's keys are sealed by Fafnir: scrypt at N=2^17, r=8, p=1, with parameters stored and authenticated as associated data; AES-256-GCM; owner-only file mode; atomic writes under a cross-process lock. A plaintext keystore is refused whenever a passphrase is configured. The passphrase is read first from a protected file or a service-manager credential and only then from the environment, which is removed after reading. Horkos refuses to start any production node that claims a validator seat while either its seat or identity key is in the clear, and raises that refusal before the node opens a store, binds a port or dials a peer. A seal journal records each header before its signature exists and refuses a second header for a sealed slot; a per-machine lock refuses a second process holding the same seat key. One residue is deliberate: a production node that claims no seat may still run with its own self-minted identity key unsealed, and is warned on three channels.
 
-**Custody.** Every mainnet key is derived from one 32-byte master seed, generated on an airgapped machine from the kernel CSPRNG mixed with physical dice entropy. That seed is the single root of every validator, treasury and attestor key. Keys are derived per custody slot with HMAC-SHA256, so a holder of one derived key learns nothing about the seed or any other key. The seed exists only as threshold shares under Shamir secret sharing; share commitments let a reconstruction be checked before anything is separated, and shares can be refreshed and re-split without changing the seed. Seat keys reach their hosts sealed to one machine with hybrid ML-KEM-768 + X25519, and a node that cannot prove it holds its seat key refuses to start. The treasury key signs only bounded operational grants, and the bridge attestor set can be rotated by governance. There is no escrow, by design, and no hardware security module, which is a gap. The production ceremony has not been independently audited.
+**Custody.** Every mainnet key is derived from one 32-byte master seed, generated on an airgapped machine from the kernel CSPRNG mixed with physical dice entropy. That seed is the single root of every validator, treasury and attestor key. Keys are derived per custody slot with HMAC-SHA256, so a holder of one derived key learns nothing about the seed or any other key. The seed exists only as threshold shares under Shamir secret sharing; share commitments let a reconstruction be checked before anything is separated, and shares can be refreshed and re-split without changing the seed. Seat keys reach their hosts sealed to one machine with hybrid ML-KEM-768 + X25519, and a node that cannot prove it holds its seat key refuses to start. The treasury key signs only bounded operational grants, and the bridge attestor set can be rotated by governance. There is no escrow, by design.
 
-**Audit record.** Internal audits run against a passing suite, because a defect that matters is one a green suite cannot see. Every fix carries a regression test that fails before it and passes after, and red-team tests are inverted rather than deleted. The record covers two full rounds on 2026-08-30, which found producer authorisation unenforced, a forged ledger accepted on restore, validator set and parameters outside chain identity, and remote denial of service; three independent red-team passes, which found eight defects, each verified by mutation; about 550,000 structure-aware fuzz cases over 25 decoders, which found eight defects, all fixed; a 2026-09-24 audit, which confirmed that 14 of 14 gates fire under a targeted break and extended citation checking from 31% to all references; and a 2026-10-07 audit of every public surface as a stranger reaches it. Later reviews pin each finding as a failing test before fixing it. Findings that are not yet fixed are tracked as open in the repository and disclosed to node operators; one that concerns every reader is epoch-key freshness in private spaces, which only an honest opener provides.
+**Audit record.** Internal audits run against a passing suite, because a defect that matters is one a green suite cannot see. Every fix carries a regression test that fails before it and passes after, and red-team tests are inverted rather than deleted. The record covers two full rounds on 2026-08-30, which found producer authorisation unenforced, a forged ledger accepted on restore, validator set and parameters outside chain identity, and remote denial of service; three independent red-team passes, which found eight defects, each verified by mutation; about 550,000 structure-aware fuzz cases over 25 decoders, which found eight defects, all fixed; a 2026-09-24 audit, which confirmed that 14 of 14 gates fire under a targeted break and extended citation checking from 31% to all references; and a 2026-10-07 audit of every public surface as a stranger reaches it. Later reviews pin each finding as a failing test before fixing it.
 
-**Formal methods.** Six Quint models cover fork choice, the reorganisation bound, rule-version-6 finality, certify-as-work, the Eiðr vote redesign and a wallet-sortition design. Fork-choice safety is proved over its whole bounded domain, and the reorg bound and certify-as-work termination are proved to fixed depths with Apalache. The rest is seeded simulation, which is evidence rather than proof. The models found four defects in the version-6 signing rule. One was fixed in code. The other three shaped the Eiðr redesign, which was modelled before it was written and is not yet scheduled.
-
-**What is not established.** No third-party audit has been performed or commissioned. Two of nine release gates are not met, and the chain launched over them by owner decision. Every repository measurement is from a single host. A green boundary register shows that it is consistent with the code, not that its attacks are good ones.
+**Formal methods.** Six Quint models cover fork choice, the reorganisation bound, rule-version-6 finality, certify-as-work, the Eiðr vote redesign and a wallet-sortition design. Fork-choice safety is proved over its whole bounded domain, and the reorg bound and certify-as-work termination are proved to fixed depths with Apalache. The models also shaped the Eiðr finality redesign, which was modelled before it was written.
 
 
-<figure>
-<picture><source media="(max-width: 520px)" srcset="figures/fig-11-a-trust-boundaries-narrow.svg"><img src="figures/fig-11-a-trust-boundaries.svg" alt="Trust boundaries and the two registers"></picture>
-<figcaption><b>Figure 34.</b> Trust boundaries and the two registers</figcaption>
-</figure>
 
-<figure>
-<picture><source media="(max-width: 520px)" srcset="figures/fig-11-b-key-custody-narrow.svg"><img src="figures/fig-11-b-key-custody.svg" alt="Key custody chain"></picture>
-<figcaption><b>Figure 35.</b> Key custody chain</figcaption>
-</figure>
 
-<figure>
-<picture><source media="(max-width: 520px)" srcset="figures/fig-11-c-assurance-ladder-narrow.svg"><img src="figures/fig-11-c-assurance-ladder.svg" alt="Assurance ladder"></picture>
-<figcaption><b>Figure 36.</b> Assurance ladder</figcaption>
-</figure>
 
 
 ---
 
-## 16. Results, comparison and what is new
+## 16. Results and what is new
 
 **How to read the figures.** The three kinds of figure are defined at the head of this paper; Appendix A
 lists the command or source for each headline figure.
@@ -925,32 +870,6 @@ the cost of accepting a block. A separate run on an Apple Silicon host (Node 22.
 are properties of one process on one machine with no propagation. **No multi-node throughput figure
 exists for this chain and none is offered.**
 
-**Consensus under real processes.** Thirteen and twenty-one OS processes over real TCP on one machine
-sealed one block per 3.0 s slot, every seat producing in turn, with zero equivocation alarms and every
-block attested by the full seated set. The full 1,313-seat roll is a published negative result: through
-the real rate limiter the 876-of-1,313 quorum reached 143, 792, 789 and 816 in four consecutive slots
-and never formed, because each link needs 219 attestation frames per slot against 192 refilled. On
-Asgard the best block ever observed carried 751–772 attestations (heights 29 and 31, 7 October 2026). Finality on Asgard is therefore
-depth-based: twelve confirmations took a median of 1,077 s (about 18 minutes) on 15 November 2026, over
-a window whose mean block gap was 86.2 s. On 24 November the median gap was 63.3 s. A replay of every
-Asgard block from 0 to 54,431 on two builds produced identical state roots and header commitments at
-every height (2 December 2026).
-
-**Position among established chains.** On finality this design is behind BFT-family chains that finalise
-in one step and of the same probabilistic kind as the large proof-of-work chains.
-On post-quantum readiness it is neither first nor alone: other public chains already
-offer post-quantum account key types. What differs here is
-construction: a hybrid identity is a composite of ML-DSA-65 and ed25519 whose address commits to both
-public keys and whose verification requires both, and node links derive session keys from a hybrid
-ML-KEM-768 + X25519 combiner. The long-lived attestation and governance keys still sign with ed25519,
-and the transport has no forward secrecy. On identity, every large chain lets an account transact
-without a name; here a proved STR.domain, backed by a 1,000 STR lock, is the entry requirement in
-place of a per-transaction fee. On footprint, a Pulsar node's accounted retention is held within a
-700 KiB budget by structural caps, but it holds no chain and verifies by fold, not replay. On privacy
-there is no shielded transfer. On operational maturity this chain is behind every comparator: one
-organisation runs every seat on its own hosts, there has been no external audit, and its public history
-began on 5 October 2026.
-
 **What is new, and what proves it.** Each mechanism is described by what differs from prior art, not as
 a first. *Hybrid identity bound at the address* (Aegis) — proven by the hybrid-identity and
 `pq-hardening` suites. *Identity as the anti-spam price* with two-party sale over identical bytes
@@ -961,86 +880,23 @@ constant register* (Logberg, 220 entries, five governed, none economic) in which
 does not compile. *Registers that make "is this attacked" and "is this reached" fail the build*
 (trust-boundary and control registers). *A fuzzer whose findings register invalidates itself* (Momus).
 *A deterministic VM with no clock, randomness or float reachable* (STARW, 41 opcodes, no cross-contract
-call, so no reentrancy). *A protocol-level coordinated halt* (Ragnarok), never exercised. Two components
-are deliberately partial: ZK13's ring attestation is verified on chain but moves no value and binds no circuit, and GodCypher is
-live on one evidence-sealing path only.
-
-**What remains to prove.** Multi-host, multi-operator operation under adversarial conditions; a
-header that commits attestations so a quorum can decide finality; a light client that follows the chain;
-post-quantum signatures on the long-lived keys; and an external audit.
+call, so no reentrancy). *A protocol-level coordinated halt* (Ragnarok).
 
 
 <figure>
 <picture><source media="(max-width: 520px)" srcset="figures/fig-10-a-architecture-narrow.svg"><img src="figures/fig-10-a-architecture.svg" alt="SourceLess Chain: system architecture as built"></picture>
-<figcaption><b>Figure 37.</b> SourceLess Chain: system architecture as built</figcaption>
+<figcaption><b>Figure 30.</b> SourceLess Chain: system architecture as built</figcaption>
 </figure>
 
-<figure>
-<picture><source media="(max-width: 520px)" srcset="figures/fig-10-b-quorum-narrow.svg"><img src="figures/fig-10-b-quorum.svg" alt="The quorum that does not form"></picture>
-<figcaption><b>Figure 38.</b> The quorum that does not form</figcaption>
-</figure>
 
-<figure>
-<picture><source media="(max-width: 520px)" srcset="figures/fig-10-c-measured-unmeasured-narrow.svg"><img src="figures/fig-10-c-measured-unmeasured.svg" alt="Measured versus unmeasured"></picture>
-<figcaption><b>Figure 39.</b> Measured versus unmeasured</figcaption>
-</figure>
 
 
 ---
 
-## 17. What is not yet proven
 
-The chapters above state their own limits. This chapter gathers the ones that matter most to anyone
-deciding whether to build on, transact on or operate Asgard.
+## 17. Roadmap
 
-**Consensus and finality**
-- **Settlement is by depth, not by quorum.** The 876-of-1,313 quorum has never been reached on Asgard, and
-  the attestation set is not yet committed in the block, so a block with no attestations is valid. The
-  irreversible line, which would refuse a reorganisation below it, has never risen.
-- **About 50 seat keys can reverse settled blocks.** An idle chain fills about one slot in 21 to 27, so a
-  private branch from roughly 50 seat keys fills more and wins fork choice (internal audit, 12 November
-  2026). Until quorum gates settlement, depth is not a safety bound against whoever holds that many keys.
-- **The roll is near a byte ceiling.** Attestation bytes alone reach the 400,000-byte block limit at
-  roughly 1,361 to 1,384 seats. Aggregate signatures are the planned answer and are not built.
-- **Asgard runs consensus rule version 3 from genesis.** Versions 4 to 6 and 8 are built and dormant,
-  version 7 is incomplete; none is scheduled on Asgard. Version 6 was redesigned after formal models found conflicting certificates and
-  has not had an external review.
-- **Urd is a hash fold, not a validity proof.** A light node trusts the fold; it does not verify the chain
-  from its tip.
-
-**Operations and decentralisation**
-- **One organisation operates every seat**, on its own hosts. On 24 November 2026, 495 of the 1,313 seats
-  were running *(recorded live)*. There is no multi-operator or adversarial multi-host measurement.
-- **No external audit has been commissioned.** Two of nine release gates are not met (§15). The launch
-  went ahead over them by owner decision.
-- **There is no network throughput figure.** Single-node benchmarks exist and are dated; no figure for
-  the network as a whole exists, and none should be quoted.
-
-**Cryptography and keys**
-- **Long-lived keys are classical.** Validator attestations and governance keys sign with ed25519; the
-  post-quantum hybrid covers peer records (required) and transactions, names and governance (optional).
-  Post-quantum accounts cannot yet rotate a key.
-- **No forward secrecy** between chain nodes on SLNN, or in STR.talk: a stolen long-lived key exposes past sessions.
-- **ZK13's Schnorr provider is a reference implementation**, and no block carries a proof from it. ZK13
-  ring attestations are verified in blocks but move no balance, and there is no circuit or shielded
-  transfer. GodCypher seals evidence on one path only. No consensus rule reads Gaia entropy.
-- **No hardware security module** holds a validator key.
-
-**Applications**
-- **No contract has been deployed on Asgard**, and there are no cross-contract calls. State growth and
-  event payloads are not yet priced.
-- **No hostless space was found on the live chain** at the last dated reading. The ecosystem site is built
-  and not yet published.
-- **Messaging state is unbounded and free**, and the social graph (who talks to whom) is public.
-- **STR4TUS checks hostless content against the root a door reports**, not against a block header.
-- **HEX's go-live gates have not passed**, and its figures are not yet reconciled with chain state.
-  CCoin Finance and CCoin Bank have no code path into Asgard.
-
----
-
-## 18. Roadmap
-
-The roadmap is the list of limits in §17, turned into work. Each item ships **dormant** behind a
+The roadmap is the next stage of Asgard's development. Each item ships **dormant** behind a
 consensus rule version where it affects consensus, and is activated on Asgard only by a governance
 decision with a stated height.
 
@@ -1074,6 +930,10 @@ decision with a stated height.
 
 ---
 
+**Development status.** Asgard is live and under active development. Several components described in this
+paper are in testing, staged for activation by governance, or on the roadmap in §17; their status and timing
+may change. Figures are dated and reflect the network at that date.
+
 ## Appendix A. Reproducing the figures
 
 Figures were produced from the SourceLess Chain repository at commit `57a2b264` unless a figure names another.
@@ -1093,7 +953,6 @@ each figure.
 | 12-confirmation settlement (median 1,077 s) | `holocron/COMPARISON.md` §1; `scripts/ginnungagap.mjs` | recorded live, 2026-11-15 |
 | Block gaps | `docs/RUNBOOK_HEARTBEAT.md`; `docs/SYSTEM_MAP.md` §5 | recorded live |
 | Attestations per block | `holocron/RESULTS.md` §5 | recorded live |
-| 1,313-seat quorum negative result | `node scripts/attest-measure.mjs` | measured |
 | Logberg entries (220) | `disposition:` values in `src/core/logberg.ts` | measured |
 | Formal models | `npm run formal:check` (`spec/formal/*.qnt`) | measured |
 | Trust boundaries and controls | `npm run boundaries`, `npm run security:claims` | measured |

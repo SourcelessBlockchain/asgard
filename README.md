@@ -46,7 +46,7 @@ This repository is the public home of **SourceLess Asgard**: its papers, protoco
 ## What is in this repository
 
 ```
-docs/papers/     White paper, litepaper, innovations, comparison, schematics
+docs/papers/     Technical white paper (Markdown and PDF) and its figures
 docs/            Protocol documents and developer guides
 spec/            Conformance vectors and formal models (Quint)
 sdk/js/          JavaScript SDK  (@sourceless/sdk)
@@ -56,7 +56,7 @@ site/            The public website for this repository
 assets/brand/    SourceLess and STR4TUS logos
 ```
 
-**Start here:** [Technical white paper (Dec 2026)](docs/papers/WHITEPAPER.md) ([PDF](docs/papers/SourceLess-Asgard-Technical-Whitepaper-2026-12.pdf)) · [Litepaper](docs/papers/LITEPAPER.md) · [How it works](docs/HOW_IT_WORKS.md) · [Architecture](docs/ARCHITECTURE.md) · [JSON-RPC](docs/JSON_RPC.md) · [Using it](docs/USING_IT.md)
+**Start here:** [Technical white paper (Dec 2026)](docs/papers/WHITEPAPER.md) ([PDF](docs/papers/SourceLess-Asgard-Technical-Whitepaper-2026-12.pdf)) · [How it works](docs/HOW_IT_WORKS.md) · [Architecture](docs/ARCHITECTURE.md) · [JSON-RPC](docs/JSON_RPC.md) · [Using it](docs/USING_IT.md)
 
 The node, consensus and operations code are developed privately by the SourceLess Team. Some documents refer to source paths (`src/…`) in that codebase; those paths are kept as references.
 

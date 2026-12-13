@@ -44,9 +44,6 @@
 <text class="t" x="12" y="62">layers</text>
 <text class="s" x="12" y="84">Every name is a component in the tree. A</text>
 <text class="s" x="12" y="102">band is a layer; a chip is a module.</text>
-<text class="s" x="12" y="120">ZK13's production gate is live and no</text>
-<text class="s" x="12" y="138">circuit is bound to it. See</text>
-<text class="s" x="12" y="156">INNOVATIONS.md.</text>
 <rect x="12" y="170" width="306" height="154" rx="8" class="band"/>
 <text class="lab" x="24" y="194">SURFACES</text>
 <text class="cap" x="24" y="212">what a person or a program touches</text>

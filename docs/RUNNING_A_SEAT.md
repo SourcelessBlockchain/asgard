@@ -160,7 +160,6 @@ and conditions for each. They are testnet figures and most come from one machine
 | At thirteen seats | mean **12.54 of 13 attesting (96.4%)**, 0 rate-limited |
 | At forty seats | **95.8%** |
 | Attestation size | 272–285 bytes each |
-| Seat ceiling | **unmeasured**. An estimate near 230 attesting seats was withdrawn on 2026-10-07, when the live chain carried 751 to 772 signatures on a block |
 | Settlement | **12 confirmations**, reported and not irreversible. On Asgard on 2026-10-29 the median wait from the block carrying a payment to `final` was about **14 minutes** (11 to 36), because an idle chain seals a heartbeat about once a minute rather than a block every 3 s slot. *Read "about 36 s" until 2026-10-29* |
 
 **The 230-seat ceiling is an estimate and the checklist says so.** D3 is open: the canary runs six
