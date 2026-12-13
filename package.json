@@ -1,0 +1,34 @@
+{
+  "name": "asgard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SourceLess Asgard: public documentation, specifications and client SDKs for the SourceLess Asgard mainnet (chainId 1313).",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Alexandru Marius Stratulat and the SourceLess Team <alex@sourceless.net>",
+  "homepage": "https://github.com/SourcelessBlockchain/asgard",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SourcelessBlockchain/asgard.git"
+  },
+  "type": "module",
+  "workspaces": [
+    "sdk/js",
+    "packages/asgard-client",
+    "packages/str-resolver"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:python": "node sdk/python/run-tests.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "5.9.3",
+    "vitest": "5.1.1",
+    "vite": "8.3.8"
+  }
+}

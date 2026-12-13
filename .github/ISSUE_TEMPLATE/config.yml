@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/SourcelessBlockchain/asgard/security/advisories/new
+    about: Report security issues privately, never in a public issue.
+  - name: Licensing and partnerships
+    url: mailto:alex@sourceless.net
+    about: Developer licenses, partnerships and trademark permission.

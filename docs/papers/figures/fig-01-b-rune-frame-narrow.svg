@@ -1,0 +1,139 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 928" width="400" height="928" role="img" aria-labelledby="ti de">
+<title id="ti">Rune frame on the wire</title>
+<desc id="de">Byte layout of an SLNN frame: the TCP length prefix, the optional seal band, and the Rune frame fields, with the points where a frame is charged or refused.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#eceae6;
+    --s1:#bfb8ab; --s2:#d9d3c8; --s3:#a99f8f;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+      --ok:#8fcf9f; --okbg:#1b2a20; --gry:#a3a9b2; --grybg:#23262c;
+      --s1:#4d5461; --s2:#373c45; --s3:#626a78;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+      --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#f1efeb;
+      --s1:#bfb8ab; --s2:#e3ded5; --s3:#8f8676;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .ci{font-size:12px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .mi{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .okt{font-size:12px;font-weight:650;fill:var(--ok)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .band{fill:var(--band)}
+  .bgr{fill:var(--bg)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .okb{fill:var(--okbg);stroke:var(--ok);stroke-width:1.2}
+  .gyb{fill:var(--grybg);stroke:var(--gry);stroke-width:1.2;stroke-dasharray:5 3}
+  .dsh{fill:var(--chip);stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 3}
+  .out{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:6 4}
+  .shade{fill:var(--markbg)}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .ard{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+  .ln{stroke:var(--rule);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .rl{stroke:var(--mut);stroke-width:1;fill:none}
+  .grid{stroke:var(--rule);stroke-width:1;fill:none}
+  .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+  .rlk{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .rld{stroke:var(--mut);stroke-width:1.2;fill:none;stroke-dasharray:5 4}
+  .s1{fill:var(--s1)} .s2{fill:var(--s2)} .s3{fill:var(--s3)}
+  .sep{stroke:var(--bg);stroke-width:2}
+  .tag{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+  .dot{fill:var(--ink)}
+  .okf{fill:var(--ok)} .mkf{fill:var(--mark)} .ngs{stroke:var(--neg);stroke-width:2.6;fill:none}
+  .gys{fill:none;stroke:var(--gry);stroke-width:1.6}
+  .hat{fill:url(#h);stroke:var(--mut);stroke-width:1}
+</style>
+<rect width="400" height="928" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--chip)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--mut)" stroke-width="2"/></pattern></defs>
+<text class="t" x="12" y="40">Rune frame on the wire</text>
+<text class="s" x="12" y="62">Bytes top to bottom. Red boxes mark where a frame is</text>
+<text class="s" x="12" y="80">charged or refused before it is read in full.</text>
+<text class="lab" x="12" y="117">TCP OUTER BAND (TCP ONLY)</text>
+<rect x="12" y="126" width="376" height="28" rx="5" class="box"/>
+<text class="chip b" x="22" y="145">len</text>
+<text class="cap" x="378" y="145" text-anchor="end">4 B</text>
+<path class="ar" d="M36 154 L36 166" marker-end="url(#a)"/>
+<rect id="r1" x="24" y="167" width="364" height="30" rx="5" class="ng"/>
+<text class="ci" x="34" y="186.4" data-in="r1">checked ≤ 524,288 before allocation</text>
+<text class="cap" x="12" y="217">then the frame (sealed or not)</text>
+<text class="lab" x="12" y="246">OPTIONAL SEAL BAND</text>
+<rect x="12" y="255" width="376" height="28" rx="5" class="box"/>
+<text class="chip b" x="22" y="274">SLNS</text>
+<text class="cap" x="378" y="274" text-anchor="end">4 B</text>
+<rect x="12" y="283" width="376" height="28" rx="5" class="box"/>
+<text class="chip b" x="22" y="302">version</text>
+<text class="cap" x="378" y="302" text-anchor="end">1 B</text>
+<rect x="12" y="311" width="376" height="28" rx="5" class="box"/>
+<text class="chip b" x="22" y="330">counter</text>
+<text class="cap" x="378" y="330" text-anchor="end">8 B</text>
+<rect x="12" y="339" width="376" height="28" rx="5" class="box"/>
+<text class="chip b" x="22" y="358">ciphertext</text>
+<rect x="12" y="367" width="376" height="28" rx="5" class="box"/>
+<text class="chip b" x="22" y="386">GCM tag</text>
+<text class="cap" x="378" y="386" text-anchor="end">16 B</text>
+<text class="lab" x="12" y="424">RUNE FRAME</text>
+<rect x="12" y="433" width="376" height="28" rx="5" class="box"/>
+<text class="chip b" x="22" y="452">SLNN</text>
+<text class="cap" x="378" y="452" text-anchor="end">4 B</text>
+<rect x="12" y="461" width="376" height="28" rx="5" class="box"/>
+<text class="chip b" x="22" y="480">version</text>
+<text class="cap" x="378" y="480" text-anchor="end">1 B</text>
+<rect x="12" y="489" width="376" height="28" rx="5" class="box"/>
+<text class="chip b" x="22" y="508">TTL</text>
+<text class="cap" x="378" y="508" text-anchor="end">1 B (≤ 8)</text>
+<rect x="12" y="517" width="376" height="28" rx="5" class="box"/>
+<text class="chip b" x="22" y="536">proto-len</text>
+<text class="cap" x="378" y="536" text-anchor="end">1 B</text>
+<rect x="12" y="545" width="376" height="28" rx="5" class="box"/>
+<text class="chip b" x="22" y="564">protocol id</text>
+<text class="cap" x="378" y="564" text-anchor="end">variable</text>
+<path class="ar" d="M36 573 L36 585" marker-end="url(#a)"/>
+<rect id="r2" x="24" y="586" width="364" height="30" rx="5" class="ng"/>
+<text class="ci" x="34" y="605.4" data-in="r2">topic read here → Gleipnir charge before parse</text>
+<rect x="12" y="622" width="376" height="28" rx="5" class="box"/>
+<text class="chip b" x="22" y="641">message id</text>
+<text class="cap" x="378" y="641" text-anchor="end">16 B</text>
+<rect x="12" y="650" width="376" height="28" rx="5" class="box"/>
+<text class="chip b" x="22" y="669">body-len</text>
+<text class="cap" x="378" y="669" text-anchor="end">4 B</text>
+<path class="ar" d="M36 678 L36 690" marker-end="url(#a)"/>
+<rect id="r3" x="24" y="691" width="364" height="46" rx="5" class="ng"/>
+<text class="ci" x="34" y="710.4" data-in="r3">≤ per-protocol cap (e.g. handshake 24 KiB, tx</text>
+<text class="ci" x="34" y="726.4" data-in="r3">64 KiB, block ≈ 512 KB minus seal headroom)</text>
+<rect x="12" y="743" width="376" height="28" rx="5" class="box"/>
+<text class="chip b" x="22" y="762">body</text>
+<text class="cap" x="378" y="762" text-anchor="end">canonical JSON</text>
+<path class="ar" d="M36 771 L36 783" marker-end="url(#a)"/>
+<rect id="r4" x="24" y="784" width="364" height="30" rx="5" class="ng"/>
+<text class="ci" x="34" y="803.4" data-in="r4">undeclared fields refused</text>
+<text class="cap" x="12" y="846">Figure N-2. Rune framing: length checked before</text>
+<text class="cap" x="12" y="863">allocation, topic charged before parse, undeclared</text>
+<text class="cap" x="12" y="880">fields refused.</text>
+<text class="cap" x="12" y="897">© 2026 A.M. Stratulat and the SourceLess Team.</text>
+<text class="cap" x="12" y="914">All rights reserved.</text>
+</svg>

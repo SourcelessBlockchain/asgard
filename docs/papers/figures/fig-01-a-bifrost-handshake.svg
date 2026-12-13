@@ -1,0 +1,121 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 825" width="820" height="825" role="img" aria-labelledby="ti de">
+<title id="ti">Bifrost handshake and sealed session</title>
+<desc id="de">A sequence diagram: the dialler sends challenge, the responder answers with a hybrid-signed response, the dialler confirms, and the session then carries AES-256-GCM sealed frames in both directions.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#eceae6;
+    --s1:#bfb8ab; --s2:#d9d3c8; --s3:#a99f8f;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+      --ok:#8fcf9f; --okbg:#1b2a20; --gry:#a3a9b2; --grybg:#23262c;
+      --s1:#4d5461; --s2:#373c45; --s3:#626a78;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+      --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#f1efeb;
+      --s1:#bfb8ab; --s2:#e3ded5; --s3:#8f8676;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .ci{font-size:12px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .mi{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .okt{font-size:12px;font-weight:650;fill:var(--ok)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .band{fill:var(--band)}
+  .bgr{fill:var(--bg)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .okb{fill:var(--okbg);stroke:var(--ok);stroke-width:1.2}
+  .gyb{fill:var(--grybg);stroke:var(--gry);stroke-width:1.2;stroke-dasharray:5 3}
+  .dsh{fill:var(--chip);stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 3}
+  .out{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:6 4}
+  .shade{fill:var(--markbg)}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .ard{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+  .ln{stroke:var(--rule);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .rl{stroke:var(--mut);stroke-width:1;fill:none}
+  .grid{stroke:var(--rule);stroke-width:1;fill:none}
+  .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+  .rlk{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .rld{stroke:var(--mut);stroke-width:1.2;fill:none;stroke-dasharray:5 4}
+  .s1{fill:var(--s1)} .s2{fill:var(--s2)} .s3{fill:var(--s3)}
+  .sep{stroke:var(--bg);stroke-width:2}
+  .tag{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+  .dot{fill:var(--ink)}
+  .okf{fill:var(--ok)} .mkf{fill:var(--mark)} .ngs{stroke:var(--neg);stroke-width:2.6;fill:none}
+  .gys{fill:none;stroke:var(--gry);stroke-width:1.6}
+  .hat{fill:url(#h);stroke:var(--mut);stroke-width:1}
+</style>
+<rect width="820" height="825" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--chip)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--mut)" stroke-width="2"/></pattern></defs>
+<path class="ln" d="M150 129 L150 700"/>
+<path class="ln" d="M670 129 L670 700"/>
+<text class="t" x="22" y="40">Bifrost handshake and sealed session</text>
+<text class="s" x="22" y="62">Three legs, each naming what it carries and what it signs; then the sealed frame in both directions.</text>
+<rect id="r1" x="40" y="82" width="220" height="47" rx="5" class="band"/>
+<text class="chip b" x="150" y="102.3" text-anchor="middle" data-in="r1">Dialler</text>
+<text class="cap" x="150" y="118.4" text-anchor="middle" data-in="r1">(challenger)</text>
+<rect id="r2" x="560" y="82" width="220" height="47" rx="5" class="band"/>
+<text class="chip b" x="670" y="102.3" text-anchor="middle" data-in="r2">Responder</text>
+<text class="cap" x="670" y="118.4" text-anchor="middle" data-in="r2">(seat)</text>
+<rect id="r3" x="175.2" y="145" width="469.6" height="75" rx="3" class="bgr"/>
+<text class="chip b" x="410" y="163.3" text-anchor="middle" data-in="r3">1. challenge</text>
+<text class="ci" x="410" y="179.4" text-anchor="middle" data-in="r3">nonce N_c (32 B), hybrid KEM public key (1,216 B), chain id, genesis</text>
+<text class="ci" x="410" y="195.4" text-anchor="middle" data-in="r3">hash, rule version, protocols</text>
+<text class="m" x="410" y="211.4" text-anchor="middle" data-in="r3">slnn-handshake-3.0.0</text>
+<path class="ar" d="M152 226 L667 226" marker-end="url(#a)"/>
+<rect id="r4" x="498" y="246" width="300" height="62" rx="5" class="box"/>
+<text class="ci" x="508" y="265.4" data-in="r4">check version, age, chain id, genesis,</text>
+<text class="ci" x="508" y="281.4" data-in="r4">rule version; encapsulate to dialler key</text>
+<text class="ci" x="508" y="297.4" data-in="r4">(ML-KEM-768 + X25519)</text>
+<rect id="r5" x="161.8" y="326" width="496.4" height="59" rx="3" class="bgr"/>
+<text class="chip b" x="410" y="344.4" text-anchor="middle" data-in="r5">2. response</text>
+<text class="ci" x="410" y="360.4" text-anchor="middle" data-in="r5">echoes N_c, own nonce N_r, KEM ciphertext (1,120 B), signature Ed25519 +</text>
+<text class="ci" x="410" y="376.4" text-anchor="middle" data-in="r5">ML-DSA-65 over transcript incl. N_c</text>
+<path class="ar" d="M668 391 L153 391" marker-end="url(#a)"/>
+<rect id="r6" x="22" y="411" width="300" height="46" rx="5" class="box"/>
+<text class="ci" x="32" y="430.4" data-in="r6">verify signature, address bound to both</text>
+<text class="ci" x="32" y="446.4" data-in="r6">keys; decapsulate; derive session key</text>
+<rect id="r7" x="212" y="475" width="395.9" height="43" rx="3" class="bgr"/>
+<text class="chip b" x="410" y="493.4" text-anchor="middle" data-in="r7">3. confirm</text>
+<text class="ci" x="410" y="509.4" text-anchor="middle" data-in="r7">echoes N_c and N_r, session-proof MAC, signature over N_r</text>
+<path class="ar" d="M152 524 L667 524" marker-end="url(#a)"/>
+<path class="rld" d="M22 554 L798 554"/>
+<rect id="r8" x="357.2" y="544" width="105.6" height="27" rx="3" class="bgr"/>
+<text class="chip b" x="410" y="562.4" text-anchor="middle" data-in="r8">session open</text>
+<rect id="r9" x="285.8" y="585" width="248.5" height="75" rx="3" class="bgr"/>
+<text class="chip b" x="410" y="603.4" text-anchor="middle" data-in="r9">AES-256-GCM sealed frame</text>
+<text class="mi" x="410" y="619.4" text-anchor="middle" data-in="r9">key_A = H(session ‖ id_A)</text>
+<text class="mi" x="410" y="635.4" text-anchor="middle" data-in="r9">key_B = H(session ‖ id_B)</text>
+<text class="ci" x="410" y="651.4" text-anchor="middle" data-in="r9">counter strictly increasing · +29 B</text>
+<path class="ar" d="M152 668 L667 668" marker-end="url(#a)"/>
+<path class="ar" d="M668 680 L153 680" marker-end="url(#a)"/>
+<rect id="r10" x="22" y="706" width="380" height="62" rx="5" class="mk"/>
+<text class="mkt" x="32" y="725.4" data-in="r10">KEM key</text>
+<text class="ci" x="32" y="741.4" data-in="r10">long-lived on chain nodes (no forward secrecy); fresh</text>
+<text class="ci" x="32" y="757.4" data-in="r10">per link in STR4TUS</text>
+<text class="cap" x="22" y="794">Figure N-1. Bifrost: three signed legs open the session; every frame after that is sealed with a per-direction key.</text>
+<text class="cap" x="22" y="811">© 2026 A.M. Stratulat and the SourceLess Team. All rights reserved.</text>
+</svg>

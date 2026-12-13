@@ -1,0 +1,114 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 1072" width="400" height="1072" role="img" aria-labelledby="ti de">
+<title id="ti">What each party learns</title>
+<desc id="de">Four parties to an Occultation message: the sender device, the courier or board on a holder node, the chain as seen by every validator, and the recipient device. Each column lists what that party learns and, struck through, what it never learns. Arrows show what moves between them.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .band{fill:var(--band)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .dbox{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 4}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .ard{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:6 4}
+  .arg{stroke:var(--mut);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .arn{stroke:var(--neg);stroke-width:1.5;fill:none}
+  .ln{stroke:var(--rule);stroke-width:1.2;fill:none}
+  .lnd{stroke:var(--mut);stroke-width:1;fill:none;stroke-dasharray:3 4}
+  .lnk{stroke:var(--ink);stroke-width:1.2;fill:none}
+  .stk{stroke:var(--neg);stroke-width:1.4}
+  .styx{stroke:var(--ink);stroke-width:3}
+  .dot{fill:var(--ink)}
+  .bgf{fill:var(--bg)}
+</style>
+<rect width="400" height="1072" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--mut)"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--neg)"/></marker></defs>
+<text class="t" x="12.0" y="40.0">What each party learns</text>
+<text class="s" x="12.0" y="59.0">Struck-through items, under NEVER LEARNS, are what</text>
+<text class="s" x="12.0" y="76.0">that party cannot see. Only the two devices ever</text>
+<text class="s" x="12.0" y="93.0">hold plaintext.</text>
+<rect x="12.0" y="111.0" width="376.0" height="103.0" rx="5" class="box"/>
+<text class="chip b" x="22.0" y="132.0">Sender device</text>
+<text class="mkt" x="22.0" y="154.0">LEARNS</text>
+<text class="cap" x="22.0" y="170.0">· plaintext</text>
+<text class="cap" x="22.0" y="186.0">· epoch key</text>
+<text class="cap" x="22.0" y="202.0">· inbox keys (read from chain, confirmed by 2nd node)</text>
+<rect x="12.0" y="224.0" width="376.0" height="205.0" rx="5" class="box"/>
+<text class="chip b" x="22.0" y="245.0">Courier / board (holder node)</text>
+<text class="mkt" x="22.0" y="267.0">LEARNS</text>
+<text class="cap" x="22.0" y="283.0">· recipient STR.domain</text>
+<text class="cap" x="22.0" y="299.0">· parcel id (random)</text>
+<text class="cap" x="22.0" y="315.0">· arrival time</text>
+<text class="cap" x="22.0" y="331.0">· delivering address</text>
+<text class="cap" x="22.0" y="347.0">· size, padded to 4,096 B (max 64 KiB)</text>
+<text class="cap" x="22.0" y="363.0">· boards also: thread id, epoch, sender</text>
+<text class="neg" x="22.0" y="385.0">NEVER LEARNS</text>
+<text class="cap" x="22.0" y="401.0">plaintext</text>
+<path class="stk" d="M20.0 397.0 L74.3 397.0"/>
+<text class="cap" x="22.0" y="417.0">sender (DM)</text>
+<path class="stk" d="M20.0 413.0 L85.4 413.0"/>
+<rect x="12.0" y="439.0" width="376.0" height="221.0" rx="5" class="box"/>
+<text class="chip b" x="22.0" y="460.0">Chain (every validator)</text>
+<text class="mkt" x="22.0" y="482.0">LEARNS</text>
+<text class="cap" x="22.0" y="498.0">· thread id</text>
+<text class="cap" x="22.0" y="514.0">· participants (STR.domains, in clear)</text>
+<text class="cap" x="22.0" y="530.0">· epoch number</text>
+<text class="cap" x="22.0" y="546.0">· wrap commitment per member</text>
+<text class="cap" x="22.0" y="562.0">· post position + salted commitment (CLI threads)</text>
+<text class="cap" x="22.0" y="578.0">· receipts</text>
+<text class="cap" x="22.0" y="594.0">· inbox public keys (1,216 B)</text>
+<text class="neg" x="22.0" y="616.0">NEVER LEARNS</text>
+<text class="cap" x="22.0" y="632.0">plaintext</text>
+<path class="stk" d="M20.0 628.0 L74.3 628.0"/>
+<text class="cap" x="22.0" y="648.0">ciphertext</text>
+<path class="stk" d="M20.0 644.0 L79.9 644.0"/>
+<rect x="12.0" y="670.0" width="376.0" height="87.0" rx="5" class="box"/>
+<text class="chip b" x="22.0" y="691.0">Recipient device</text>
+<text class="mkt" x="22.0" y="713.0">LEARNS</text>
+<text class="cap" x="22.0" y="729.0">· plaintext</text>
+<text class="cap" x="22.0" y="745.0">· epoch key</text>
+<rect x="12.0" y="773.0" width="376.0" height="189.0" rx="5" class="band"/>
+<text class="lab" x="22.0" y="794.0">WHAT MOVES BETWEEN THEM</text>
+<text class="chip b" x="22.0" y="817.0">Sender → Courier</text>
+<text class="cap" x="22.0" y="833.0">sealed parcel / board post</text>
+<text class="chip b" x="22.0" y="856.0">Sender → Chain</text>
+<text class="cap" x="22.0" y="872.0">open / rekey / inbox / post records (signed)</text>
+<text class="chip b" x="22.0" y="895.0">Recipient → Courier</text>
+<text class="cap" x="22.0" y="911.0">signed collect request</text>
+<text class="chip b" x="22.0" y="934.0">Chain → Recipient</text>
+<text class="cap" x="22.0" y="950.0">verify sender, epoch, commitment</text>
+<text class="cap" x="12.0" y="986.0">Only the sender and recipient devices hold plaintext;</text>
+<text class="cap" x="12.0" y="1003.0">the courier sees routing metadata and the chain sees</text>
+<text class="cap" x="12.0" y="1020.0">thread structure, never content.</text>
+<text class="cap" x="12.0" y="1037.0">© 2026 A.M. Stratulat and the SourceLess Team.</text>
+<text class="cap" x="12.0" y="1054">All rights reserved.</text>
+</svg>

@@ -1,0 +1,109 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 802" width="400" height="802" role="img" aria-labelledby="ti de">
+<title id="ti">Asgard timeline and topology</title>
+<desc id="de">Asgard mainnet events from the genesis ceremony on 2026-09-24 to the seat-key lock default on 2026-12-11, with rule version 3 in force from height 0 throughout. Public read services run behind a health-checked failover. Quorum 876 has never been reached, finality is depth 12, and the decentralisation ratio is 0.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .band{fill:var(--band)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .dbox{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 4}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .ard{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:6 4}
+  .arg{stroke:var(--mut);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .arn{stroke:var(--neg);stroke-width:1.5;fill:none}
+  .ln{stroke:var(--rule);stroke-width:1.2;fill:none}
+  .lnd{stroke:var(--mut);stroke-width:1;fill:none;stroke-dasharray:3 4}
+  .lnk{stroke:var(--ink);stroke-width:1.2;fill:none}
+  .stk{stroke:var(--neg);stroke-width:1.4}
+  .styx{stroke:var(--ink);stroke-width:3}
+  .dot{fill:var(--ink)}
+  .bgf{fill:var(--bg)}
+</style>
+<rect width="400" height="802" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--mut)"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--neg)"/></marker></defs>
+<text class="t" x="12.0" y="40.0">Asgard timeline and topology</text>
+<text class="s" x="12.0" y="59.0">An operational record: the quorum has never been</text>
+<text class="s" x="12.0" y="76.0">reached and the irreversible line has stayed at −1.</text>
+<text class="lab" x="12.0" y="107.0">TIMELINE (events in order; spacing is not to</text>
+<text class="lab" x="12.0" y="124.0">scale)</text>
+<text class="chip b" x="12.0" y="150.0">2026-09-24</text>
+<text class="chip" x="124.0" y="150.0">genesis ceremony (hash 1cf8655…)</text>
+<text class="chip b" x="12.0" y="175.0">2026-10-05</text>
+<text class="chip" x="124.0" y="175.0">block 1 (1 tx, 19/21 attest)</text>
+<text class="chip b" x="12.0" y="200.0">2026-10-07</text>
+<text class="chip" x="124.0" y="200.0">height 124, 1,290/1,313 running</text>
+<text class="chip b" x="12.0" y="225.0">2026-10-10</text>
+<text class="chip" x="124.0" y="225.0">irreversible line (stays −1)</text>
+<text class="chip b" x="12.0" y="250.0">2026-10-11</text>
+<text class="chip" x="124.0" y="250.0">heartbeat ≈60 s</text>
+<text class="chip b" x="12.0" y="275.0">2026-11-24</text>
+<text class="chip" x="124.0" y="275.0">height 45,178, 495 running, 818 not,</text>
+<text class="chip" x="124.0" y="292.0">median gap 63.3 s</text>
+<text class="chip b" x="12.0" y="317.0">2026-12-01</text>
+<text class="chip" x="124.0" y="317.0">edge failover for public services</text>
+<text class="chip b" x="12.0" y="342.0">2026-12-02</text>
+<text class="chip" x="124.0" y="342.0">Midgard III schedules v8</text>
+<text class="chip b" x="12.0" y="367.0">2026-12-11</text>
+<text class="chip" x="124.0" y="367.0">seat-key lock default</text>
+<path class="lnk" d="M108.0 138.0 L108.0 370.0"/>
+<circle cx="108.0" cy="145.0" r="4" class="dot"/>
+<circle cx="108.0" cy="170.0" r="4" class="dot"/>
+<circle cx="108.0" cy="195.0" r="4" class="dot"/>
+<circle cx="108.0" cy="220.0" r="4" class="dot"/>
+<circle cx="108.0" cy="245.0" r="4" class="dot"/>
+<circle cx="108.0" cy="270.0" r="4" class="dot"/>
+<circle cx="108.0" cy="312.0" r="4" class="dot"/>
+<circle cx="108.0" cy="337.0" r="4" class="dot"/>
+<circle cx="108.0" cy="362.0" r="4" class="dot"/>
+<rect x="12.0" y="382.0" width="376.0" height="33.0" rx="5" class="mk"/>
+<text class="chip b" x="22.0" y="403.0">Rule version 3 from height 0 — unchanged</text>
+<text class="lab" x="12.0" y="452.0">TOPOLOGY</text>
+<rect x="12.0" y="464.0" width="376.0" height="49.0" rx="5" class="band"/>
+<text class="chip b" x="22.0" y="485.0">Public read services</text>
+<text class="cap" x="22.0" y="501.0">health-checked failover</text>
+<rect x="12.0" y="523.0" width="376.0" height="49.0" rx="5" class="mk"/>
+<text class="chip b" x="22.0" y="544.0">Seat hosts</text>
+<text class="cap" x="22.0" y="560.0">SourceLess-operated · 495 seats running (2026-11-24)</text>
+<rect x="12.0" y="584" width="376.0" height="32.0" rx="5" class="ng"/>
+<text class="chip b" x="200.0" y="605" text-anchor="middle">Quorum 876 — never reached</text>
+<rect x="12.0" y="622" width="376.0" height="32.0" rx="5" class="box"/>
+<text class="chip b" x="200.0" y="643" text-anchor="middle">final = depth 12</text>
+<rect x="12.0" y="660" width="376.0" height="32.0" rx="5" class="ng"/>
+<text class="chip b" x="200.0" y="681" text-anchor="middle">Decentralisation ratio 0</text>
+<text class="cap" x="12.0" y="716">Asgard has run on rule version 3 since genesis behind a</text>
+<text class="cap" x="12.0" y="733">health-checked failover, and has never reached its</text>
+<text class="cap" x="12.0" y="750">quorum of 876.</text>
+<text class="cap" x="12.0" y="767">© 2026 A.M. Stratulat and the SourceLess Team.</text>
+<text class="cap" x="12.0" y="784">All rights reserved.</text>
+</svg>

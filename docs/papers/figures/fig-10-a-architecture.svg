@@ -1,0 +1,230 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 1236" width="820" height="1236" role="img" aria-labelledby="ti de">
+<title id="ti">SourceLess Chain: system architecture as built</title>
+<desc id="de">Thirteen layers of the SourceLess chain at tree 57a2b264: surfaces call Iris, Iris calls the Hestia node, the node drives settlement, consensus and network; execution and cryptography are leaves called by settlement; identity, governance and economics, data planes, bridges and sale, and operations stand beside them. Data planes commit to the state root through the Styx screen.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    --ok:#2c6a38; --okbg:#e4f2e6; --gr:#5d636c; --grbg:#e9e8e5;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+      --ok:#8fd19e; --okbg:#1a2d1f; --gr:#aab0b9; --grbg:#363a42;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+      --ok:#2c6a38; --okbg:#e4f2e6; --gr:#5d636c; --grbg:#eeedeb;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .mi{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--ink)}
+  .cap{font-size:12px;fill:var(--mut)}
+  .c12{font-size:12px}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .okt{font-size:12px;font-weight:650;fill:var(--ok)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .grt{font-size:12px;font-weight:650;fill:var(--gr)}
+  .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+  .band{fill:var(--band)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .ok{fill:var(--okbg);stroke:var(--ok);stroke-width:1.2}
+  .gr{fill:var(--grbg);stroke:var(--gr);stroke-width:1}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .arg{stroke:var(--gr);stroke-width:1.3;fill:none}
+  .arn{stroke:var(--neg);stroke-width:1.5;fill:none}
+  .ln{stroke:var(--rule);stroke-width:1;fill:none}
+  .lnk{stroke:var(--ink);stroke-width:1;fill:none}
+  .life{stroke:var(--mut);stroke-width:1;stroke-dasharray:4 4;fill:none}
+  .d{stroke-dasharray:6 4}
+  .dt{stroke-dasharray:1.5 3}
+  .hatch{fill:url(#h);stroke:var(--mut);stroke-width:1.2;stroke-dasharray:6 4}
+</style>
+<rect width="820" height="1236" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--gr)"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--neg)"/></marker><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--bg)"/><line x1="0" y1="0" x2="0" y2="8" stroke="var(--rule)" stroke-width="3"/></pattern></defs>
+<text class="t" x="22" y="40">SourceLess Chain: system architecture as built</text>
+<text class="s" x="22" y="62">Bands are layers, chips are components, arrows are the dependency direction read from the layer table and</text>
+<text class="s" x="22" y="80">spec/interfaces.ts.</text>
+<text class="s" x="22" y="98">An acyclic import graph is not verified: no checker was run.</text>
+<rect x="22" y="120" width="578" height="141" rx="8" class="band"/>
+<text class="lab" x="34" y="142">SURFACES</text>
+<rect x="34" y="154" width="72.4" height="27" rx="5" class="box"/>
+<text class="chip" x="70.2" y="172" text-anchor="middle">XPlorer</text>
+<rect x="113.4" y="154" width="245.2" height="27" rx="5" class="box"/>
+<text class="chip" x="236" y="172" text-anchor="middle">Skidbladnir wallet / Gna / Eski</text>
+<rect x="365.6" y="154" width="130" height="27" rx="5" class="box"/>
+<text class="chip" x="430.6" y="172" text-anchor="middle">Gungnir console</text>
+<rect x="34" y="188" width="158.8" height="27" rx="5" class="box"/>
+<text class="chip" x="113.4" y="206" text-anchor="middle">IgniteHeX dashboard</text>
+<rect x="199.8" y="188" width="130" height="27" rx="5" class="box"/>
+<text class="chip" x="264.8" y="206" text-anchor="middle">Hnoss extension</text>
+<rect x="336.8" y="188" width="137.2" height="27" rx="5" class="box"/>
+<text class="chip" x="405.4" y="206" text-anchor="middle">My Hostless page</text>
+<rect x="34" y="222" width="115.6" height="27" rx="5" class="box"/>
+<text class="chip" x="91.8" y="240" text-anchor="middle">STR.talk page</text>
+<rect x="156.6" y="222" width="94" height="27" rx="5" class="box"/>
+<text class="chip" x="203.6" y="240" text-anchor="middle">strblk CLI</text>
+<path class="ar" d="M311 261 L311 278" marker-end="url(#a)"/>
+<rect x="22" y="279" width="578" height="73" rx="8" class="band"/>
+<text class="lab" x="34" y="301">PUBLIC API</text>
+<rect x="34" y="313" width="475.6" height="27" rx="5" class="box"/>
+<text class="chip" x="271.8" y="331" text-anchor="middle">Iris JSON-RPC 2.0 — 100 methods: 63 read / 2 compute / 35 write</text>
+<path class="ar" d="M311 352 L311 369" marker-end="url(#a)"/>
+<rect x="22" y="370" width="578" height="107" rx="8" class="band"/>
+<text class="lab" x="34" y="392">NODE</text>
+<rect x="34" y="404" width="65.2" height="27" rx="5" class="box"/>
+<text class="chip" x="66.6" y="422" text-anchor="middle">Hestia</text>
+<rect x="106.2" y="404" width="245.2" height="27" rx="5" class="box"/>
+<text class="chip" x="228.8" y="422" text-anchor="middle">Draupnir append log + snapshots</text>
+<rect x="34" y="438" width="360.4" height="27" rx="5" class="box"/>
+<text class="chip" x="214.2" y="456" text-anchor="middle">STARW node classes: Pulsar / Quasar / Supernova</text>
+<path class="ar" d="M99.2 417.5 L105.2 417.5" marker-end="url(#a)"/>
+<path class="ar" d="M115 477 L115 498" marker-end="url(#a)"/>
+<path class="ar" d="M311 477 L311 498" marker-end="url(#a)"/>
+<path class="ar" d="M507 477 L507 498" marker-end="url(#a)"/>
+<rect x="22" y="499" width="186" height="345" rx="8" class="band"/>
+<text class="lab" x="34" y="521">NETWORK: SLNN</text>
+<rect x="34" y="533" width="108.4" height="27" rx="5" class="box"/>
+<text class="chip" x="88.2" y="551" text-anchor="middle">SLNN: str://</text>
+<rect x="34" y="567" width="108.4" height="27" rx="5" class="box"/>
+<text class="chip" x="88.2" y="585" text-anchor="middle">Rune framing</text>
+<rect x="34" y="601" width="144.4" height="27" rx="5" class="box"/>
+<text class="chip" x="106.2" y="619" text-anchor="middle">Bifrost handshake</text>
+<rect x="34" y="635" width="137.2" height="27" rx="5" class="box"/>
+<text class="chip" x="102.6" y="653" text-anchor="middle">Ratatoskr gossip</text>
+<rect x="34" y="669" width="137.2" height="27" rx="5" class="box"/>
+<text class="chip" x="102.6" y="687" text-anchor="middle">Praeco discovery</text>
+<rect x="34" y="703" width="130" height="27" rx="5" class="box"/>
+<text class="chip" x="99" y="721" text-anchor="middle">Gleipnir limits</text>
+<rect x="34" y="737" width="162" height="44" rx="5" class="box"/>
+<text class="chip" x="45" y="755">Mnemosyne</text>
+<text class="chip" x="45" y="772">accounting</text>
+<rect x="34" y="788" width="86.8" height="27" rx="5" class="box"/>
+<text class="chip" x="77.4" y="806" text-anchor="middle">Rhea sync</text>
+<rect x="218" y="499" width="186" height="345" rx="8" class="band"/>
+<text class="lab" x="230" y="521">CONSENSUS</text>
+<rect x="230" y="533" width="43.6" height="27" rx="5" class="box"/>
+<text class="chip" x="251.8" y="551" text-anchor="middle">PoE</text>
+<rect x="230" y="567" width="162" height="44" rx="5" class="box"/>
+<text class="chip" x="241" y="585">Valkyrie</text>
+<text class="chip" x="241" y="602">attestations</text>
+<rect x="230" y="618" width="162" height="44" rx="5" class="box"/>
+<text class="chip" x="241" y="636">Gladsheim seating /</text>
+<text class="chip" x="241" y="653">Einherjar roll</text>
+<rect x="230" y="669" width="86.8" height="27" rx="5" class="box"/>
+<text class="chip" x="273.4" y="687" text-anchor="middle">Tyr slots</text>
+<rect x="230" y="703" width="108.4" height="27" rx="5" class="box"/>
+<text class="chip" x="284.2" y="721" text-anchor="middle">Norn density</text>
+<rect x="230" y="737" width="79.6" height="27" rx="5" class="box"/>
+<text class="chip" x="269.8" y="755" text-anchor="middle">Urd fold</text>
+<rect x="414" y="499" width="186" height="345" rx="8" class="band"/>
+<text class="lab" x="426" y="521">SETTLEMENT</text>
+<rect x="426" y="533" width="137.2" height="27" rx="5" class="box"/>
+<text class="chip" x="494.6" y="551" text-anchor="middle">Yggdrasil ledger</text>
+<rect x="426" y="567" width="122.8" height="27" rx="5" class="box"/>
+<text class="chip" x="487.4" y="585" text-anchor="middle">Charon mempool</text>
+<rect x="426" y="601" width="108.4" height="27" rx="5" class="box"/>
+<text class="chip" x="480.2" y="619" text-anchor="middle">Mimir codecs</text>
+<rect x="426" y="635" width="144.4" height="27" rx="5" class="box"/>
+<text class="chip" x="498.2" y="653" text-anchor="middle">Skuld fork choice</text>
+<rect x="426" y="669" width="137.2" height="27" rx="5" class="box"/>
+<text class="chip" x="494.6" y="687" text-anchor="middle">Logberg register</text>
+<rect x="426" y="703" width="158.8" height="27" rx="5" class="box"/>
+<text class="chip" x="505.4" y="721" text-anchor="middle">multi-ledger router</text>
+<rect x="426" y="737" width="108.4" height="27" rx="5" class="box"/>
+<text class="chip" x="480.2" y="755" text-anchor="middle">Ghost Ledger</text>
+<rect x="426" y="771" width="101.2" height="27" rx="5" class="box"/>
+<text class="chip" x="476.6" y="789" text-anchor="middle">Styx screen</text>
+<rect x="426" y="805" width="94" height="27" rx="5" class="mk"/>
+<text class="chip" x="473" y="823" text-anchor="middle">state root</text>
+<path class="ar" d="M456 798 L456 804" marker-end="url(#a)"/>
+<rect x="22" y="874" width="284" height="243" rx="8" class="band"/>
+<text class="lab" x="34" y="896">CRYPTOGRAPHY</text>
+<rect x="34" y="908" width="72.4" height="27" rx="5" class="box"/>
+<text class="chip" x="70.2" y="926" text-anchor="middle">ed25519</text>
+<rect x="34" y="942" width="223.6" height="27" rx="5" class="box"/>
+<text class="chip" x="145.8" y="960" text-anchor="middle">Aegis ML-DSA-65 / ML-KEM-768</text>
+<rect x="34" y="976" width="137.2" height="27" rx="5" class="box"/>
+<text class="chip" x="102.6" y="994" text-anchor="middle">Hybrid composite</text>
+<rect x="34" y="1010" width="122.8" height="27" rx="5" class="box"/>
+<text class="chip" x="95.4" y="1028" text-anchor="middle">Fafnir sealing</text>
+<rect x="34" y="1044" width="173.2" height="27" rx="5" class="box"/>
+<text class="chip" x="120.6" y="1062" text-anchor="middle">ZK13 ring attestation</text>
+<rect x="34" y="1078" width="86.8" height="27" rx="5" class="box"/>
+<text class="chip" x="77.4" y="1096" text-anchor="middle">GodCypher</text>
+<rect x="127.8" y="1078" width="101.2" height="27" rx="5" class="box"/>
+<text class="chip" x="178.4" y="1096" text-anchor="middle">Gaia beacon</text>
+<rect x="316" y="874" width="284" height="243" rx="8" class="band"/>
+<text class="lab" x="328" y="896">EXECUTION</text>
+<rect x="328" y="908" width="260" height="44" rx="5" class="box"/>
+<text class="chip" x="339" y="926">AresLang → ARES container → STARW</text>
+<text class="chip" x="339" y="943">VM, 41 opcodes</text>
+<rect x="328" y="959" width="144.4" height="27" rx="5" class="box"/>
+<text class="chip" x="400.2" y="977" text-anchor="middle">Hephaestus stdlib</text>
+<rect x="479.4" y="959" width="86.8" height="27" rx="5" class="box"/>
+<text class="chip" x="522.8" y="977" text-anchor="middle">templates</text>
+<text class="cap" x="22" y="864">leaves, called by settlement</text>
+<path class="ar" d="M281 844 L281 873" marker-end="url(#a)"/>
+<path class="ar" d="M560 844 L560 873" marker-end="url(#a)"/>
+<path class="ar" d="M438 844 L438 858 L282 858 L282 873" marker-end="url(#a)"/>
+<rect x="614" y="370" width="184" height="94" rx="8" class="band"/>
+<text class="lab" x="626" y="392">IDENTITY</text>
+<text class="chip" x="626" y="411">STR.domain registry ·</text>
+<text class="chip" x="626" y="428">wNFT · Handsal ·</text>
+<text class="chip" x="626" y="445">Helgrind · Idunn</text>
+<rect x="614" y="474" width="184" height="128" rx="8" class="band"/>
+<text class="lab" x="626" y="496">GOVERNANCE /</text>
+<text class="lab" x="626" y="513">ECONOMICS</text>
+<text class="chip" x="626" y="532">Odin · Gefjon ·</text>
+<text class="chip" x="626" y="549">Nidingr · Ragnarok ·</text>
+<text class="chip" x="626" y="566">post-mining · Echo</text>
+<text class="chip" x="626" y="583">vault · Feeless Pool</text>
+<rect x="614" y="612" width="184" height="195" rx="8" class="band"/>
+<text class="lab" x="626" y="634">DATA PLANES</text>
+<text class="chip" x="626" y="653">Hostless: Oort,</text>
+<text class="chip" x="626" y="670">Accretion, Lagrange,</text>
+<text class="chip" x="626" y="687">Roche, Corona, Albedo;</text>
+<text class="chip" x="626" y="704">messaging:</text>
+<text class="chip" x="626" y="721">Occultation, Talaria,</text>
+<text class="chip" x="626" y="738">Thingvellir</text>
+<text class="cap" x="626" y="757">commit to the state root</text>
+<text class="cap" x="626" y="773">through record kinds</text>
+<text class="cap" x="626" y="789">screened by Styx</text>
+<rect x="614" y="817" width="184" height="111" rx="8" class="band"/>
+<text class="lab" x="626" y="839">BRIDGES AND SALE</text>
+<text class="chip" x="626" y="858">Eidolon EVM mirror of</text>
+<text class="chip" x="626" y="875">Symbolon links ·</text>
+<text class="chip" x="626" y="892">Kaupang sale · HEX</text>
+<text class="chip" x="626" y="909">market index</text>
+<rect x="614" y="938" width="184" height="128" rx="8" class="band"/>
+<text class="lab" x="626" y="960">OPERATIONS</text>
+<text class="chip" x="626" y="979">Themis · Argus ·</text>
+<text class="chip" x="626" y="996">Horkos · Fulla ·</text>
+<text class="chip" x="626" y="1013">trust-boundary</text>
+<text class="chip" x="626" y="1030">register · control</text>
+<text class="chip" x="626" y="1047">register</text>
+<text class="cap" x="614" y="362">beside the stack</text>
+<path class="ar" d="M614 626 L607 626 L607 784.5 L528.2 784.5" marker-end="url(#a)"/>
+<rect x="22" y="1131" width="776" height="30" rx="5" class="box"/>
+<text class="chip" x="410" y="1151" text-anchor="middle">28 modules · 433,890 lines · 938 files · tree 57a2b264, 2026-12-12</text>
+<text class="cap" x="22" y="1181">Figure A. The thirteen layers and their components, from holocron/WHITEPAPER.md §3 and the generated module table in</text>
+<text class="cap" x="22" y="1198">docs/SYSTEM_MAP.md §2.</text>
+<text class="cap" x="22" y="1215">© 2026 A.M. Stratulat and the SourceLess Team. All rights reserved.</text>
+</svg>

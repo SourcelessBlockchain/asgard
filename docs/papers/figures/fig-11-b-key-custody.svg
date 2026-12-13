@@ -1,0 +1,168 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 1120" width="820" height="1120" role="img" aria-labelledby="ti de">
+<title id="ti">Key custody chain</title>
+<desc id="de">From the airgapped Fulla ceremony to the running host: kernel randomness and physical dice are mixed with SHA-256 into a 32-byte master seed; the seed is split by Shamir threshold shares among share holders and derived by HMAC-SHA256 per slot into per-slot ed25519 keys for validator seats, treasury, service and bridge attestors. Seat keys are sealed per host by Hofvarpnir, kept on the host in a Fafnir keystore, and guarded at start by Horkos, the seal journal and the seat-key lock. Treasury spends through Gefjon grants. Stated limits: no HSM, no escrow by design, keys in RAM while running, and the production ceremony was done outside the repository on 2026-09-24 and is not audited.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    --ok:#2c6a38; --okbg:#e4f2e6; --gr:#5d636c; --grbg:#e9e8e5;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+      --ok:#8fd19e; --okbg:#1a2d1f; --gr:#aab0b9; --grbg:#363a42;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+      --ok:#2c6a38; --okbg:#e4f2e6; --gr:#5d636c; --grbg:#eeedeb;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .mi{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--ink)}
+  .cap{font-size:12px;fill:var(--mut)}
+  .c12{font-size:12px}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .okt{font-size:12px;font-weight:650;fill:var(--ok)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .grt{font-size:12px;font-weight:650;fill:var(--gr)}
+  .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+  .band{fill:var(--band)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .ok{fill:var(--okbg);stroke:var(--ok);stroke-width:1.2}
+  .gr{fill:var(--grbg);stroke:var(--gr);stroke-width:1}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .arg{stroke:var(--gr);stroke-width:1.3;fill:none}
+  .arn{stroke:var(--neg);stroke-width:1.5;fill:none}
+  .ln{stroke:var(--rule);stroke-width:1;fill:none}
+  .lnk{stroke:var(--ink);stroke-width:1;fill:none}
+  .life{stroke:var(--mut);stroke-width:1;stroke-dasharray:4 4;fill:none}
+  .d{stroke-dasharray:6 4}
+  .dt{stroke-dasharray:1.5 3}
+  .hatch{fill:url(#h);stroke:var(--mut);stroke-width:1.2;stroke-dasharray:6 4}
+</style>
+<rect width="820" height="1120" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--gr)"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--neg)"/></marker><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--bg)"/><line x1="0" y1="0" x2="0" y2="8" stroke="var(--rule)" stroke-width="3"/></pattern></defs>
+<text class="t" x="22" y="40">Key custody chain</text>
+<text class="s" x="22" y="62">Read each row left to right; a row continues from the dashed box named at its start. Red boxes are stated</text>
+<text class="s" x="22" y="80">limits.</text>
+<text class="lab" x="22" y="110">1 · FULLA, THE AIRGAP</text>
+<rect x="22" y="120" width="776" height="98" rx="8" class="band" style="stroke:var(--mut);stroke-dasharray:6 4"/>
+<rect x="36" y="132" width="190" height="34" rx="5" class="box"/>
+<text class="chip b" x="46" y="153">kernel CSPRNG (32 B)</text>
+<rect x="36" y="175" width="190" height="34" rx="5" class="box"/>
+<text class="chip b" x="46" y="196">physical dice</text>
+<rect x="276" y="151" width="230" height="50" rx="5" class="box"/>
+<text class="chip b" x="286" y="172">SHA-256 mix</text>
+<text class="chip b" x="286" y="188">(length-prefixed)</text>
+<path class="ar" d="M226 148 L275 164" marker-end="url(#a)"/>
+<path class="ar" d="M226 191 L275 174" marker-end="url(#a)"/>
+<rect x="546" y="151" width="238" height="34" rx="5" class="mk"/>
+<text class="chip b" x="556" y="172">Master seed (32 B)</text>
+<path class="ar" d="M506 169 L545 169" marker-end="url(#a)"/>
+<text class="lab" x="22" y="242">2 · SPLIT</text>
+<rect x="22" y="252" width="120" height="50" rx="5" class="box" style="stroke-dasharray:5 4"/>
+<text class="chip b" x="32" y="273">Master seed</text>
+<text class="c12" x="32" y="289">from row 1</text>
+<path class="ar" d="M142 277 L167 277" marker-end="url(#a)"/>
+<rect x="168" y="252" width="190" height="50" rx="5" class="box"/>
+<text class="chip b" x="178" y="273">Shamir threshold</text>
+<text class="chip b" x="178" y="289">shares over GF(2^8)</text>
+<path class="ar" d="M358 277 L383 277" marker-end="url(#a)"/>
+<rect x="384" y="252" width="414" height="50" rx="5" class="box"/>
+<text class="chip b" x="591" y="281" text-anchor="middle">share holders (threshold)</text>
+<text class="cap" x="384" y="319">commitment check before separation</text>
+<path class="ar" d="M700 302 L700 340 L228 340 L228 303" marker-end="url(#a)"/>
+<text class="c12" x="236" y="335">refresh</text>
+<path class="ar" d="M760 302 L760 366 L298 366 L298 303" marker-end="url(#a)"/>
+<text class="c12" x="306" y="361">reshare</text>
+<text class="lab" x="22" y="394">3 · DERIVE</text>
+<rect x="22" y="404" width="130" height="50" rx="5" class="box" style="stroke-dasharray:5 4"/>
+<text class="chip b" x="32" y="425">Master seed</text>
+<text class="c12" x="32" y="441">from row 1</text>
+<rect x="182" y="404" width="180" height="50" rx="5" class="box"/>
+<text class="chip b" x="192" y="425">HMAC-SHA256 per slot</text>
+<path class="ar" d="M152 429 L181 429" marker-end="url(#a)"/>
+<rect x="392" y="404" width="190" height="50" rx="5" class="mk"/>
+<text class="chip b" x="402" y="425">per-slot keys</text>
+<text class="chip b" x="402" y="441">(ed25519)</text>
+<path class="ar" d="M362 429 L391 429" marker-end="url(#a)"/>
+<rect x="622" y="386" width="176" height="34" rx="5" class="box"/>
+<text class="chip b" x="632" y="407">validator seats</text>
+<path class="ar" d="M582 429 L621 402" marker-end="url(#a)"/>
+<rect x="622" y="420" width="176" height="34" rx="5" class="box"/>
+<text class="chip b" x="632" y="441">treasury</text>
+<path class="ar" d="M582 429 L621 436" marker-end="url(#a)"/>
+<rect x="622" y="454" width="176" height="34" rx="5" class="box"/>
+<text class="chip b" x="632" y="475">service (e.g. forks)</text>
+<path class="ar" d="M582 429 L621 470" marker-end="url(#a)"/>
+<rect x="622" y="488" width="176" height="34" rx="5" class="box"/>
+<text class="chip b" x="632" y="509">bridge attestors</text>
+<path class="ar" d="M582 429 L621 504" marker-end="url(#a)"/>
+<text class="lab" x="22" y="546">4–6 · SEAL TO THE HOST, AND RUN</text>
+<rect x="22" y="556" width="130" height="50" rx="5" class="box" style="stroke-dasharray:5 4"/>
+<text class="chip b" x="32" y="577">Seat keys</text>
+<text class="c12" x="32" y="593">from row 3</text>
+<rect x="182" y="556" width="200" height="66" rx="5" class="box"/>
+<text class="chip b" x="192" y="577">4 · Hofvarpnir</text>
+<text class="c12" x="192" y="593">sealed per host, ML-KEM-768</text>
+<text class="c12" x="192" y="609">+ X25519</text>
+<path class="ar" d="M152 581 L181 581" marker-end="url(#a)"/>
+<rect x="412" y="556" width="386" height="340" rx="8" class="band"/>
+<text class="lab" x="424" y="576">HOST</text>
+<rect x="424" y="586" width="362" height="50" rx="5" class="box"/>
+<text class="chip b" x="434" y="607">passphrase</text>
+<text class="c12" x="434" y="623">protected file or service credential</text>
+<path class="ar" d="M605 636 L605 649" marker-end="url(#a)"/>
+<rect x="424" y="650" width="362" height="50" rx="5" class="box"/>
+<text class="chip b" x="434" y="671">5 · Fafnir keystore</text>
+<text class="c12" x="434" y="687">scrypt N=2^17 r=8 p=1 → AES-256-GCM, 0600</text>
+<rect x="424" y="706" width="362" height="66" rx="5" class="box"/>
+<text class="chip b" x="434" y="727">6 · Horkos start gate</text>
+<text class="c12" x="434" y="743">seat claimed + any key in clear → refuse (before</text>
+<text class="c12" x="434" y="759">store/port/dial)</text>
+<rect x="424" y="778" width="362" height="50" rx="5" class="box"/>
+<text class="chip b" x="434" y="799">Seal journal</text>
+<text class="c12" x="434" y="815">header fsynced before signature</text>
+<rect x="424" y="834" width="362" height="50" rx="5" class="box"/>
+<text class="chip b" x="434" y="855">Seat-key lock</text>
+<text class="c12" x="434" y="871">one process per key</text>
+<path class="ar" d="M382 581 L411 581" marker-end="url(#a)"/>
+<text class="lab" x="22" y="636">LIMITS ON THE HOST</text>
+<rect x="22" y="646" width="360" height="34" rx="5" class="ng"/>
+<text class="c12" x="32" y="667">No HSM</text>
+<rect x="22" y="686" width="360" height="34" rx="5" class="ng"/>
+<text class="c12" x="32" y="707">Keys in RAM while running</text>
+<text class="lab" x="22" y="920">7 · SPEND FROM TREASURY</text>
+<rect x="22" y="930" width="130" height="50" rx="5" class="box" style="stroke-dasharray:5 4"/>
+<text class="chip b" x="32" y="951">Treasury</text>
+<text class="c12" x="32" y="967">from row 3</text>
+<path class="ar" d="M152 955 L181 955" marker-end="url(#a)"/>
+<rect x="182" y="930" width="300" height="50" rx="5" class="box"/>
+<text class="chip b" x="192" y="951">Gefjon grant</text>
+<text class="c12" x="192" y="967">cap per window, absolute expiry</text>
+<text class="lab" x="22" y="1004">OTHER STATED LIMITS</text>
+<rect x="22" y="1014" width="383" height="50" rx="5" class="ng"/>
+<text class="c12" x="32" y="1035">No escrow (by design)</text>
+<rect x="415" y="1014" width="383" height="50" rx="5" class="ng"/>
+<text class="c12" x="425" y="1035">Production ceremony done outside repo 2026-09-24, not</text>
+<text class="c12" x="425" y="1051">audited</text>
+<text class="cap" x="22" y="1082">Figure 11.2. The key custody chain as built at 57a2b264, with its limits stated beside it.</text>
+<text class="cap" x="22" y="1099">© 2026 A.M. Stratulat and the SourceLess Team. All rights reserved.</text>
+</svg>

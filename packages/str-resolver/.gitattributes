@@ -1,0 +1,4 @@
+# SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+# GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE.
+# Fixture bytes are hashed by the tests; no line-ending conversion may ever touch them.
+test/fixtures/*.bundle binary

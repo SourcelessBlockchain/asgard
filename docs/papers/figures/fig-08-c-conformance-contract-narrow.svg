@@ -1,0 +1,105 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 888" width="400" height="888" role="img" aria-labelledby="ti de">
+<title id="ti">How the contract keeps clients honest</title>
+<desc id="de">The chain code generates a conformance vector file covering addresses, seeds, mnemonics, canonical encoding, transactions, signatures, record payloads, Merkle proofs, hostless reads and contracts. The chain test must regenerate it identically; the JS and Python clients must reproduce it exactly, 186 of 186 each and 212 of 212 byte-identical. STR4TUS holds a hand-copied pinned version from 2026-11-24 whose catalogue checks are skipped outside the chain repository.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .band{fill:var(--band)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .dbox{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 4}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .ard{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:6 4}
+  .arg{stroke:var(--mut);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .arn{stroke:var(--neg);stroke-width:1.5;fill:none}
+  .ln{stroke:var(--rule);stroke-width:1.2;fill:none}
+  .lnd{stroke:var(--mut);stroke-width:1;fill:none;stroke-dasharray:3 4}
+  .lnk{stroke:var(--ink);stroke-width:1.2;fill:none}
+  .stk{stroke:var(--neg);stroke-width:1.4}
+  .styx{stroke:var(--ink);stroke-width:3}
+  .dot{fill:var(--ink)}
+  .bgf{fill:var(--bg)}
+</style>
+<rect width="400" height="888" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--mut)"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--neg)"/></marker></defs>
+<text class="t" x="12.0" y="40.0">How the contract keeps clients</text>
+<text class="t" x="12.0" y="62.0">honest</text>
+<text class="s" x="12.0" y="81.0">One generated file is the contract. Solid arrows are</text>
+<text class="s" x="12.0" y="98.0">checks; the grey dashed one is a hand copy, now</text>
+<text class="s" x="12.0" y="115.0">older than the chain's.</text>
+<rect x="12.0" y="133.0" width="376.0" height="231.0" rx="5" class="box"/>
+<text class="chip b" x="22.0" y="154.0">Chain code</text>
+<text class="m" x="22.0" y="170.0">npm run vectors → spec/conformance-vectors.json</text>
+<text class="m" x="22.0" y="186.0">(v1)</text>
+<text class="cap" x="22.0" y="208.0">addresses 3</text>
+<text class="cap" x="22.0" y="224.0">seeds 2</text>
+<text class="cap" x="22.0" y="240.0">mnemonics 2</text>
+<text class="cap" x="22.0" y="256.0">canonical 5</text>
+<text class="cap" x="22.0" y="272.0">transactions 4</text>
+<text class="cap" x="22.0" y="288.0">signatures 4</text>
+<text class="cap" x="22.0" y="304.0">records 18 payloads</text>
+<text class="cap" x="22.0" y="320.0">Merkle proofs</text>
+<text class="cap" x="22.0" y="336.0">hostless reads</text>
+<text class="cap" x="22.0" y="352.0">contracts</text>
+<text class="cap" x="42.0" y="386.0">must regenerate identically</text>
+<rect x="42.0" y="394.0" width="346.0" height="49.0" rx="5" class="box"/>
+<text class="chip b" x="52.0" y="415.0">Chain test</text>
+<text class="cap" x="52.0" y="431.0">re-derives every section on each npm test</text>
+<text class="cap" x="42.0" y="467.0">must reproduce exactly</text>
+<rect x="42.0" y="475.0" width="346.0" height="142.0" rx="5" class="box"/>
+<text class="chip b" x="52.0" y="496.0">Clients</text>
+<rect x="52.0" y="505.0" width="306.0" height="30.0" rx="5" class="mk"/>
+<text class="chip b" x="205.0" y="525.0" text-anchor="middle">JS 186/186</text>
+<rect x="52.0" y="543.0" width="306.0" height="30.0" rx="5" class="mk"/>
+<text class="chip b" x="205.0" y="563.0" text-anchor="middle">Python 186/186</text>
+<path class="lnk" d="M362 520.0 L366 520.0 L366 558.0 L362 558.0 M366 539.0 L372 539.0"/>
+<text class="cap b" x="215.0" y="599.0" text-anchor="middle">212/212 identical</text>
+<text class="cap" x="42.0" y="641.0">copied by hand; catalogue checks skip outside the</text>
+<text class="cap" x="42.0" y="657.0">chain repository</text>
+<rect x="42.0" y="665.0" width="346.0" height="49.0" rx="5" class="dbox"/>
+<text class="chip b" x="52.0" y="686.0">STR4TUS pinned copy</text>
+<text class="cap" x="52.0" y="702.0">vectors 2026-11-24, 93 verbs</text>
+<path class="lnk" d="M26.0 364.0 L26.0 546.0"/>
+<path class="arg" d="M26.0 546.0 L26.0 689.5"/>
+<path class="ar" d="M26.0 418.5 L41.0 418.5" marker-end="url(#a)"/>
+<path class="ar" d="M26.0 546.0 L41.0 546.0" marker-end="url(#a)"/>
+<path class="arg" d="M26.0 689.5 L41.0 689.5" marker-end="url(#g)"/>
+<rect x="12.0" y="730.0" width="376.0" height="48.0" rx="5" class="band"/>
+<text class="m" x="22.0" y="750.0">{"$big":"…"} marks a bigint so signed bytes are</text>
+<text class="m" x="22.0" y="766.0">unambiguous</text>
+<text class="cap" x="12.0" y="802.0">Clients are held to the chain by one generated vector</text>
+<text class="cap" x="12.0" y="819.0">file that both must reproduce byte for byte; the STR4TUS</text>
+<text class="cap" x="12.0" y="836.0">copy is made by hand and is older than the chain's.</text>
+<text class="cap" x="12.0" y="853.0">© 2026 A.M. Stratulat and the SourceLess Team.</text>
+<text class="cap" x="12.0" y="870">All rights reserved.</text>
+</svg>

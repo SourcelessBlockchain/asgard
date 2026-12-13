@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<!-- SourceLess Asgard — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SourceLess Asgard — the feeless mainnet where every user holds a proved name</title>
+<meta name="description" content="SourceLess Asgard is a public blockchain with no transaction fees, seven token ledgers and post-quantum signatures. Every account holds a proved STR.Domain. Mainnet since 5 October 2026, chain id 1313.">
+<meta name="author" content="Alexandru Marius Stratulat and the SourceLess Team">
+<meta property="og:title" content="SourceLess Asgard">
+<meta property="og:description" content="A feeless public blockchain where every account holds a proved STR.Domain. Mainnet, chain id 1313.">
+<meta property="og:image" content="icon.png">
+<link rel="icon" href="favicon.png">
+<style>
+  @font-face{font-family:"Archivo Variable";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-wdth-normal.woff2) format("woff2-variations")}
+  @font-face{font-family:"Literata Variable";font-style:normal;font-display:swap;font-weight:200 900;src:url(fonts/literata-latin-wght-normal.woff2) format("woff2-variations")}
+  :root{
+    --paper:#F3F3FA; --ink:#1A1740; --violet:#5848E6; --violet-deep:#3B2FB8;
+    --lime:#A8F54A; --mist:#DCDCF0; --muted:#5B5880;
+    --display:"Archivo Variable",system-ui,sans-serif;
+    --text:"Literata Variable",Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--text)}
+  a{color:var(--violet-deep);text-underline-offset:.18em}
+  a:hover{color:var(--violet)}
+  :focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:72rem;margin:0 auto;padding:0 1.5rem}
+  .prose{max-width:38rem}
+
+  header.top{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 0}
+  .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);
+    font:700 1.05rem/1 var(--display);font-stretch:112%}
+  .brand img{width:30px;height:30px}
+  nav.top a{font:500 .95rem/1 var(--display);margin-left:1.4rem;text-decoration:none;color:var(--ink)}
+  nav.top a:hover{color:var(--violet)}
+
+  /* Hero: the seat ring is the one bold thing on this page */
+  .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:2rem;align-items:center;
+    padding:3rem 0 4rem}
+  h1{font:800 clamp(2.6rem,6.2vw,5.2rem)/.95 var(--display);font-stretch:72%;letter-spacing:-.01em;margin:0 0 1.4rem}
+  h1 .wide{display:block;font-stretch:125%;font-weight:300;font-size:.5em;letter-spacing:0;margin-top:.5rem;color:var(--violet-deep)}
+  .lede{font-size:1.2rem;max-width:32rem;margin:0 0 2rem}
+  .actions{display:flex;flex-wrap:wrap;gap:.8rem}
+  .btn{display:inline-block;font:600 1rem/1 var(--display);padding:.95rem 1.3rem;border-radius:999px;text-decoration:none}
+  .btn.primary{background:var(--violet);color:#fff}
+  .btn.primary:hover{background:var(--violet-deep);color:#fff}
+  .btn.quiet{border:1.5px solid var(--ink);color:var(--ink)}
+  .btn.quiet:hover{background:var(--ink);color:var(--paper)}
+
+  figure.ring{margin:0;position:relative}
+  figure.ring svg{width:100%;height:auto;display:block}
+  figure.ring figcaption{font:400 .95rem/1.5 var(--text);color:var(--muted);margin-top:.6rem;text-align:center}
+  .ring-readout{font:700 1rem/1.2 var(--display);fill:var(--ink)}
+  .ring-big{font:800 64px/1 var(--display);font-stretch:70%;fill:var(--ink)}
+  .ring-small{font:500 15px/1 var(--display);fill:var(--muted)}
+
+  section{padding:4.5rem 0;border-top:1px solid var(--mist)}
+  h2{font:750 clamp(1.8rem,3.6vw,2.7rem)/1.05 var(--display);font-stretch:80%;margin:0 0 1rem}
+  h3{font:650 1.2rem/1.25 var(--display);margin:0 0 .4rem}
+
+  /* Facts strip: real figures, each with its source */
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:2rem;border-left:3px solid var(--violet)}
+  .fact{padding:.2rem 1.4rem 0}
+  .fact b{display:block;font:800 2.4rem/1 var(--display);font-stretch:75%;margin-bottom:.4rem}
+  .fact span{font-size:.95rem;color:var(--muted)}
+
+  /* The stack is a real top-to-bottom order, so it is drawn as one */
+  .stack{margin:2.2rem 0 0;padding:0;list-style:none}
+  .stack li{display:grid;grid-template-columns:11rem 1fr;gap:1.5rem;padding:1.05rem 0;border-bottom:1px solid var(--mist);align-items:baseline}
+  .stack li:first-child{border-top:1px solid var(--mist)}
+  .stack .layer{font:700 1.05rem/1.2 var(--display);font-stretch:110%}
+  .stack .names{font:600 .98rem/1.4 var(--display);color:var(--violet-deep)}
+  .stack p{margin:.25rem 0 0}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+  .name-demo{background:var(--ink);color:var(--paper);border-radius:14px;padding:2rem;font:400 1rem/1.6 var(--text)}
+  .name-demo .domain{font:800 2.6rem/1 var(--display);font-stretch:85%;color:var(--lime);margin-bottom:1.2rem;word-break:break-all}
+  .name-demo dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.2rem;margin:0}
+  .name-demo dt{color:#B9B6E0}
+  .name-demo dd{margin:0}
+
+  .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2rem}
+  .shelf a.title{font:700 1.15rem/1.3 var(--display);text-decoration:none;color:var(--ink);display:block;margin-bottom:.3rem}
+  .shelf a.title:hover{color:var(--violet)}
+  .shelf ul{margin:.6rem 0 0;padding-left:1.1rem}
+
+  footer{background:var(--ink);color:#D9D7F2;padding:3.5rem 0 3rem;font-size:.95rem}
+  footer a{color:#fff}
+  footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem}
+  footer h3{color:#fff}
+  footer p{margin:.3rem 0}
+  .legal{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #34306a;color:#A9A6D6;font-size:.88rem}
+
+  @media (max-width:860px){
+    .hero,.split{grid-template-columns:1fr}
+    figure.ring{max-width:26rem;margin:0 auto}
+    .facts{grid-template-columns:1fr 1fr;row-gap:1.6rem}
+    .shelf{grid-template-columns:1fr}
+    .stack li{grid-template-columns:1fr;gap:.2rem}
+    footer .cols{grid-template-columns:1fr}
+    nav.top a:not(.gh){display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#"><img src="icon.png" alt="">SourceLess</a>
+    <nav class="top" aria-label="Main">
+      <a href="#stack">Technology</a>
+      <a href="#identity">STR.Domains</a>
+      <a href="#build">Docs &amp; SDKs</a>
+      <a class="gh" href="https://github.com/SourcelessBlockchain/asgard">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+  <div class="hero">
+    <div>
+      <h1>No fees. Every account a proved name.<span class="wide">SourceLess Asgard mainnet</span></h1>
+      <p class="lede">Asgard is the SourceLess public blockchain: seven token ledgers, post-quantum signatures, and an identity, an STR.Domain, behind every account. It has been sealing blocks since 5&nbsp;October&nbsp;2026.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/SourcelessBlockchain/asgard/blob/main/docs/papers/WHITEPAPER.md">Read the white paper</a>
+        <a class="btn quiet" href="https://github.com/SourcelessBlockchain/asgard">Browse the repository</a>
+      </div>
+    </div>
+    <figure class="ring">
+      <svg id="ring" viewBox="0 0 520 520" role="img" aria-labelledby="ring-title">
+        <title id="ring-title">1,313 validator seats in a ring. One seat at a time leads, in turn, every 3 seconds.</title>
+        <g id="seats"></g>
+        <text class="ring-big" x="260" y="258" text-anchor="middle">1,313</text>
+        <text class="ring-small" x="260" y="286" text-anchor="middle">seats on chain id 1313</text>
+        <text class="ring-readout" id="readout" x="260" y="318" text-anchor="middle" aria-live="off">seat 1 leads this slot</text>
+      </svg>
+      <figcaption>Exactly one seat may seal in each 3-second slot, taken in turn: seat <i>slot</i> mod 1,313.</figcaption>
+    </figure>
+  </div>
+  </main>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Running in public</h2>
+    <p class="prose">Every figure below can be reproduced from the published documents and the live network's public doors.</p>
+    <div class="facts">
+      <div class="fact"><b>1313</b><span>chain id of the Asgard mainnet</span></div>
+      <div class="fact"><b>0</b><span>transaction fees; execution is recovered by post-mining</span></div>
+      <div class="fact"><b>7</b><span>token ledgers on one write path, 13 decimals each</span></div>
+      <div class="fact"><b>3 s</b><span>slot time, one sealing seat per slot</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <h2>The stack, from the wire up</h2>
+    <p class="prose">Each layer has a house name, and each is documented in the repository with what it proves and what it does not.</p>
+    <ol class="stack">
+      <li><div class="layer">Network</div><div><div class="names">SLNN · Rune · Bifrost · Ratatoskr · Praeco</div><p>Framing, encrypted handshake, gossip and peer discovery, addressed as <code>str://</code>.</p></div></li>
+      <li><div class="layer">Consensus</div><div><div class="names">Valkyrie · Gladsheim · Urd · Norn · Tyr</div><p>Attestations, seating, a recursive checkpoint fold and a single leader per slot.</p></div></li>
+      <li><div class="layer">Ledger</div><div><div class="names">Yggdrasil · Charon · Glasir · Skuld · Mimir</div><p>The only value path, the mempool, the state tree, reorganisation and snapshots.</p></div></li>
+      <li><div class="layer">Identity</div><div><div class="names">STR.Domains · Idunn · Handsal · Helgrind</div><p>Names held as wNFTs, signed two-party sales, and burn as the only way out.</p></div></li>
+      <li><div class="layer">Cryptography</div><div><div class="names">Aegis · hybrid identity · GodCypher · ZK13</div><p>Ed25519 with ML-DSA-65 and ML-KEM-768 (FIPS 204 and 203) for post-quantum identities.</p></div></li>
+      <li><div class="layer">Contracts</div><div><div class="names">AresLang · STARW VM</div><p>A contract language whose ABI is derived from source, run on a metered, deterministic VM.</p></div></li>
+      <li><div class="layer">Surfaces</div><div><div class="names">STR4TUS · Hostless · STR.talk</div><p>A browser for <code>str://</code>, sites with no host, and encrypted messaging between names.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="identity">
+  <div class="wrap split">
+    <div class="prose">
+      <h2>A name, not an address</h2>
+      <p>On Asgard you send to <b>alice.str</b>, not to forty hex characters. Every account registers an STR.Domain and locks 1,000 STR behind it. The name lives on chain as a wNFT and is proved in the state root.</p>
+      <p>A name changes hands only through <b>Handsal</b>: one sale, signed by both buyer and seller over the same bytes. The lock never returns; it travels with the name.</p>
+      <p><a href="https://github.com/SourcelessBlockchain/asgard/blob/main/docs/WNFT_IDENTITY.md">How STR.Domains work</a></p>
+    </div>
+    <div class="name-demo" aria-label="Example STR.Domain record">
+      <div class="domain">alice.str</div>
+      <dl>
+        <dt>Held as</dt><dd>wNFT, chain state</dd>
+        <dt>Locked</dt><dd>1,000 STR</dd>
+        <dt>Account</dt><dd>zk13str_… ed25519, or hybrid post-quantum</dd>
+        <dt>Transfers by</dt><dd>Handsal, signed by both sides</dd>
+        <dt>Network</dt><dd>Asgard, chain id 1313</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="wrap">
+    <h2>Read it, then build on it</h2>
+    <div class="shelf">
+      <div>
+        <a class="title" href="https://github.com/SourcelessBlockchain/asgard/tree/main/docs/papers">Papers</a>
+        <p>The white paper and litepaper, with what is measured, what is proved and what is not.</p>
+        <ul><li><a href="https://github.com/SourcelessBlockchain/asgard/blob/main/docs/papers/WHITEPAPER.md">White paper</a></li><li><a href="https://github.com/SourcelessBlockchain/asgard/blob/main/docs/papers/LITEPAPER.md">Litepaper</a></li><li><a href="https://github.com/SourcelessBlockchain/asgard/blob/main/docs/papers/INNOVATIONS.md">Innovations</a></li></ul>
+      </div>
+      <div>
+        <a class="title" href="https://github.com/SourcelessBlockchain/asgard/tree/main/docs">Protocol and guides</a>
+        <p>Architecture, consensus, hostless storage, the SLNN protocol, JSON-RPC and running a seat.</p>
+        <ul><li><a href="https://github.com/SourcelessBlockchain/asgard/blob/main/docs/ARCHITECTURE.md">Architecture</a></li><li><a href="https://github.com/SourcelessBlockchain/asgard/blob/main/docs/SLNN_PROTOCOL.md">SLNN protocol</a></li><li><a href="https://github.com/SourcelessBlockchain/asgard/blob/main/docs/JSON_RPC.md">JSON-RPC</a></li></ul>
+      </div>
+      <div>
+        <a class="title" href="https://github.com/SourcelessBlockchain/asgard/tree/main/sdk">SDKs</a>
+        <p>JavaScript and Python clients, held to the chain's conformance vectors, with no third-party runtime dependencies.</p>
+        <ul><li><a href="https://github.com/SourcelessBlockchain/asgard/tree/main/sdk/js">JavaScript SDK</a></li><li><a href="https://github.com/SourcelessBlockchain/asgard/tree/main/sdk/python">Python SDK</a></li><li><a href="https://github.com/SourcelessBlockchain/asgard/tree/main/packages/str-resolver">STR.Domain resolver</a></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>SourceLess Team</h3>
+        <p>Created by <a href="https://alexandrustratulat.io/">Alexandru Marius Stratulat</a> and the <a href="https://sourceless.net">SourceLess Team</a>.</p>
+        <p><a href="mailto:alex@sourceless.net">alex@sourceless.net</a></p>
+      </div>
+      <div>
+        <h3>Project</h3>
+        <p><a href="https://sourceless.net">sourceless.net</a></p>
+        <p><a href="https://github.com/SourcelessBlockchain">SourcelessBlockchain on GitHub</a></p>
+        <p><a href="https://github.com/alexccoin">alexccoin on GitHub</a></p>
+        <p><a href="https://github.com/SourcelessBlockchain/asgard/blob/main/SECURITY.md">Report a vulnerability</a></p>
+      </div>
+      <div>
+        <h3>Legal</h3>
+        <p><a href="https://github.com/SourcelessBlockchain/asgard/blob/main/LICENSE">License</a></p>
+        <p><a href="https://github.com/SourcelessBlockchain/asgard/blob/main/TRADEMARKS.md">Trademarks</a></p>
+        <p><a href="https://github.com/SourcelessBlockchain/asgard/blob/main/NOTICE">Notices</a></p>
+      </div>
+    </div>
+    <div class="legal">
+      <p>© 2026 Alexandru Marius Stratulat and the SourceLess Team. All rights reserved. Published source-visible: you may read it, and use needs written consent.</p>
+      <p>SourceLess™, SourceLess Asgard™, STR4TUS™, STR.Domains™, STR.talk™, IgniteHeX™, AresLang™ and GodCypher™ are marks of Alexandru Marius Stratulat and the SourceLess Team. Nothing on this page is an offer of securities or investment advice.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var N=1313, cx=260, cy=260, g=document.getElementById('seats'), ns='http://www.w3.org/2000/svg';
+  var rings=[244,226,208,190,172,154,136].map(function(r){return {r:r,n:0}});
+  // Spread the seats over four concentric rings in proportion to circumference.
+  var total=rings.reduce(function(s,x){return s+x.r},0), left=N;
+  rings.forEach(function(x,i){x.n=i===rings.length-1?left:Math.round(N*x.r/total);left-=x.n});
+  var dots=[];
+  rings.forEach(function(x){
+    for(var k=0;k<x.n;k++){
+      var a=-Math.PI/2+2*Math.PI*k/x.n, c=document.createElementNS(ns,'circle');
+      c.setAttribute('cx',(cx+x.r*Math.cos(a)).toFixed(2));
+      c.setAttribute('cy',(cy+x.r*Math.sin(a)).toFixed(2));
+      c.setAttribute('r','1.9'); c.setAttribute('fill','#5848E6'); c.setAttribute('opacity','.5');
+      g.appendChild(c); dots.push(c);
+    }
+  });
+  // Interleave ring order so consecutive seats sweep around the circle.
+  var order=dots.map(function(d,i){return i}).sort(function(a,b){
+    function ang(d){var v=Math.atan2(d.getAttribute('cy')-cy,d.getAttribute('cx')-cx)+Math.PI/2;return v<0?v+2*Math.PI:v}
+    return ang(dots[a])-ang(dots[b]);});
+  var readout=document.getElementById('readout'), slot=0, prev=null;
+  function lead(){
+    var seat=slot%N, d=dots[order[seat]];
+    if(prev){prev.setAttribute('fill','#5848E6');prev.setAttribute('r','1.9');prev.setAttribute('opacity','.5')}
+    d.setAttribute('fill','#7BC62A'); d.setAttribute('r','7'); d.setAttribute('opacity','1');
+    readout.textContent='seat '+(seat+1).toLocaleString('en')+' leads this slot';
+    prev=d; slot++;
+  }
+  lead();
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){ setInterval(lead,3000); }
+})();
+</script>
+</body>
+</html>

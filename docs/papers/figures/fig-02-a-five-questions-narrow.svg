@@ -1,0 +1,114 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 784" width="400" height="784" role="img" aria-labelledby="ti de">
+<title id="ti">Five questions, five components</title>
+<desc id="de">Consensus as five questions answered in order by Gladsheim, Tyr, PoE poe-v3, Skuld with Norn, and settlement by depth; a branch shows the irreversible line, which needs a measured two-thirds Valkyrie quorum, and the dormant Eiðr certificate.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#eceae6;
+    --s1:#bfb8ab; --s2:#d9d3c8; --s3:#a99f8f;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+      --ok:#8fcf9f; --okbg:#1b2a20; --gry:#a3a9b2; --grybg:#23262c;
+      --s1:#4d5461; --s2:#373c45; --s3:#626a78;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+      --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#f1efeb;
+      --s1:#bfb8ab; --s2:#e3ded5; --s3:#8f8676;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .ci{font-size:12px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .mi{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .okt{font-size:12px;font-weight:650;fill:var(--ok)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .band{fill:var(--band)}
+  .bgr{fill:var(--bg)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .okb{fill:var(--okbg);stroke:var(--ok);stroke-width:1.2}
+  .gyb{fill:var(--grybg);stroke:var(--gry);stroke-width:1.2;stroke-dasharray:5 3}
+  .dsh{fill:var(--chip);stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 3}
+  .out{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:6 4}
+  .shade{fill:var(--markbg)}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .ard{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+  .ln{stroke:var(--rule);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .rl{stroke:var(--mut);stroke-width:1;fill:none}
+  .grid{stroke:var(--rule);stroke-width:1;fill:none}
+  .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+  .rlk{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .rld{stroke:var(--mut);stroke-width:1.2;fill:none;stroke-dasharray:5 4}
+  .s1{fill:var(--s1)} .s2{fill:var(--s2)} .s3{fill:var(--s3)}
+  .sep{stroke:var(--bg);stroke-width:2}
+  .tag{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+  .dot{fill:var(--ink)}
+  .okf{fill:var(--ok)} .mkf{fill:var(--mark)} .ngs{stroke:var(--neg);stroke-width:2.6;fill:none}
+  .gys{fill:none;stroke:var(--gry);stroke-width:1.6}
+  .hat{fill:url(#h);stroke:var(--mut);stroke-width:1}
+</style>
+<rect width="400" height="784" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--chip)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--mut)" stroke-width="2"/></pattern></defs>
+<text class="t" x="12" y="40">Five questions, five components</text>
+<text class="s" x="12" y="62">Read top to bottom: each component answers one</text>
+<text class="s" x="12" y="80">question, and the next one depends on its answer.</text>
+<rect id="r1" x="12" y="100" width="376" height="69" rx="5" class="box"/>
+<text class="chip b" x="22" y="120.3" data-in="r1">1  Gladsheim</text>
+<text class="chip" x="22" y="137.3" data-in="r1">who may seal at H</text>
+<text class="cap" x="22" y="158.4" data-in="r1">epoch 128 blocks; Asgard 1,313 seats</text>
+<path class="ar" d="M200 171 L200 191" marker-end="url(#a)"/>
+<rect id="r2" x="12" y="192" width="376" height="69" rx="5" class="box"/>
+<text class="chip b" x="22" y="212.3" data-in="r2">2  Tyr</text>
+<text class="chip" x="22" y="229.3" data-in="r2">whose turn</text>
+<text class="cap" x="22" y="250.4" data-in="r2">slot 3,000 ms; leader = order[slot mod seats]</text>
+<path class="ar" d="M200 263 L200 283" marker-end="url(#a)"/>
+<rect id="r3" x="12" y="284" width="376" height="69" rx="5" class="box"/>
+<text class="chip b" x="22" y="304.4" data-in="r3">3  PoE poe-v3</text>
+<text class="chip" x="22" y="321.4" data-in="r3">what the producer did</text>
+<text class="cap" x="22" y="342.4" data-in="r3">every field recomputable</text>
+<path class="ar" d="M200 355 L200 375" marker-end="url(#a)"/>
+<rect id="r4" x="12" y="376" width="376" height="69" rx="5" class="box"/>
+<text class="chip b" x="22" y="396.4" data-in="r4">4  Skuld + Norn</text>
+<text class="chip" x="22" y="413.4" data-in="r4">which branch</text>
+<text class="cap" x="22" y="434.4" data-in="r4">order: slots filled → length → first slot → hash</text>
+<path class="ar" d="M200 447 L200 467" marker-end="url(#a)"/>
+<rect id="r5" x="12" y="468" width="376" height="48" rx="5" class="mk"/>
+<text class="chip b" x="22" y="488.4" data-in="r5">5  Settlement</text>
+<text class="chip" x="22" y="505.4" data-in="r5">depth 12 (4–127), ratchet</text>
+<path class="ar" d="M200 518 L200 538" marker-end="url(#a)"/>
+<path class="ar" d="M200 518 L200 538" marker-end="url(#a)"/>
+<rect id="r6" x="36" y="539" width="352" height="63" rx="5" class="ng"/>
+<text class="chip b" x="46" y="559.4" data-in="r6">Irreversible line</text>
+<text class="ci" x="46" y="575.4" data-in="r6">needs measured 2/3 Valkyrie quorum (876 of 1,313)</text>
+<text class="neg" x="46" y="591.4" data-in="r6">Asgard: not reached</text>
+<rect id="r7" x="36" y="614" width="352" height="62" rx="5" class="gyb"/>
+<text class="ci b" x="46" y="633.4" data-in="r7">Dormant (v6 Eiðr)</text>
+<text class="ci" x="46" y="649.4" data-in="r7">certificate of 107 of 160 committee votes in a</text>
+<text class="ci" x="46" y="665.4" data-in="r7">later block's records root</text>
+<text class="cap" x="12" y="702">Figure A. Five questions, five components; settlement is</text>
+<text class="cap" x="12" y="719">by depth, and Asgard has not reached the irreversible</text>
+<text class="cap" x="12" y="736">line.</text>
+<text class="cap" x="12" y="753">© 2026 A.M. Stratulat and the SourceLess Team.</text>
+<text class="cap" x="12" y="770">All rights reserved.</text>
+</svg>

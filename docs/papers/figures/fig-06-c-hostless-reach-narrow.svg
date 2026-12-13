@@ -1,0 +1,169 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 1017" width="400" height="1017" role="img" aria-labelledby="ti de">
+<title id="ti">The hostless layer's reach, September to December 2026</title>
+<desc id="de">A dated timeline from 2026-09-12 to 2026-12-11 of what the hostless layer gained, ten numbered markers keyed to a list. Beneath it, a flat line: the number of storage spaces on the live chain, measured as zero on 2026-10-27 and on 2026-11-16.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .band{fill:var(--band)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .dbox{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 4}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .ard{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:6 4}
+  .arg{stroke:var(--mut);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .arn{stroke:var(--neg);stroke-width:1.5;fill:none}
+  .ln{stroke:var(--rule);stroke-width:1.2;fill:none}
+  .lnd{stroke:var(--mut);stroke-width:1;fill:none;stroke-dasharray:3 4}
+  .lnk{stroke:var(--ink);stroke-width:1.2;fill:none}
+  .stk{stroke:var(--neg);stroke-width:1.4}
+  .styx{stroke:var(--ink);stroke-width:3}
+  .dot{fill:var(--ink)}
+  .bgf{fill:var(--bg)}
+</style>
+<rect width="400" height="1017" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--mut)"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--neg)"/></marker></defs>
+<text class="t" x="12.0" y="40.0">The hostless layer's reach,</text>
+<text class="t" x="12.0" y="62.0">September to December 2026</text>
+<text class="s" x="12.0" y="81.0">Markers sit on a to-scale date axis, keyed to the</text>
+<text class="s" x="12.0" y="98.0">list below. The lower line is a count: no space was</text>
+<text class="s" x="12.0" y="115.0">on the live chain at either measurement.</text>
+<text class="lab" x="12.0" y="144.0">WHAT THE LAYER COULD DO, BY DATE (axis to</text>
+<text class="lab" x="12.0" y="161.0">scale, in days)</text>
+<path class="lnk" d="M26.0 267.0 L374.0 267.0"/>
+<path class="lnk" d="M99.5 262.0 L99.5 272.0"/>
+<text class="cap" x="99.5" y="287.0" text-anchor="middle">1 Oct</text>
+<path class="lnk" d="M219.3 262.0 L219.3 272.0"/>
+<text class="cap" x="219.3" y="287.0" text-anchor="middle">1 Nov</text>
+<path class="lnk" d="M335.3 262.0 L335.3 272.0"/>
+<text class="cap" x="335.3" y="287.0" text-anchor="middle">1 Dec</text>
+<path class="lnk" d="M26.0 260.0 L26.0 274.0"/>
+<path class="lnk" d="M374.0 260.0 L374.0 274.0"/>
+<text class="cap b" x="26.0" y="303.0">2026-09-12</text>
+<text class="cap b" x="374.0" y="303.0" text-anchor="end">2026-12-11</text>
+<path class="lnk" d="M26.0 267.0 L26.0 255.0"/>
+<circle cx="26.0" cy="267.0" r="3.5" class="dot"/>
+<rect x="15.0" y="235.0" width="22.0" height="20.0" rx="10" class="box"/>
+<text class="cap b" x="26.0" y="250.0" text-anchor="middle">1</text>
+<path class="lnk" d="M33.7 267.0 L33.7 229.0"/>
+<circle cx="33.7" cy="267.0" r="3.5" class="dot"/>
+<rect x="22.7" y="209.0" width="22.0" height="20.0" rx="10" class="box"/>
+<text class="cap b" x="33.7" y="224.0" text-anchor="middle">2</text>
+<path class="lnk" d="M200.0 267.0 L200.0 255.0"/>
+<circle cx="200.0" cy="267.0" r="3.5" class="dot"/>
+<rect x="189.0" y="235.0" width="22.0" height="20.0" rx="10" class="box"/>
+<text class="cap b" x="200.0" y="250.0" text-anchor="middle">3</text>
+<path class="lnk" d="M211.6 267.0 L211.6 229.0"/>
+<circle cx="211.6" cy="267.0" r="3.5" class="dot"/>
+<rect x="200.6" y="209.0" width="22.0" height="20.0" rx="10" class="box"/>
+<text class="cap b" x="211.6" y="224.0" text-anchor="middle">4</text>
+<path class="lnk" d="M273.5 267.0 L273.5 255.0"/>
+<circle cx="273.5" cy="267.0" r="3.5" class="dot"/>
+<rect x="262.5" y="235.0" width="22.0" height="20.0" rx="10" class="box"/>
+<text class="cap b" x="273.5" y="250.0" text-anchor="middle">5</text>
+<path class="lnk" d="M285.1 267.0 L285.1 229.0"/>
+<circle cx="285.1" cy="267.0" r="3.5" class="dot"/>
+<rect x="274.1" y="209.0" width="22.0" height="20.0" rx="10" class="box"/>
+<text class="cap b" x="285.1" y="224.0" text-anchor="middle">6</text>
+<path class="lnk" d="M300.5 267.0 L300.5 255.0"/>
+<circle cx="300.5" cy="267.0" r="3.5" class="dot"/>
+<rect x="289.5" y="235.0" width="22.0" height="20.0" rx="10" class="box"/>
+<text class="cap b" x="300.5" y="250.0" text-anchor="middle">7</text>
+<path class="lnk" d="M331.5 267.0 L331.5 255.0"/>
+<circle cx="331.5" cy="267.0" r="3.5" class="dot"/>
+<rect x="320.5" y="235.0" width="22.0" height="20.0" rx="10" class="box"/>
+<text class="cap b" x="331.5" y="250.0" text-anchor="middle">8</text>
+<path class="lnk" d="M339.2 267.0 L339.2 229.0"/>
+<circle cx="339.2" cy="267.0" r="3.5" class="dot"/>
+<rect x="328.2" y="209.0" width="22.0" height="20.0" rx="10" class="box"/>
+<text class="cap b" x="339.2" y="224.0" text-anchor="middle">9</text>
+<path class="lnk" d="M370.1 267.0 L370.1 255.0"/>
+<circle cx="370.1" cy="267.0" r="3.5" class="dot"/>
+<rect x="359.1" y="235.0" width="22.0" height="20.0" rx="10" class="box"/>
+<text class="cap b" x="370.1" y="250.0" text-anchor="middle">10</text>
+<text class="lab" x="12.0" y="324.0">SPACES ON THE LIVE CHAIN (count; axis starts</text>
+<text class="lab" x="12.0" y="341.0">at 0)</text>
+<path class="lnk" d="M26.0 363.0 L26.0 393.0"/>
+<text class="cap" x="21.0" y="367.0" text-anchor="end">1</text>
+<path class="lnk" d="M23.0 363.0 L26.0 363.0"/>
+<path class="lnk" d="M26.0 393.0 L374.0 393.0"/>
+<text class="cap" x="22.0" y="397.0" text-anchor="end">0</text>
+<rect x="196.0" y="389.0" width="8.0" height="8.0" rx="1" class="mk"/>
+<rect x="273.3" y="389.0" width="8.0" height="8.0" rx="1" class="mk"/>
+<text class="cap" x="12.0" y="413.0">Spaces on live chain: 0 — measured 2026-10-27 at height</text>
+<text class="cap" x="12.0" y="429.0">15,048 and 2026-11-16 at height 33,282 (squares).</text>
+<rect x="12.0" y="449.0" width="22.0" height="20.0" rx="10" class="box"/>
+<text class="cap b" x="23.0" y="464.0" text-anchor="middle">1</text>
+<text class="chip b" x="42.0" y="464.0">2026-09-12</text>
+<text class="chip" x="42.0" y="481.0">strblk space + submitOortRecord door</text>
+<rect x="12.0" y="495.0" width="22.0" height="20.0" rx="10" class="box"/>
+<text class="cap b" x="23.0" y="510.0" text-anchor="middle">2</text>
+<text class="chip b" x="42.0" y="510.0">2026-09-14</text>
+<text class="chip" x="42.0" y="527.0">Lagrange --light, Kuiper CSV, space rotate</text>
+<rect x="12.0" y="541.0" width="22.0" height="20.0" rx="10" class="box"/>
+<text class="cap b" x="23.0" y="556.0" text-anchor="middle">3</text>
+<text class="chip b" x="42.0" y="556.0">2026-10-27</text>
+<text class="chip" x="42.0" y="573.0">Aerogel, live-chain fixes</text>
+<rect x="12.0" y="587.0" width="22.0" height="20.0" rx="10" class="box"/>
+<text class="cap b" x="23.0" y="602.0" text-anchor="middle">4</text>
+<text class="chip b" x="42.0" y="602.0">2026-10-30</text>
+<text class="chip" x="42.0" y="619.0">Perihelion key envelopes</text>
+<rect x="12.0" y="633.0" width="22.0" height="20.0" rx="10" class="box"/>
+<text class="cap b" x="23.0" y="648.0" text-anchor="middle">5</text>
+<text class="chip b" x="42.0" y="648.0">2026-11-15</text>
+<text class="chip" x="42.0" y="665.0">Hill admission</text>
+<rect x="12.0" y="679.0" width="22.0" height="20.0" rx="10" class="box"/>
+<text class="cap b" x="23.0" y="694.0" text-anchor="middle">6</text>
+<text class="chip b" x="42.0" y="694.0">2026-11-18</text>
+<text class="chip" x="42.0" y="711.0">Corona + Albedo, all Kuiper adapters</text>
+<rect x="12.0" y="725.0" width="22.0" height="20.0" rx="10" class="box"/>
+<text class="cap b" x="23.0" y="740.0" text-anchor="middle">7</text>
+<text class="chip b" x="42.0" y="740.0">2026-11-22</text>
+<text class="chip" x="42.0" y="757.0">Pithos keeper, Kibisis</text>
+<rect x="12.0" y="771.0" width="22.0" height="20.0" rx="10" class="box"/>
+<text class="cap b" x="23.0" y="786.0" text-anchor="middle">8</text>
+<text class="chip b" x="42.0" y="786.0">2026-11-30</text>
+<text class="chip" x="42.0" y="803.0">earlier versions, byte ranges, Huygens, Transit</text>
+<rect x="12.0" y="817.0" width="22.0" height="20.0" rx="10" class="box"/>
+<text class="cap b" x="23.0" y="832.0" text-anchor="middle">9</text>
+<text class="chip b" x="42.0" y="832.0">2026-12-02</text>
+<text class="chip" x="42.0" y="849.0">Xenia sharing, tables</text>
+<rect x="12.0" y="863.0" width="22.0" height="20.0" rx="10" class="box"/>
+<text class="cap b" x="23.0" y="878.0" text-anchor="middle">10</text>
+<text class="chip b" x="42.0" y="878.0">2026-12-10/11</text>
+<text class="chip" x="42.0" y="895.0">18 STR. sites, one name</text>
+<text class="cap" x="12.0" y="931.0">Hostless capability grew from 2026-09-12 to 2026-12-11,</text>
+<text class="cap" x="12.0" y="948.0">while spaces on the live chain measured 0 at both</text>
+<text class="cap" x="12.0" y="965.0">checks.</text>
+<text class="cap" x="12.0" y="982.0">© 2026 A.M. Stratulat and the SourceLess Team.</text>
+<text class="cap" x="12.0" y="999">All rights reserved.</text>
+</svg>

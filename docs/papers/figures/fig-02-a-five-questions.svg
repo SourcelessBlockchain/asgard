@@ -1,0 +1,122 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 464" width="820" height="464" role="img" aria-labelledby="ti de">
+<title id="ti">Five questions, five components</title>
+<desc id="de">Consensus as five questions answered in order by Gladsheim, Tyr, PoE poe-v3, Skuld with Norn, and settlement by depth; a branch shows the irreversible line, which needs a measured two-thirds Valkyrie quorum, and the dormant Eiðr certificate.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#eceae6;
+    --s1:#bfb8ab; --s2:#d9d3c8; --s3:#a99f8f;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+      --ok:#8fcf9f; --okbg:#1b2a20; --gry:#a3a9b2; --grybg:#23262c;
+      --s1:#4d5461; --s2:#373c45; --s3:#626a78;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+      --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#f1efeb;
+      --s1:#bfb8ab; --s2:#e3ded5; --s3:#8f8676;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .ci{font-size:12px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .mi{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .okt{font-size:12px;font-weight:650;fill:var(--ok)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .band{fill:var(--band)}
+  .bgr{fill:var(--bg)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .okb{fill:var(--okbg);stroke:var(--ok);stroke-width:1.2}
+  .gyb{fill:var(--grybg);stroke:var(--gry);stroke-width:1.2;stroke-dasharray:5 3}
+  .dsh{fill:var(--chip);stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 3}
+  .out{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:6 4}
+  .shade{fill:var(--markbg)}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .ard{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+  .ln{stroke:var(--rule);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .rl{stroke:var(--mut);stroke-width:1;fill:none}
+  .grid{stroke:var(--rule);stroke-width:1;fill:none}
+  .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+  .rlk{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .rld{stroke:var(--mut);stroke-width:1.2;fill:none;stroke-dasharray:5 4}
+  .s1{fill:var(--s1)} .s2{fill:var(--s2)} .s3{fill:var(--s3)}
+  .sep{stroke:var(--bg);stroke-width:2}
+  .tag{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+  .dot{fill:var(--ink)}
+  .okf{fill:var(--ok)} .mkf{fill:var(--mark)} .ngs{stroke:var(--neg);stroke-width:2.6;fill:none}
+  .gys{fill:none;stroke:var(--gry);stroke-width:1.6}
+  .hat{fill:url(#h);stroke:var(--mut);stroke-width:1}
+</style>
+<rect width="820" height="464" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--chip)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--mut)" stroke-width="2"/></pattern></defs>
+<text class="t" x="22" y="40">Five questions, five components</text>
+<text class="s" x="22" y="62">Read left to right: each component answers one question, and the next one depends on its answer.</text>
+<rect id="r1" x="22" y="86" width="139.2" height="118" rx="5" class="box"/>
+<text class="chip b" x="32" y="106.3" data-in="r1">1  Gladsheim</text>
+<text class="chip" x="32" y="123.3" data-in="r1">who may seal at</text>
+<text class="chip" x="32" y="140.3" data-in="r1">H</text>
+<text class="cap" x="32" y="161.4" data-in="r1">epoch 128 blocks;</text>
+<text class="cap" x="32" y="177.4" data-in="r1">Asgard</text>
+<text class="cap" x="32" y="193.4" data-in="r1">1,313 seats</text>
+<path class="ar" d="M163.2 145 L179.2 145" marker-end="url(#a)"/>
+<rect id="r2" x="181.2" y="86" width="139.2" height="118" rx="5" class="box"/>
+<text class="chip b" x="191.2" y="106.3" data-in="r2">2  Tyr</text>
+<text class="chip" x="191.2" y="123.3" data-in="r2">whose turn</text>
+<text class="cap" x="191.2" y="144.4" data-in="r2">slot 3,000 ms;</text>
+<text class="cap" x="191.2" y="160.4" data-in="r2">leader =</text>
+<text class="cap" x="191.2" y="176.4" data-in="r2">order[slot mod</text>
+<text class="cap" x="191.2" y="192.4" data-in="r2">seats]</text>
+<path class="ar" d="M322.4 145 L338.4 145" marker-end="url(#a)"/>
+<rect id="r3" x="340.4" y="86" width="139.2" height="118" rx="5" class="box"/>
+<text class="chip b" x="350.4" y="106.3" data-in="r3">3  PoE poe-v3</text>
+<text class="chip" x="350.4" y="123.3" data-in="r3">what the</text>
+<text class="chip" x="350.4" y="140.3" data-in="r3">producer did</text>
+<text class="cap" x="350.4" y="161.4" data-in="r3">every field</text>
+<text class="cap" x="350.4" y="177.4" data-in="r3">recomputable</text>
+<path class="ar" d="M481.6 145 L497.6 145" marker-end="url(#a)"/>
+<rect id="r4" x="499.6" y="86" width="139.2" height="118" rx="5" class="box"/>
+<text class="chip b" x="509.6" y="106.3" data-in="r4">4  Skuld + Norn</text>
+<text class="chip" x="509.6" y="123.3" data-in="r4">which branch</text>
+<text class="cap" x="509.6" y="144.4" data-in="r4">order: slots</text>
+<text class="cap" x="509.6" y="160.4" data-in="r4">filled → length →</text>
+<text class="cap" x="509.6" y="176.4" data-in="r4">first slot → hash</text>
+<path class="ar" d="M640.8 145 L656.8 145" marker-end="url(#a)"/>
+<rect id="r5" x="658.8" y="86" width="139.2" height="118" rx="5" class="mk"/>
+<text class="chip b" x="668.8" y="106.3" data-in="r5">5  Settlement</text>
+<text class="chip" x="668.8" y="123.3" data-in="r5">depth 12</text>
+<text class="chip" x="668.8" y="140.3" data-in="r5">(4–127), ratchet</text>
+<path class="ar" d="M728.4 206 L728.4 234" marker-end="url(#a)"/>
+<rect id="r6" x="468" y="235" width="330" height="79" rx="5" class="ng"/>
+<text class="chip b" x="478" y="255.3" data-in="r6">Irreversible line</text>
+<text class="ci" x="478" y="271.4" data-in="r6">needs measured 2/3 Valkyrie quorum (876 of</text>
+<text class="ci" x="478" y="287.4" data-in="r6">1,313)</text>
+<text class="neg" x="478" y="303.4" data-in="r6">Asgard: not reached</text>
+<rect id="r7" x="468" y="328" width="330" height="62" rx="5" class="gyb"/>
+<text class="ci b" x="478" y="347.4" data-in="r7">Dormant (v6 Eiðr)</text>
+<text class="ci" x="478" y="363.4" data-in="r7">certificate of 107 of 160 committee votes in a</text>
+<text class="ci" x="478" y="379.4" data-in="r7">later block's records root</text>
+<text class="cap" x="22" y="416">Figure A. Five questions, five components; settlement is by depth, and Asgard has not reached the irreversible</text>
+<text class="cap" x="22" y="433">line.</text>
+<text class="cap" x="22" y="450">© 2026 A.M. Stratulat and the SourceLess Team. All rights reserved.</text>
+</svg>

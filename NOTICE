@@ -1,0 +1,30 @@
+SourceLess Asgard — public documentation, specifications and client SDKs
+Copyright (c) 2026 Alexandru Marius Stratulat and the SourceLess Team
+alex@sourceless.net · https://alexandrustratulat.io/ · https://sourceless.net
+https://github.com/SourcelessBlockchain/asgard
+
+The project's own material is governed by LICENSE (proprietary, source-visible,
+all rights reserved). SourceLess™, SourceLess Asgard™, STR4TUS™, STR.Domains™,
+STR.talk™, IgniteHeX™, AresLang™ and GodCypher™ are marks of Alexandru Marius
+Stratulat and the SourceLess Team; see TRADEMARKS.md.
+
+--------------------------------------------------------------------------------
+Third-party components
+--------------------------------------------------------------------------------
+
+Runtime: the client SDKs in sdk/js, sdk/python, packages/asgard-client and
+packages/str-resolver have no third-party runtime dependencies. They use the
+platform's own standard libraries (WebCrypto, node:crypto, Python hashlib).
+
+Development only (not distributed with the SDKs), each under its own license:
+  - TypeScript   Copyright (c) Microsoft Corporation (Apache-2.0)
+  - Vitest       Copyright (c) VoidZero Inc. and Vitest contributors (MIT)
+  - Vite         Copyright (c) VoidZero Inc. and Vite contributors (MIT)
+  - @types/node  Copyright (c) DefinitelyTyped contributors (MIT)
+
+Fonts and brand assets in assets/brand are the property of the SourceLess Team
+unless stated otherwise in that folder.
+
+Fonts on the website (site/fonts), under the SIL Open Font License 1.1:
+  - Archivo   Copyright 2020 The Archivo Project Authors
+  - Literata  Copyright 2017 The Literata Project Authors

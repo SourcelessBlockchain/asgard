@@ -1,0 +1,134 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 785" width="400" height="785" role="img" aria-labelledby="ti de">
+<title id="ti">The HEX boundary</title>
+<desc id="de">Three columns: IgniteHeX, the hosted app; Asgard HEX, served by the node; and CCoin Bank, off chain. Wallet balances, swaps, the liquidity dashboard and governance map IN to the Gna wallet, the STR to WSTR wrap, exchange cards and vaults, and Odin governance. Fiat and banking go to CCoin Bank, class BANK. Members move to Fardagar claims by signed claims under a Merkle root; no keys cross. CCoin Finance is listed under settlement with no code path.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    --ok:#2c6a38; --okbg:#e4f2e6; --gr:#5d636c; --grbg:#e9e8e5;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+      --ok:#8fd19e; --okbg:#1a2d1f; --gr:#aab0b9; --grbg:#363a42;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+      --ok:#2c6a38; --okbg:#e4f2e6; --gr:#5d636c; --grbg:#eeedeb;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .mi{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--ink)}
+  .cap{font-size:12px;fill:var(--mut)}
+  .c12{font-size:12px}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .okt{font-size:12px;font-weight:650;fill:var(--ok)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .grt{font-size:12px;font-weight:650;fill:var(--gr)}
+  .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+  .band{fill:var(--band)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .ok{fill:var(--okbg);stroke:var(--ok);stroke-width:1.2}
+  .gr{fill:var(--grbg);stroke:var(--gr);stroke-width:1}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .arg{stroke:var(--gr);stroke-width:1.3;fill:none}
+  .arn{stroke:var(--neg);stroke-width:1.5;fill:none}
+  .ln{stroke:var(--rule);stroke-width:1;fill:none}
+  .lnk{stroke:var(--ink);stroke-width:1;fill:none}
+  .life{stroke:var(--mut);stroke-width:1;stroke-dasharray:4 4;fill:none}
+  .d{stroke-dasharray:6 4}
+  .dt{stroke-dasharray:1.5 3}
+  .hatch{fill:url(#h);stroke:var(--mut);stroke-width:1.2;stroke-dasharray:6 4}
+</style>
+<rect width="400" height="785" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--gr)"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--neg)"/></marker><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--bg)"/><line x1="0" y1="0" x2="0" y2="8" stroke="var(--rule)" stroke-width="3"/></pattern></defs>
+<text class="t" x="12" y="34">The HEX boundary</text>
+<text class="s" x="12" y="56">HEX = IgniteHeX functions minus banking. Classes are</text>
+<text class="s" x="12" y="74">from the HEX scope rule (2026-11-30):</text>
+<text class="s" x="12" y="92">IN = HEX takes the function over · BANK = stays</text>
+<text class="s" x="12" y="110">with the bank, off chain.</text>
+<text class="lab" x="12" y="144">IGNITEHEX → CLASS → ASGARD HEX</text>
+<rect x="12" y="154" width="140" height="50" rx="5" class="box"/>
+<text class="chip b" x="22" y="175">Wallet balances</text>
+<text class="c12" x="22" y="191">database rows</text>
+<rect x="208" y="154" width="180" height="50" rx="5" class="box"/>
+<text class="chip b" x="218" y="175">Gna wallet (chain</text>
+<text class="chip b" x="218" y="191">state)</text>
+<path class="ar" d="M152 179 L207 179" marker-end="url(#a)"/>
+<rect x="165.9" y="169" width="28.2" height="20" rx="4" class="box"/>
+<text class="c12 b" x="180" y="183.5" text-anchor="middle">IN</text>
+<rect x="12" y="212" width="140" height="34" rx="5" class="box"/>
+<text class="chip b" x="22" y="233">Swaps</text>
+<rect x="208" y="212" width="180" height="34" rx="5" class="box"/>
+<text class="chip b" x="218" y="233">Wrap STR↔WSTR 1:1</text>
+<path class="ar" d="M152 229 L207 229" marker-end="url(#a)"/>
+<rect x="165.9" y="219" width="28.2" height="20" rx="4" class="box"/>
+<text class="c12 b" x="180" y="233.5" text-anchor="middle">IN</text>
+<rect x="12" y="254" width="140" height="50" rx="5" class="box"/>
+<text class="chip b" x="22" y="275">Liquidity</text>
+<text class="chip b" x="22" y="291">dashboard</text>
+<rect x="208" y="254" width="180" height="50" rx="5" class="box"/>
+<text class="chip b" x="218" y="275">Exchange cards and</text>
+<text class="chip b" x="218" y="291">vaults</text>
+<path class="ar" d="M152 279 L207 279" marker-end="url(#a)"/>
+<rect x="165.9" y="269" width="28.2" height="20" rx="4" class="box"/>
+<text class="c12 b" x="180" y="283.5" text-anchor="middle">IN</text>
+<rect x="12" y="312" width="140" height="34" rx="5" class="box"/>
+<text class="chip b" x="22" y="333">Governance</text>
+<rect x="208" y="312" width="180" height="34" rx="5" class="box"/>
+<text class="chip b" x="218" y="333">Odin governance</text>
+<path class="ar" d="M152 329 L207 329" marker-end="url(#a)"/>
+<rect x="165.9" y="319" width="28.2" height="20" rx="4" class="box"/>
+<text class="c12 b" x="180" y="333.5" text-anchor="middle">IN</text>
+<rect x="12" y="354" width="140" height="66" rx="5" class="box" style="stroke-dasharray:5 4"/>
+<text class="c12" x="22" y="375">signed claims,</text>
+<text class="c12" x="22" y="391">Merkle root; no</text>
+<text class="c12" x="22" y="407">keys cross</text>
+<rect x="208" y="354" width="180" height="66" rx="5" class="box"/>
+<text class="chip b" x="218" y="375">Fardagar claims</text>
+<path class="ar d" d="M152 387 L207 387" marker-end="url(#a)"/>
+<text class="lab" x="12" y="440">ALSO IN ASGARD HEX</text>
+<rect x="12" y="448" width="70" height="27" rx="5" class="box"/>
+<text class="c12" x="47" y="466" text-anchor="middle">/hex STR</text>
+<rect x="89" y="448" width="81.85" height="27" rx="5" class="box"/>
+<text class="c12" x="129.9" y="466" text-anchor="middle">/hex/name</text>
+<rect x="177.85" y="448" width="88.5" height="27" rx="5" class="box"/>
+<text class="c12" x="222.1" y="466" text-anchor="middle">/hex/token</text>
+<rect x="12" y="485" width="376" height="50" rx="8" class="box" style="stroke-dasharray:1.5 3;stroke:var(--ink);stroke-width:1.4"/>
+<text class="chip b" x="24" y="506">CCoin Finance</text>
+<text class="c12" x="24" y="523">Settlement (listed; no code path)</text>
+<text class="lab" x="12" y="559">IGNITEHEX → BANK → CCOIN BANK (OFF CHAIN)</text>
+<rect x="12" y="569" width="140" height="50" rx="5" class="box"/>
+<text class="chip b" x="22" y="590">Fiat and</text>
+<text class="chip b" x="22" y="606">banking</text>
+<path class="ar" d="M152 586 L207 586" marker-end="url(#a)"/>
+<rect x="158.8" y="576" width="42.4" height="20" rx="4" class="ng"/>
+<text class="neg" x="180" y="590.5" text-anchor="middle">BANK</text>
+<rect x="208" y="569" width="180" height="126" rx="8" class="band"/>
+<text class="c12 b" x="220" y="591">Fiat accounts</text>
+<text class="c12 b" x="220" y="613">Cards</text>
+<text class="c12 b" x="220" y="635">Fiat ramps</text>
+<text class="c12 b" x="220" y="657">Banking KYC</text>
+<text class="c12 b" x="220" y="679">Loans and interest</text>
+<text class="cap" x="12" y="713">Figure A. Only HEX is written into Asgard's code; CCoin</text>
+<text class="cap" x="12" y="730">Finance and CCoin Bank have no code path into it.</text>
+<text class="cap" x="12" y="747">© 2026 A.M. Stratulat and the SourceLess Team.</text>
+<text class="cap" x="12" y="764">All rights reserved.</text>
+</svg>

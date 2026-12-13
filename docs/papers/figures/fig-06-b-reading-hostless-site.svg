@@ -1,0 +1,162 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 690" width="820" height="690" role="img" aria-labelledby="ti de">
+<title id="ti">Reading a hostless site: STR.name to verified page</title>
+<desc id="de">Eight checks a reader runs to turn an STR.name into a served page, each with the status code it refuses with. Steps 2 to 4 ask both the chain door and the holder door and require them to agree. The page is served only after every chunk is checked against the anchored root and every file hash matches.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .band{fill:var(--band)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .dbox{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 4}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .ard{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:6 4}
+  .arg{stroke:var(--mut);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .arn{stroke:var(--neg);stroke-width:1.5;fill:none}
+  .ln{stroke:var(--rule);stroke-width:1.2;fill:none}
+  .lnd{stroke:var(--mut);stroke-width:1;fill:none;stroke-dasharray:3 4}
+  .lnk{stroke:var(--ink);stroke-width:1.2;fill:none}
+  .stk{stroke:var(--neg);stroke-width:1.4}
+  .styx{stroke:var(--ink);stroke-width:3}
+  .dot{fill:var(--ink)}
+  .bgf{fill:var(--bg)}
+</style>
+<rect width="820" height="690" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--mut)"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--neg)"/></marker></defs>
+<text class="t" x="22.0" y="40.0">Reading a hostless site: STR.name to verified page</text>
+<text class="s" x="22.0" y="59.0">Left to right, top row then bottom row. Each step either passes on or refuses with the status code beneath</text>
+<text class="s" x="22.0" y="76.0">it. Steps 2–4 ask both doors and require them to agree.</text>
+<rect x="225.0" y="94.0" width="561.0" height="24.0" rx="4" class="band"/>
+<text class="lab" x="215.0" y="111.0" text-anchor="end">CHAIN DOOR</text>
+<rect x="225.0" y="124.0" width="561.0" height="24.0" rx="4" class="band"/>
+<text class="lab" x="215.0" y="141.0" text-anchor="end">HOLDER DOOR</text>
+<rect x="40.0" y="166.0" width="167.0" height="116.0" rx="5" class="box"/>
+<text class="chip b" x="50.0" y="187.0">1</text>
+<text class="chip" x="50.0" y="204.0">str://example →</text>
+<text class="chip" x="50.0" y="221.0">STR.example</text>
+<rect x="50.0" y="298.0" width="147.0" height="64.0" rx="5" class="ng"/>
+<text class="neg" x="60.0" y="318.0">refuses</text>
+<text class="cap" x="60.0" y="334.0">400 if not an</text>
+<text class="cap" x="60.0" y="350.0">STR.name</text>
+<path class="arn" d="M123.5 282.0 L123.5 297.0" marker-end="url(#n)"/>
+<path class="ar" d="M207.0 224.0 L230.0 224.0" marker-end="url(#a)"/>
+<rect x="231.0" y="166.0" width="167.0" height="116.0" rx="5" class="box"/>
+<text class="chip b" x="241.0" y="187.0">2</text>
+<text class="chip" x="241.0" y="204.0">Genesis pin: chain</text>
+<text class="chip" x="241.0" y="221.0">door = holder door</text>
+<rect x="241.0" y="298.0" width="147.0" height="64.0" rx="5" class="ng"/>
+<text class="neg" x="251.0" y="318.0">refuses</text>
+<text class="cap" x="251.0" y="334.0">502</text>
+<path class="arn" d="M314.5 282.0 L314.5 297.0" marker-end="url(#n)"/>
+<path class="ar" d="M398.0 224.0 L421.0 224.0" marker-end="url(#a)"/>
+<path class="lnk" d="M314.5 106.0 L314.5 166.0"/>
+<circle cx="314.5" cy="106.0" r="4" class="dot"/>
+<circle cx="314.5" cy="136.0" r="4" class="dot"/>
+<rect x="422.0" y="166.0" width="167.0" height="116.0" rx="5" class="box"/>
+<text class="chip b" x="432.0" y="187.0">3</text>
+<text class="chip" x="432.0" y="204.0">findDomain: held,</text>
+<text class="chip" x="432.0" y="221.0">proved,</text>
+<text class="chip" x="432.0" y="238.0">standing=held</text>
+<text class="cap" x="432.0" y="254.0">domainHolder /</text>
+<text class="cap" x="432.0" y="270.0">domainOf agree</text>
+<rect x="432.0" y="298.0" width="147.0" height="64.0" rx="5" class="ng"/>
+<text class="neg" x="442.0" y="318.0">refuses</text>
+<text class="cap" x="442.0" y="334.0">404 / 409 / 503</text>
+<path class="arn" d="M505.5 282.0 L505.5 297.0" marker-end="url(#n)"/>
+<path class="ar" d="M589.0 224.0 L612.0 224.0" marker-end="url(#a)"/>
+<path class="lnk" d="M505.5 106.0 L505.5 166.0"/>
+<circle cx="505.5" cy="106.0" r="4" class="dot"/>
+<circle cx="505.5" cy="136.0" r="4" class="dot"/>
+<rect x="613.0" y="166.0" width="167.0" height="116.0" rx="5" class="box"/>
+<text class="chip b" x="623.0" y="187.0">4</text>
+<text class="chip" x="623.0" y="204.0">Site space =</text>
+<text class="chip" x="623.0" y="221.0">spaceIdFor(holder,</text>
+<text class="chip" x="623.0" y="238.0">'site','')</text>
+<text class="cap" x="623.0" y="254.0">space asked of both</text>
+<text class="cap" x="623.0" y="270.0">doors, 6 fields equal</text>
+<rect x="623.0" y="298.0" width="147.0" height="64.0" rx="5" class="ng"/>
+<text class="neg" x="633.0" y="318.0">refuses</text>
+<text class="cap" x="633.0" y="334.0">503 on any</text>
+<text class="cap" x="633.0" y="350.0">disagreement</text>
+<path class="arn" d="M696.5 282.0 L696.5 297.0" marker-end="url(#n)"/>
+<path class="lnk" d="M696.5 106.0 L696.5 166.0"/>
+<circle cx="696.5" cy="106.0" r="4" class="dot"/>
+<circle cx="696.5" cy="136.0" r="4" class="dot"/>
+<rect x="40.0" y="392.0" width="167.0" height="101.0" rx="5" class="box"/>
+<text class="chip b" x="50.0" y="413.0">5</text>
+<text class="chip" x="50.0" y="430.0">public, free,</text>
+<text class="chip" x="50.0" y="447.0">creator domain =</text>
+<text class="chip" x="50.0" y="464.0">name, creator =</text>
+<text class="chip" x="50.0" y="481.0">holder</text>
+<rect x="50.0" y="509.0" width="147.0" height="48.0" rx="5" class="ng"/>
+<text class="neg" x="60.0" y="529.0">refuses</text>
+<text class="cap" x="60.0" y="545.0">409</text>
+<path class="arn" d="M123.5 493.0 L123.5 508.0" marker-end="url(#n)"/>
+<path class="ar" d="M207.0 442.5 L230.0 442.5" marker-end="url(#a)"/>
+<rect x="231.0" y="392.0" width="167.0" height="101.0" rx="5" class="box"/>
+<text class="chip b" x="241.0" y="413.0">6</text>
+<text class="chip" x="241.0" y="430.0">Manifest → verify</text>
+<text class="chip" x="241.0" y="447.0">against anchored</text>
+<text class="chip" x="241.0" y="464.0">root</text>
+<rect x="241.0" y="509.0" width="147.0" height="48.0" rx="5" class="ng"/>
+<text class="neg" x="251.0" y="529.0">refuses</text>
+<text class="cap" x="251.0" y="545.0">502</text>
+<path class="arn" d="M314.5 493.0 L314.5 508.0" marker-end="url(#n)"/>
+<path class="ar" d="M398.0 442.5 L421.0 442.5" marker-end="url(#a)"/>
+<rect x="422.0" y="392.0" width="167.0" height="101.0" rx="5" class="box"/>
+<text class="chip b" x="432.0" y="413.0">7</text>
+<text class="chip" x="432.0" y="430.0">Each chunk: Merkle</text>
+<text class="chip" x="432.0" y="447.0">path ✓ → then</text>
+<text class="chip" x="432.0" y="464.0">decrypt</text>
+<text class="cap" x="432.0" y="480.0">4 lanes, max 8</text>
+<rect x="432.0" y="509.0" width="147.0" height="48.0" rx="5" class="ng"/>
+<text class="neg" x="442.0" y="529.0">refuses</text>
+<text class="cap" x="442.0" y="545.0">502</text>
+<path class="arn" d="M505.5 493.0 L505.5 508.0" marker-end="url(#n)"/>
+<path class="ar" d="M589.0 442.5 L612.0 442.5" marker-end="url(#a)"/>
+<rect x="613.0" y="392.0" width="167.0" height="101.0" rx="5" class="box"/>
+<text class="chip b" x="623.0" y="413.0">8</text>
+<text class="chip" x="623.0" y="430.0">Corona unpack: index</text>
+<text class="chip" x="623.0" y="447.0">canonical, every</text>
+<text class="chip" x="623.0" y="464.0">sha256 ✓</text>
+<rect x="623.0" y="509.0" width="147.0" height="48.0" rx="5" class="ng"/>
+<text class="neg" x="633.0" y="529.0">refuses</text>
+<text class="cap" x="633.0" y="545.0">502</text>
+<path class="arn" d="M696.5 493.0 L696.5 508.0" marker-end="url(#n)"/>
+<path class="ar" d="M780.0 224.0 L794.0 224.0 L794.0 377.0 L26.0 377.0 L26.0 442.5 L39.0 442.5" marker-end="url(#a)"/>
+<rect x="40.0" y="581.0" width="710.0" height="33.0" rx="5" class="mk"/>
+<text class="chip b" x="395.0" y="602.0" text-anchor="middle">Serve: CSP sandbox, script-src 'none'; untyped 403</text>
+<path class="ar" d="M780.0 442.5 L794.0 442.5 L794.0 597.5 L751.0 597.5" marker-end="url(#a)"/>
+<text class="cap" x="22.0" y="638.0">A hostless page is served only after eight checks pass; any failed check refuses with the status code shown, and</text>
+<text class="cap" x="22.0" y="655.0">nothing is served.</text>
+<text class="cap" x="22.0" y="672.0">© 2026 A.M. Stratulat and the SourceLess Team. All rights reserved.</text>
+</svg>

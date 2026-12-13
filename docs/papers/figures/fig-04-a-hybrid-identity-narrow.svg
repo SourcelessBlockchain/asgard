@@ -1,0 +1,157 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 1175" width="400" height="1175" role="img" aria-labelledby="ti de">
+<title id="ti">Hybrid signature and address</title>
+<desc id="de">One hybrid identity binds an ed25519 key and an ML-DSA-65 key into one address; a message with its surface context is signed by both; the verifier refuses unless the suite, the lengths, the address binding and both signatures all hold.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#eceae6;
+    --s1:#bfb8ab; --s2:#d9d3c8; --s3:#a99f8f;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+      --ok:#8fcf9f; --okbg:#1b2a20; --gry:#a3a9b2; --grybg:#23262c;
+      --s1:#4d5461; --s2:#373c45; --s3:#626a78;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+      --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#f1efeb;
+      --s1:#bfb8ab; --s2:#e3ded5; --s3:#8f8676;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .ci{font-size:12px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .mi{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .okt{font-size:12px;font-weight:650;fill:var(--ok)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .band{fill:var(--band)}
+  .bgr{fill:var(--bg)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .okb{fill:var(--okbg);stroke:var(--ok);stroke-width:1.2}
+  .gyb{fill:var(--grybg);stroke:var(--gry);stroke-width:1.2;stroke-dasharray:5 3}
+  .dsh{fill:var(--chip);stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 3}
+  .out{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:6 4}
+  .shade{fill:var(--markbg)}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .ard{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+  .ln{stroke:var(--rule);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .rl{stroke:var(--mut);stroke-width:1;fill:none}
+  .grid{stroke:var(--rule);stroke-width:1;fill:none}
+  .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+  .rlk{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .rld{stroke:var(--mut);stroke-width:1.2;fill:none;stroke-dasharray:5 4}
+  .s1{fill:var(--s1)} .s2{fill:var(--s2)} .s3{fill:var(--s3)}
+  .sep{stroke:var(--bg);stroke-width:2}
+  .tag{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+  .dot{fill:var(--ink)}
+  .okf{fill:var(--ok)} .mkf{fill:var(--mark)} .ngs{stroke:var(--neg);stroke-width:2.6;fill:none}
+  .gys{fill:none;stroke:var(--gry);stroke-width:1.6}
+  .hat{fill:url(#h);stroke:var(--mut);stroke-width:1}
+</style>
+<rect width="400" height="1175" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--chip)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--mut)" stroke-width="2"/></pattern></defs>
+<text class="t" x="12" y="40">Hybrid signature and address</text>
+<text class="s" x="12" y="62">One address commits to both keys; a signature is</text>
+<text class="s" x="12" y="80">accepted only when both halves verify. There is no</text>
+<text class="s" x="12" y="98">downgrade path.</text>
+<text class="lab" x="12" y="137">ADDRESS</text>
+<rect id="r1" x="12" y="146" width="183" height="63" rx="5" class="box"/>
+<text class="chip b" x="22" y="166.3" data-in="r1">ed25519 key pair</text>
+<text class="ci" x="22" y="182.4" data-in="r1">public key 32 B</text>
+<rect id="r2" x="205" y="146" width="183" height="63" rx="5" class="box"/>
+<text class="chip b" x="215" y="166.3" data-in="r2">ML-DSA-65 key pair</text>
+<text class="ci" x="215" y="182.4" data-in="r2">public key 1,952 B</text>
+<text class="ci" x="215" y="198.4" data-in="r2">secret key 4,032 B</text>
+<path class="ar" d="M103.5 211 L180 235" marker-end="url(#a)"/>
+<path class="ar" d="M296.5 211 L220 235" marker-end="url(#a)"/>
+<rect id="r3" x="12" y="236" width="376" height="62" rx="5" class="box"/>
+<text class="mi" x="22" y="255.4" data-in="r3">SHA-256(</text>
+<text class="mi" x="22" y="271.4" data-in="r3">'ed25519+ml-dsa-65'</text>
+<text class="mi" x="22" y="287.4" data-in="r3">| edPub | mldsaPub )</text>
+<path class="ar" d="M200 300 L200 318" marker-end="url(#a)"/>
+<rect id="r4" x="12" y="319" width="376" height="31" rx="5" class="box"/>
+<text class="chip" x="200" y="339.4" text-anchor="middle" data-in="r4">first 160 bits</text>
+<path class="ar" d="M200 352 L200 370" marker-end="url(#a)"/>
+<rect id="r5" x="12" y="371" width="376" height="46" rx="5" class="mk"/>
+<text class="mi" x="200" y="390.4" text-anchor="middle" data-in="r5">zk13str_&lt;40 hex&gt;_&lt;4 hex&gt;</text>
+<text class="cap" x="200" y="406.4" text-anchor="middle" data-in="r5">(53 chars)</text>
+<text class="lab" x="12" y="454">SIGNATURE</text>
+<rect id="r6" x="12" y="463" width="376" height="47" rx="5" class="box"/>
+<text class="chip b" x="200" y="483.4" text-anchor="middle" data-in="r6">message + surface context</text>
+<text class="m" x="200" y="499.4" text-anchor="middle" data-in="r6">e.g. sourceless:aegis:tx:v1</text>
+<path class="ar" d="M200 512 L200 530" marker-end="url(#a)"/>
+<rect id="r7" x="12" y="531" width="376" height="47" rx="5" class="box"/>
+<text class="chip" x="200" y="551.4" text-anchor="middle" data-in="r7">composite representative</text>
+<text class="m" x="200" y="567.4" text-anchor="middle" data-in="r7">MLDSA65-Ed25519-SHA512</text>
+<path class="ar" d="M190 580 L103.5 604" marker-end="url(#a)"/>
+<path class="ar" d="M210 580 L296.5 604" marker-end="url(#a)"/>
+<rect id="r8" x="12" y="605" width="183" height="47" rx="5" class="box"/>
+<text class="chip b" x="103.5" y="625.4" text-anchor="middle" data-in="r8">ed25519 signature</text>
+<text class="ci" x="103.5" y="641.4" text-anchor="middle" data-in="r8">64 B</text>
+<rect id="r9" x="205" y="605" width="183" height="47" rx="5" class="box"/>
+<text class="chip b" x="296.5" y="625.4" text-anchor="middle" data-in="r9">ML-DSA-65 signature</text>
+<text class="ci" x="296.5" y="641.4" text-anchor="middle" data-in="r9">3,309 B</text>
+<text class="lab" x="12" y="689">VERIFIER</text>
+<polygon id="r10" class="box" points="24,722 256,722 268,737 256,752 24,752 12,737"/>
+<text class="ci" x="28" y="717.4" data-in="r10">1. suite == ed25519+ml-dsa-65?</text>
+<path class="ar" d="M269 713 L301 713" marker-end="url(#a)"/>
+<text class="cap" x="274" y="708">no</text>
+<path class="ar" d="M140 730 L140 750" marker-end="url(#a)"/>
+<text class="cap" x="148" y="744">yes</text>
+<polygon id="r11" class="box" points="24,775 256,775 268,798 256,821 24,821 12,798"/>
+<text class="ci" x="28" y="770.4" data-in="r11">2. PQ key 1,952 B and signature</text>
+<text class="ci" x="28" y="786.4" data-in="r11">3,309 B lengths? (cheap refusal)</text>
+<path class="ar" d="M269 774 L301 774" marker-end="url(#a)"/>
+<text class="cap" x="274" y="769">no</text>
+<path class="ar" d="M140 799 L140 819" marker-end="url(#a)"/>
+<text class="cap" x="148" y="813">yes</text>
+<polygon id="r12" class="box" points="24,844 256,844 268,867 256,890 24,890 12,867"/>
+<text class="ci" x="28" y="839.4" data-in="r12">3. address derives from BOTH</text>
+<text class="ci" x="28" y="855.4" data-in="r12">keys?</text>
+<path class="ar" d="M269 843 L301 843" marker-end="url(#a)"/>
+<text class="cap" x="274" y="838">no</text>
+<path class="ar" d="M140 868 L140 888" marker-end="url(#a)"/>
+<text class="cap" x="148" y="882">yes</text>
+<polygon id="r13" class="box" points="24,913 256,913 268,936 256,959 24,959 12,936"/>
+<text class="ci" x="28" y="908.4" data-in="r13">4. ed25519 verifies AND ML-DSA-65</text>
+<text class="ci" x="28" y="924.4" data-in="r13">verifies?</text>
+<path class="ar" d="M269 912 L301 912" marker-end="url(#a)"/>
+<text class="cap" x="274" y="907">no</text>
+<path class="ar" d="M140 937 L140 957" marker-end="url(#a)"/>
+<text class="cap" x="148" y="951">yes</text>
+<rect id="r14" x="12" y="958" width="256" height="30" rx="5" class="okb"/>
+<text class="okt" x="140" y="977.4" text-anchor="middle" data-in="r14">accept</text>
+<rect id="r15" x="302" y="698" width="86" height="244" rx="5" class="ng"/>
+<text class="neg" x="345" y="808.4" text-anchor="middle" data-in="r15">refuse</text>
+<text class="ci" x="345" y="824.4" text-anchor="middle" data-in="r15">(no</text>
+<text class="ci" x="345" y="840.4" text-anchor="middle" data-in="r15">downgrade)</text>
+<rect id="r16" x="12" y="1006" width="376" height="78" rx="5" class="mk"/>
+<text class="ci b" x="22" y="1025.4" data-in="r16">+10,592 B per signed object → block holds 34</text>
+<text class="ci b" x="22" y="1041.4" data-in="r16">hybrid vs 789 classical transactions</text>
+<text class="cap" x="22" y="1057.4" data-in="r16">overhead measured 2026-09-14 (src/crypto/aegis.ts;</text>
+<text class="cap" x="22" y="1073.4" data-in="r16">docs/design/PQ_ENFORCEMENT_GAP.md)</text>
+<text class="cap" x="12" y="1110">Figure 6.1. Hybrid: one address bound to an ed25519 and</text>
+<text class="cap" x="12" y="1127">an ML-DSA-65 key; both signatures must verify.</text>
+<text class="cap" x="12" y="1144">© 2026 A.M. Stratulat and the SourceLess Team.</text>
+<text class="cap" x="12" y="1161">All rights reserved.</text>
+</svg>

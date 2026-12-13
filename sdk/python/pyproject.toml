@@ -1,0 +1,72 @@
+# SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+# GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE.
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sourceless"
+version = "0.3.0"
+description = "Client SDK for SourceLess: key derivation, addresses, signing and JSON-RPC."
+# 3.11, because that is what is tested: the workflow runs the suite on 3.11, and it is run by hand
+# on 3.13. It said 3.9 until 2026-12-01, which nothing had run on since the floor was written.
+requires-python = ">=3.11"
+
+# LICENSE IS VENDORED INTO THIS DIRECTORY, and the reason is not tidiness.
+#
+# This field read `SEE LICENSE IN ../../LICENSE` until 2026-09-17, and `../../LICENSE` is OUTSIDE
+# the sdist root: nothing above this directory is packaged, so the built wheel and sdist carried
+# proprietary code with no licence text in them at all. An installer reading the package metadata
+# saw a pointer to a file that was not there, which is indistinguishable from no terms — and this
+# is the ONE tree in this repository that leaves the building, so it is the one place where a
+# missing licence reaches somebody who cannot look the terms up.
+#
+# `license-files` makes the vendored copy travel with every artifact. It is a byte copy of the
+# repository root `LICENSE` and must stay one; a second, drifting copy of proprietary terms would
+# be worse than the pointer it replaced.
+license = "LicenseRef-SourceLess-Proprietary"
+license-files = ["LICENSE"]
+readme = "README.md"
+authors = [{ name = "Alexandru Marius Stratulat and the SourceLess Team", email = "alex@sourceless.net" }]
+keywords = ["sourceless", "blockchain", "ed25519", "bip39", "json-rpc"]
+# `Private :: Do Not Upload` makes PyPI refuse any upload of this package. LICENSE reserves use,
+# copying and running, and publishing would grant exactly that to every downloader; removing this
+# line is the publishing decision (tests/integration/sdk-publish-guard.integration.test.ts).
+classifiers = [
+  "Private :: Do Not Upload",
+  "Programming Language :: Python :: 3",
+  "Typing :: Typed",
+]
+
+# One dependency, and it is the SDK's rather than the chain's. Ed25519 is not in the Python
+# standard library, and a pure-Python implementation would be neither constant-time nor
+# side-channel hardened - which is the wrong trade for code that holds spending keys. Everything
+# else here is stdlib: hashlib for SHA-256 and PBKDF2, hmac for HKDF, json for the canonical
+# encoder, urllib for the transport.
+#
+# The node's own runtime budget is one direct package and is enforced separately by
+# scripts/check-deps.mjs. Nothing in this directory is inside the state transition.
+#
+# THE FLOOR IS 50.0.0, and the reason is the advisory record, read 2026-12-01 from OSV
+# (api.osv.dev) for the PyPI package `cryptography`: 49.0.0 is still listed under
+# GHSA-g6cj-pr64-35w5 (CVE-2026-69247, a Bleichenbacher oracle in PKCS#7 decryption, introduced in
+# 44.0.0 and fixed in 50.0.0); 48.0.1 under that and GHSA-jwv3-5hgf-82ww and GHSA-m2h6-j472-rp4c
+# (X.509 verification, fixed in 49.0.0); wheels before 48.0.1 under GHSA-537c-gmf6-5ccf (their
+# bundled OpenSSL); and the 41.x this said before under eleven more, back to GHSA-jm77-qphf-c4w8
+# and GHSA-v8gr-m533-ghj9 (bundled OpenSSL in 41.x wheels). OSV lists none for 50.0.0 or 50.0.2.
+# This SDK calls Ed25519 only and touches none of the PKCS#7, PKCS#12 or X.509 code those name; the
+# floor is set where the record is clean rather than argued advisory by advisory, because the
+# OpenSSL a wheel bundles is shared by everything in the package. Suite run on 50.0.2 under 3.11.
+dependencies = ["cryptography>=50"]
+
+[project.urls]
+Homepage = "https://github.com/SourcelessBlockchain/asgard"
+
+[tool.setuptools.packages.find]
+include = ["sourceless*"]
+
+# `py.typed` (PEP 561) travels in the wheel, so a type checker reads the inline annotations of an
+# installed copy. Without it the "Typing :: Typed" classifier above was false.
+[tool.setuptools.package-data]
+sourceless = ["py.typed"]

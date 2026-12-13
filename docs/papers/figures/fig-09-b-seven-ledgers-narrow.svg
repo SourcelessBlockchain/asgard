@@ -1,0 +1,157 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 1621" width="400" height="1621" role="img" aria-labelledby="ti de">
+<title id="ti">Seven ledgers and where supply enters and leaves</title>
+<desc id="de">The seven ledgers and their caps: STR 63,000,000,000; CCOS 63,000,000 premined; eSTR 50,000,000 premined; $TR 1,000,000,000 plus at most 10,000,000 per 28,800 blocks; WSTR equal to STR locked; ARSS uncapped; WNFT one per domain. Below, each flow: contract records feed post-mining into the Feeless Pool, which exits to sealed domain locks, sealed contract expense, or a burn by a 51% Althing vote; STR locks one-to-one into WSTR; sealed blocks mint ARSS under rule v3 now, rule v8 not on Asgard; attested collateral would mint $TR (supply 0); a domain proof mints a WNFT and locks 1,000 STR that is never released.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .band{fill:var(--band)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .dbox{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 4}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .ard{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:6 4}
+  .arg{stroke:var(--mut);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .arn{stroke:var(--neg);stroke-width:1.5;fill:none}
+  .ln{stroke:var(--rule);stroke-width:1.2;fill:none}
+  .lnd{stroke:var(--mut);stroke-width:1;fill:none;stroke-dasharray:3 4}
+  .lnk{stroke:var(--ink);stroke-width:1.2;fill:none}
+  .stk{stroke:var(--neg);stroke-width:1.4}
+  .styx{stroke:var(--ink);stroke-width:3}
+  .dot{fill:var(--ink)}
+  .bgf{fill:var(--bg)}
+</style>
+<rect width="400" height="1621" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--mut)"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--neg)"/></marker></defs>
+<text class="t" x="12.0" y="40.0">Seven ledgers and where supply</text>
+<text class="t" x="12.0" y="62.0">enters and leaves</text>
+<text class="s" x="12.0" y="81.0">Top: each ledger and its cap. Below: each flow. A</text>
+<text class="s" x="12.0" y="98.0">dashed box is a rule not running on Asgard.</text>
+<rect x="12.0" y="116.0" width="184.0" height="65.0" rx="5" class="mk"/>
+<text class="chip b" x="22.0" y="137.0">STR</text>
+<text class="cap" x="22.0" y="153.0">63,000,000,000</text>
+<rect x="204.0" y="116.0" width="184.0" height="65.0" rx="5" class="mk"/>
+<text class="chip b" x="214.0" y="137.0">CCOS</text>
+<text class="cap" x="214.0" y="153.0">63,000,000</text>
+<text class="cap" x="214.0" y="169.0">premined</text>
+<rect x="12.0" y="189.0" width="184.0" height="81.0" rx="5" class="mk"/>
+<text class="chip b" x="22.0" y="210.0">eSTR</text>
+<text class="cap" x="22.0" y="226.0">50,000,000</text>
+<text class="cap" x="22.0" y="242.0">premined</text>
+<rect x="204.0" y="189.0" width="184.0" height="81.0" rx="5" class="mk"/>
+<text class="chip b" x="214.0" y="210.0">$TR</text>
+<text class="cap" x="214.0" y="226.0">1,000,000,000</text>
+<text class="cap" x="214.0" y="242.0">+≤10,000,000 / 28,800</text>
+<text class="cap" x="214.0" y="258.0">blocks</text>
+<rect x="12.0" y="278.0" width="184.0" height="49.0" rx="5" class="mk"/>
+<text class="chip b" x="22.0" y="299.0">WSTR</text>
+<text class="cap" x="22.0" y="315.0">= STR locked</text>
+<rect x="204.0" y="278.0" width="184.0" height="49.0" rx="5" class="mk"/>
+<text class="chip b" x="214.0" y="299.0">ARSS</text>
+<text class="cap" x="214.0" y="315.0">no cap</text>
+<rect x="12.0" y="335.0" width="184.0" height="49.0" rx="5" class="mk"/>
+<text class="chip b" x="22.0" y="356.0">WNFT</text>
+<text class="cap" x="22.0" y="372.0">1 per domain</text>
+<text class="lab" x="12.0" y="415.0">FLOWS</text>
+<rect x="12" y="425" width="376" height="365" rx="8" class="band"/>
+<text class="lab" x="22.0" y="442.0">STR → FEELESS POOL</text>
+<rect x="22.0" y="454.0" width="356.0" height="33.0" rx="5" class="box"/>
+<text class="chip b" x="32.0" y="475.0">Contract record</text>
+<path class="ar" d="M62.0 487.0 L62.0 504.0" marker-end="url(#a)"/>
+<rect x="22.0" y="505.0" width="356.0" height="49.0" rx="5" class="box"/>
+<text class="chip b" x="32.0" y="526.0">post-mining</text>
+<text class="cap" x="32.0" y="542.0">≤10% gas</text>
+<path class="ar" d="M62.0 554.0 L62.0 571.0" marker-end="url(#a)"/>
+<rect x="22.0" y="572.0" width="356.0" height="33.0" rx="5" class="box"/>
+<text class="chip b" x="32.0" y="593.0">Feeless Pool</text>
+<rect x="52.0" y="617.0" width="326.0" height="49.0" rx="5" class="box"/>
+<text class="chip b" x="62.0" y="638.0">Domain lock</text>
+<text class="mkt" x="62.0" y="654.0">SEALED</text>
+<path class="ar" d="M36.0 641.5 L51.0 641.5" marker-end="url(#a)"/>
+<rect x="52.0" y="674.0" width="326.0" height="49.0" rx="5" class="box"/>
+<text class="chip b" x="62.0" y="695.0">Contract expense</text>
+<text class="mkt" x="62.0" y="711.0">SEALED</text>
+<path class="ar" d="M36.0 698.5 L51.0 698.5" marker-end="url(#a)"/>
+<rect x="52.0" y="731.0" width="326.0" height="49.0" rx="5" class="ng"/>
+<text class="chip b" x="62.0" y="752.0">Burn</text>
+<text class="neg" x="62.0" y="768.0">Althing 51% vote → burned</text>
+<path class="ar" d="M36.0 755.5 L51.0 755.5" marker-end="url(#a)"/>
+<path class="lnk" d="M36.0 605.0 L36.0 755.5"/>
+<rect x="12" y="800" width="376" height="140" rx="8" class="band"/>
+<text class="lab" x="22.0" y="817.0">STR ⇄ WSTR</text>
+<rect x="22.0" y="829.0" width="356.0" height="33.0" rx="5" class="box"/>
+<text class="chip b" x="32.0" y="850.0">STR lock</text>
+<path class="ar" d="M62.0 863.0 L62.0 896.0" marker-end="url(#a)" marker-start="url(#a)"/>
+<text class="cap b" x="76.0" y="884.0">Echo 1:1</text>
+<rect x="22.0" y="897.0" width="356.0" height="33.0" rx="5" class="box"/>
+<text class="chip b" x="32.0" y="918.0">WSTR</text>
+<rect x="12" y="950" width="376" height="261" rx="8" class="band"/>
+<text class="lab" x="22.0" y="967.0">ARSS</text>
+<rect x="22.0" y="979.0" width="356.0" height="33.0" rx="5" class="box"/>
+<text class="chip b" x="32.0" y="1000.0">Sealed block</text>
+<path class="ar" d="M62.0 1012.0 L62.0 1029.0" marker-end="url(#a)"/>
+<rect x="22.0" y="1030.0" width="356.0" height="33.0" rx="5" class="box"/>
+<text class="chip b" x="32.0" y="1051.0">ARSS mint</text>
+<rect x="52.0" y="1075.0" width="326.0" height="49.0" rx="5" class="mk"/>
+<text class="chip b" x="62.0" y="1096.0">Rule v3 (Asgard now)</text>
+<text class="cap" x="62.0" y="1112.0">genesis seat, rate ÷ 28,800</text>
+<path class="ar" d="M36.0 1099.5 L51.0 1099.5" marker-end="url(#a)"/>
+<rect x="52.0" y="1132.0" width="326.0" height="49.0" rx="5" class="dbox"/>
+<text class="chip b" x="62.0" y="1153.0">Rule v8 (not on Asgard)</text>
+<text class="cap" x="62.0" y="1169.0">admitted seat only, rate ÷ 28; genesis seat 0</text>
+<path class="ar" d="M36.0 1156.5 L51.0 1156.5" marker-end="url(#a)"/>
+<path class="lnk" d="M36.0 1063.0 L36.0 1156.5"/>
+<text class="cap b" x="22.0" y="1197.0">Class rates: Pulsar 0 · Quasar 1 · Supernova 10</text>
+<rect x="12" y="1221" width="376" height="123" rx="8" class="band"/>
+<text class="lab" x="22.0" y="1238.0">$TR</text>
+<rect x="22.0" y="1250.0" width="356.0" height="33.0" rx="5" class="box"/>
+<text class="chip b" x="32.0" y="1271.0">Attested collateral (none)</text>
+<path class="ar" d="M62.0 1283.0 L62.0 1300.0" marker-end="url(#a)"/>
+<rect x="22.0" y="1301.0" width="356.0" height="33.0" rx="5" class="box"/>
+<text class="chip b" x="32.0" y="1322.0">$TR mint</text>
+<rect x="12" y="1354" width="376" height="174" rx="8" class="band"/>
+<text class="lab" x="22.0" y="1371.0">WNFT</text>
+<rect x="22.0" y="1383.0" width="356.0" height="33.0" rx="5" class="box"/>
+<text class="chip b" x="32.0" y="1404.0">Domain proof</text>
+<rect x="52.0" y="1428.0" width="326.0" height="33.0" rx="5" class="box"/>
+<text class="chip b" x="62.0" y="1449.0">WNFT</text>
+<path class="ar" d="M36.0 1444.5 L51.0 1444.5" marker-end="url(#a)"/>
+<rect x="52.0" y="1469.0" width="326.0" height="49.0" rx="5" class="box"/>
+<text class="chip b" x="62.0" y="1490.0">1,000 STR lock</text>
+<text class="cap" x="62.0" y="1506.0">never released</text>
+<path class="ar" d="M36.0 1493.5 L51.0 1493.5" marker-end="url(#a)"/>
+<path class="lnk" d="M36.0 1416.0 L36.0 1493.5"/>
+<text class="cap" x="12.0" y="1552.0">Seven ledgers and their caps, and each flow that mints</text>
+<text class="cap" x="12.0" y="1569.0">into, locks in or burns from them.</text>
+<text class="cap" x="12.0" y="1586.0">© 2026 A.M. Stratulat and the SourceLess Team.</text>
+<text class="cap" x="12.0" y="1603">All rights reserved.</text>
+</svg>

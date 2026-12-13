@@ -1,0 +1,128 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 1162" width="400" height="1162" role="img" aria-labelledby="ti de">
+<title id="ti">From external event to settlement</title>
+<desc id="de">Two lanes into Asgard. The relay lane: a contract on an external EVM chain emits gapless event logs; k independent RPC endpoints must agree at finalized depth; the Kaupang relay derives a memo from the event, journals its intent before sending and keeps one transfer in flight; the Asgard relay wallet sends STR. If a second signer is detected, all transfers stop. The direct lane: a direct payment is proved by hash at the Sannindi desk, once per chain, with unsigned submissions sent to review. Both lanes then climb the same ladder: seen, included, 12 blocks deep, safe-for-value at 600 blocks.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    --ok:#2c6a38; --okbg:#e4f2e6; --gr:#5d636c; --grbg:#e9e8e5;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+      --ok:#8fd19e; --okbg:#1a2d1f; --gr:#aab0b9; --grbg:#363a42;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+      --ok:#2c6a38; --okbg:#e4f2e6; --gr:#5d636c; --grbg:#eeedeb;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .mi{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--ink)}
+  .cap{font-size:12px;fill:var(--mut)}
+  .c12{font-size:12px}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .okt{font-size:12px;font-weight:650;fill:var(--ok)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .grt{font-size:12px;font-weight:650;fill:var(--gr)}
+  .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+  .band{fill:var(--band)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .ok{fill:var(--okbg);stroke:var(--ok);stroke-width:1.2}
+  .gr{fill:var(--grbg);stroke:var(--gr);stroke-width:1}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .arg{stroke:var(--gr);stroke-width:1.3;fill:none}
+  .arn{stroke:var(--neg);stroke-width:1.5;fill:none}
+  .ln{stroke:var(--rule);stroke-width:1;fill:none}
+  .lnk{stroke:var(--ink);stroke-width:1;fill:none}
+  .life{stroke:var(--mut);stroke-width:1;stroke-dasharray:4 4;fill:none}
+  .d{stroke-dasharray:6 4}
+  .dt{stroke-dasharray:1.5 3}
+  .hatch{fill:url(#h);stroke:var(--mut);stroke-width:1.2;stroke-dasharray:6 4}
+</style>
+<rect width="400" height="1162" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--gr)"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--neg)"/></marker><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--bg)"/><line x1="0" y1="0" x2="0" y2="8" stroke="var(--rule)" stroke-width="3"/></pattern></defs>
+<text class="t" x="12" y="34">From external event to settlement</text>
+<text class="s" x="12" y="56">Value reaches Asgard by two lanes and climbs one</text>
+<text class="s" x="12" y="74">ladder. No rung is called final until blocks carry a</text>
+<text class="s" x="12" y="92">signature quorum.</text>
+<text class="lab" x="12" y="126">LANE 1: CROSS-CHAIN RELAY</text>
+<rect x="12" y="136" width="376" height="66" rx="5" class="box"/>
+<text class="chip b" x="22" y="157">External contract</text>
+<text class="c12" x="22" y="173">External EVM chain</text>
+<text class="c12" x="22" y="189">emits an event log: ids 1, 2, 3, … gapless</text>
+<path class="ar" d="M200 202 L200 217" marker-end="url(#a)"/>
+<rect x="12" y="218" width="376" height="50" rx="5" class="box"/>
+<text class="chip b" x="22" y="239">k independent RPC endpoints</text>
+<text class="c12" x="22" y="255">agree, at finalized depth</text>
+<path class="ar" d="M200 268 L200 283" marker-end="url(#a)"/>
+<rect x="12" y="284" width="376" height="176" rx="8" class="band"/>
+<text class="chip b" x="24" y="304">Kaupang relay</text>
+<rect x="24" y="314" width="352" height="28" rx="5" class="box"/>
+<text class="c12" x="31" y="332">memo = sha256(chain, contract, id)</text>
+<rect x="24" y="348" width="352" height="28" rx="5" class="box"/>
+<text class="c12" x="31" y="366">journal intent before send</text>
+<rect x="24" y="382" width="352" height="28" rx="5" class="box"/>
+<text class="c12" x="31" y="400">one in flight</text>
+<polygon points="59.7,440.5 50.5,449.7 37.5,449.7 28.3,440.5 28.3,427.5 37.5,418.3 50.5,418.3 59.7,427.5" style="fill:var(--neg);stroke:var(--neg)"/>
+<text x="44" y="438" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--bg)">STOP</text>
+<text class="neg" x="70" y="431">second signer detected,</text>
+<text class="neg" x="70" y="446">all transfers stop</text>
+<path class="ar" d="M200 460 L200 475" marker-end="url(#a)"/>
+<rect x="12" y="476" width="376" height="50" rx="5" class="mk"/>
+<text class="chip b" x="22" y="497">Asgard relay wallet</text>
+<text class="c12" x="22" y="513">STR transfer</text>
+<path class="ar" d="M200 526 L200 541" marker-end="url(#a)"/>
+<text class="lab" x="12" y="554">ONE LADDER ON ASGARD</text>
+<rect x="12" y="562" width="376" height="50" rx="5" class="box"/>
+<text class="chip b" x="22" y="583">seen</text>
+<text class="c12" x="22" y="599">in a node's queue</text>
+<path class="ar" d="M200 612 L200 625" marker-end="url(#a)"/>
+<rect x="12" y="626" width="376" height="50" rx="5" class="box"/>
+<text class="chip b" x="22" y="647">included</text>
+<text class="c12" x="22" y="663">in a block</text>
+<path class="ar" d="M200 676 L200 689" marker-end="url(#a)"/>
+<rect x="12" y="690" width="376" height="50" rx="5" class="box"/>
+<text class="chip b" x="22" y="711">12 blocks deep</text>
+<text class="c12" x="22" y="727">never shown as final</text>
+<path class="ar" d="M200 740 L200 753" marker-end="url(#a)"/>
+<rect x="12" y="754" width="376" height="50" rx="5" class="ok"/>
+<text class="chip b" x="22" y="775">safe-for-value (600)</text>
+<text class="c12" x="22" y="791">600 blocks; value moves here</text>
+<text class="lab" x="12" y="830">LANE 2: DIRECT TRANSFER, THEN PROOF</text>
+<rect x="12" y="840" width="376" height="50" rx="5" class="box"/>
+<text class="chip b" x="22" y="861">direct payment</text>
+<text class="c12" x="22" y="877">the payer submits the transaction hash</text>
+<path class="ar" d="M200 890 L200 905" marker-end="url(#a)"/>
+<rect x="12" y="906" width="376" height="50" rx="5" class="box"/>
+<text class="chip b" x="22" y="927">hash proof at the Sannindi desk</text>
+<text class="c12" x="22" y="943">once per chain; unsigned goes to review</text>
+<path class="ar" d="M200 956 L200 971" marker-end="url(#a)"/>
+<rect x="12" y="972" width="376" height="66" rx="5" class="box" style="stroke-dasharray:5 4"/>
+<text class="chip b" x="22" y="993">then the same ladder</text>
+<text class="c12" x="22" y="1009">seen → included → 12 blocks deep → safe-for-value</text>
+<text class="c12" x="22" y="1025">(600)</text>
+<text class="cap" x="12" y="1056">Figure C. Kaupang relay src/sale/relayer.ts and</text>
+<text class="cap" x="12" y="1073">src/sale/hex-relay.ts; Sannindi desk</text>
+<text class="cap" x="12" y="1090">src/sale/proof-desk.ts; rungs</text>
+<text class="cap" x="12" y="1107">src/network/heidrun-payment-state.ts.</text>
+<text class="cap" x="12" y="1124">© 2026 A.M. Stratulat and the SourceLess Team.</text>
+<text class="cap" x="12" y="1141">All rights reserved.</text>
+</svg>

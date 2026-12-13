@@ -1,0 +1,9 @@
+name: Question
+description: Ask about SourceLess Asgard, the protocols or the SDKs
+labels: [question]
+body:
+  - type: textarea
+    id: q
+    attributes:
+      label: Your question
+    validations: { required: true }

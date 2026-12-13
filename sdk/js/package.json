@@ -1,0 +1,49 @@
+{
+  "name": "@sourceless/sdk",
+  "version": "0.3.0",
+  "private": true,
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "description": "Client SDK for SourceLess: key derivation, addresses, signing and JSON-RPC. Zero dependencies, Node and browser.",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Alexandru Marius Stratulat and the SourceLess Team <alex@sourceless.net>",
+  "homepage": "https://github.com/SourcelessBlockchain/asgard",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./crypto": "./src/crypto.js",
+    "./records": "./src/records.js",
+    "./client": "./src/client.js",
+    "./follower": "./src/follower.js",
+    "./hostless": "./src/hostless.js",
+    "./corona": "./src/corona.js",
+    "./verified-fetch": "./src/verified-fetch.js"
+  },
+  "files": [
+    "src",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "test:live": "node test/live.mjs"
+  },
+  "keywords": [
+    "sourceless",
+    "blockchain",
+    "ed25519",
+    "bip39",
+    "json-rpc",
+    "webcrypto"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SourcelessBlockchain/asgard.git",
+    "directory": "sdk/js"
+  }
+}

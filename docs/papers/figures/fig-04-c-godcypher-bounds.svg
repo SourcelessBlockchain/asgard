@@ -1,0 +1,133 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 675" width="820" height="675" role="img" aria-labelledby="ti de">
+<title id="ti">GodCypher timestamp layers and time bounds</title>
+<desc id="de">Eight numbered layers of a GodCypher timestamp, four of them outside the digest, and a time axis on which the Urdarbrunn countersign gives a lower bound and Roughtime an upper bound: the record existed within that interval.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#eceae6;
+    --s1:#bfb8ab; --s2:#d9d3c8; --s3:#a99f8f;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+      --ok:#8fcf9f; --okbg:#1b2a20; --gry:#a3a9b2; --grybg:#23262c;
+      --s1:#4d5461; --s2:#373c45; --s3:#626a78;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+      --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#f1efeb;
+      --s1:#bfb8ab; --s2:#e3ded5; --s3:#8f8676;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .ci{font-size:12px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .mi{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .okt{font-size:12px;font-weight:650;fill:var(--ok)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .band{fill:var(--band)}
+  .bgr{fill:var(--bg)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .okb{fill:var(--okbg);stroke:var(--ok);stroke-width:1.2}
+  .gyb{fill:var(--grybg);stroke:var(--gry);stroke-width:1.2;stroke-dasharray:5 3}
+  .dsh{fill:var(--chip);stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 3}
+  .out{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:6 4}
+  .shade{fill:var(--markbg)}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .ard{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+  .ln{stroke:var(--rule);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .rl{stroke:var(--mut);stroke-width:1;fill:none}
+  .grid{stroke:var(--rule);stroke-width:1;fill:none}
+  .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+  .rlk{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .rld{stroke:var(--mut);stroke-width:1.2;fill:none;stroke-dasharray:5 4}
+  .s1{fill:var(--s1)} .s2{fill:var(--s2)} .s3{fill:var(--s3)}
+  .sep{stroke:var(--bg);stroke-width:2}
+  .tag{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+  .dot{fill:var(--ink)}
+  .okf{fill:var(--ok)} .mkf{fill:var(--mark)} .ngs{stroke:var(--neg);stroke-width:2.6;fill:none}
+  .gys{fill:none;stroke:var(--gry);stroke-width:1.6}
+  .hat{fill:url(#h);stroke:var(--mut);stroke-width:1}
+</style>
+<rect width="820" height="675" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--chip)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--mut)" stroke-width="2"/></pattern></defs>
+<text class="t" x="22" y="40">GodCypher timestamp layers and time bounds</text>
+<text class="s" x="22" y="62">Eight layers, numbered in order. Two of them bound the time: layer 6 from below, layer 5 from above.</text>
+<rect id="r1" x="52" y="88" width="510" height="30" rx="5" class="box"/>
+<text class="ci" x="62" y="107.4" data-in="r1">digest (SHA-256, jord-v2)</text>
+<circle class="tag" cx="35" cy="103" r="10"/>
+<text class="ci b" x="35" y="107.3" text-anchor="middle">1</text>
+<rect id="r2" x="52" y="124" width="510" height="30" rx="5" class="box"/>
+<text class="ci" x="62" y="143.4" data-in="r2">observatories (≥2 of 5: USGS, EMSC, GFZ, INGV, GeoNet)</text>
+<circle class="tag" cx="35" cy="139" r="10"/>
+<text class="ci b" x="35" y="143.3" text-anchor="middle">2</text>
+<rect id="r3" x="52" y="160" width="510" height="30" rx="5" class="box"/>
+<text class="ci" x="62" y="179.4" data-in="r3">national-lab SNTP (unsigned)</text>
+<circle class="tag" cx="35" cy="175" r="10"/>
+<text class="ci b" x="35" y="179.3" text-anchor="middle">3</text>
+<rect id="r4" x="52" y="196" width="510" height="30" rx="5" class="box"/>
+<text class="ci" x="62" y="215.4" data-in="r4">Hybrid seal (generic context)</text>
+<circle class="tag" cx="35" cy="211" r="10"/>
+<text class="ci b" x="35" y="215.3" text-anchor="middle">4</text>
+<text class="ci b" x="34" y="258">outside the digest</text>
+<rect id="r5" x="62" y="266" width="490" height="30" rx="5" class="box"/>
+<text class="ci" x="72" y="285.4" data-in="r5">Roughtime (upper bound)</text>
+<circle class="tag" cx="45" cy="281" r="10"/>
+<text class="ci b" x="45" y="285.3" text-anchor="middle">5</text>
+<rect id="r6" x="62" y="302" width="490" height="30" rx="5" class="box"/>
+<text class="ci" x="72" y="321.4" data-in="r6">Urdarbrunn countersign (lower bound)</text>
+<circle class="tag" cx="45" cy="317" r="10"/>
+<text class="ci b" x="45" y="321.3" text-anchor="middle">6</text>
+<rect id="r7" x="62" y="338" width="490" height="46" rx="5" class="box"/>
+<text class="ci" x="72" y="357.4" data-in="r7">GodCypher sealed evidence (ML-KEM-768 + X25519 to printer / archive /</text>
+<text class="ci" x="72" y="373.4" data-in="r7">witness, 3 of 3)</text>
+<circle class="tag" cx="45" cy="361" r="10"/>
+<text class="ci b" x="45" y="365.3" text-anchor="middle">7</text>
+<rect id="r8" x="62" y="390" width="490" height="30" rx="5" class="gyb"/>
+<text class="ci" x="72" y="409.4" data-in="r8">anchor transaction (pending, not submitted)</text>
+<circle class="tag" cx="45" cy="405" r="10"/>
+<text class="ci b" x="45" y="409.3" text-anchor="middle">8</text>
+<rect x="22" y="244" width="540" height="186" rx="8" class="out"/>
+<rect id="r9" x="582" y="244" width="216" height="46" rx="5" class="mk"/>
+<text class="ci b" x="592" y="263.4" data-in="r9">gates no block; not a legal</text>
+<text class="ci b" x="592" y="279.4" data-in="r9">instrument</text>
+<text class="ci b" x="393" y="472" text-anchor="middle">the record existed within this interval</text>
+<path class="rlk" d="M32 490 L32 480 L754 480 L754 490"/>
+<path class="ar" d="M22 506 L798 506" marker-end="url(#a)"/>
+<text class="cap" x="798" y="498" text-anchor="end">time</text>
+<path class="rlk" d="M32 490 L32 514"/>
+<circle class="dot" cx="32" cy="506" r="4"/>
+<path class="rlk" d="M754 490 L754 514"/>
+<circle class="dot" cx="754" cy="506" r="4"/>
+<circle class="tag" cx="32" cy="534" r="10"/>
+<text class="ci b" x="32" y="538.3" text-anchor="middle">6</text>
+<text class="ci b" x="22" y="562">8th-newest earthquake origin in USGS window W</text>
+<text class="ci" x="22" y="578">LOWER bound (Urdarbrunn countersign, 8 events × 4 bits =</text>
+<text class="ci" x="22" y="594">32-bit floor)</text>
+<circle class="tag" cx="754" cy="534" r="10"/>
+<text class="ci b" x="754" y="538.3" text-anchor="middle">5</text>
+<text class="ci b" x="798" y="562" text-anchor="end">Roughtime signed time</text>
+<text class="ci" x="798" y="578" text-anchor="end">UPPER bound (server-signed)</text>
+<text class="cap" x="22" y="614">Not to scale: the axis orders events, it does not measure them.</text>
+<text class="cap" x="22" y="644">Figure 6.3. GodCypher timestamp layers: the countersign gives a lower time bound and Roughtime an upper one.</text>
+<text class="cap" x="22" y="661">© 2026 A.M. Stratulat and the SourceLess Team. All rights reserved.</text>
+</svg>

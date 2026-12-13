@@ -1,0 +1,204 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 2234" width="330" height="2234" role="img" aria-labelledby="ti de">
+<title id="ti">A record's path, and what refuses it</title>
+<desc id="de">Twelve stages a record passes through, from the public JSON-RPC door to settlement by depth, each paired with what that stage refuses.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .band{fill:var(--band)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+</style>
+<rect width="330" height="2234" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker></defs>
+<text class="t" x="12" y="40">A record's path, and what</text>
+<text class="t" x="12" y="62">refuses it</text>
+<text class="s" x="12" y="84">Read down for the path; beside or under</text>
+<text class="s" x="12" y="102">each step is what it refuses. Every path</text>
+<text class="s" x="12" y="120">is a file in the tree.</text>
+<text class="s" x="12" y="138">The order is the design: a record is</text>
+<text class="s" x="12" y="156">CHARGED before it is read, SCREENED</text>
+<text class="s" x="12" y="174">before it is validated, and AUTHORISED</text>
+<text class="s" x="12" y="192">before it is remembered.</text>
+<rect x="12" y="206" width="30" height="76" rx="5" class="box"/>
+<text class="chip b" x="27" y="249" text-anchor="middle">1</text>
+<rect x="50" y="206" width="268" height="76" rx="5" class="box"/>
+<text class="chip b" x="63" y="226">Iris: the public door</text>
+<text class="m" x="63" y="242">src/network/iris.ts</text>
+<text class="cap" x="63" y="259">charged from the Content-Length,</text>
+<text class="cap" x="63" y="275">before a byte of body is read</text>
+<rect x="50" y="287" width="268" height="60" rx="5" class="ng"/>
+<text class="neg" x="63" y="306">refuses</text>
+<text class="cap" x="63" y="323">413 over IRIS_MAX_BODY_BYTES; 429</text>
+<text class="cap" x="63" y="339">when the byte budget cannot pay</text>
+<path class="ar" d="M184 347 L184 359" marker-end="url(#a)"/>
+<rect x="12" y="360" width="30" height="76" rx="5" class="box"/>
+<text class="chip b" x="27" y="403" text-anchor="middle">2</text>
+<rect x="50" y="360" width="268" height="76" rx="5" class="box"/>
+<text class="chip b" x="63" y="380">decode</text>
+<text class="m" x="63" y="396">src/core/canonical.ts</text>
+<text class="cap" x="63" y="413">JSON parsed only once it has been</text>
+<text class="cap" x="63" y="429">paid for; depth bounded at 128</text>
+<rect x="50" y="441" width="268" height="60" rx="5" class="ng"/>
+<text class="neg" x="63" y="460">refuses</text>
+<text class="cap" x="63" y="477">400 malformed; refused past</text>
+<text class="cap" x="63" y="493">CANONICAL_MAX_DEPTH</text>
+<path class="ar" d="M184 501 L184 513" marker-end="url(#a)"/>
+<rect x="12" y="514" width="30" height="76" rx="5" class="box"/>
+<text class="chip b" x="27" y="557" text-anchor="middle">3</text>
+<rect x="50" y="514" width="268" height="76" rx="5" class="box"/>
+<text class="chip b" x="63" y="534">Styx: the on/off-chain screen</text>
+<text class="m" x="63" y="550">src/hostless/styx.ts</text>
+<text class="cap" x="63" y="567">per record kind, what may reach</text>
+<text class="cap" x="63" y="583">the chain at all</text>
+<rect x="50" y="595" width="268" height="60" rx="5" class="ng"/>
+<text class="neg" x="63" y="614">refuses</text>
+<text class="cap" x="63" y="631">a private key, and a NESTED</text>
+<text class="cap" x="63" y="647">opening</text>
+<path class="ar" d="M184 655 L184 667" marker-end="url(#a)"/>
+<rect x="12" y="668" width="30" height="76" rx="5" class="box"/>
+<text class="chip b" x="27" y="711" text-anchor="middle">4</text>
+<rect x="50" y="668" width="268" height="76" rx="5" class="box"/>
+<text class="chip b" x="63" y="688">Aegis: the hybrid policy</text>
+<text class="m" x="63" y="704">src/crypto/aegis.ts</text>
+<text class="cap" x="63" y="721">reached on every transaction, at</text>
+<text class="cap" x="63" y="737">submit, produce, accept and replay</text>
+<rect x="50" y="749" width="268" height="44" rx="5" class="ng"/>
+<text class="neg" x="63" y="768">refuses</text>
+<text class="cap" x="63" y="785">a partial hybrid declaration</text>
+<path class="ar" d="M184 793 L184 805" marker-end="url(#a)"/>
+<rect x="12" y="806" width="30" height="76" rx="5" class="box"/>
+<text class="chip b" x="27" y="849" text-anchor="middle">5</text>
+<rect x="50" y="806" width="268" height="76" rx="5" class="box"/>
+<text class="chip b" x="63" y="826">stateless validation</text>
+<text class="m" x="63" y="842">src/core/transaction.ts</text>
+<text class="cap" x="63" y="859">signature, nonce, shape, and the</text>
+<text class="cap" x="63" y="875">block-fit check at the door</text>
+<rect x="50" y="887" width="268" height="44" rx="5" class="ng"/>
+<text class="neg" x="63" y="906">refuses</text>
+<text class="cap" x="63" y="923">a record that cannot fit a block</text>
+<path class="ar" d="M184 931 L184 943" marker-end="url(#a)"/>
+<rect x="12" y="944" width="30" height="76" rx="5" class="box"/>
+<text class="chip b" x="27" y="987" text-anchor="middle">6</text>
+<rect x="50" y="944" width="268" height="76" rx="5" class="box"/>
+<text class="chip b" x="63" y="964">Charon: the mempool</text>
+<text class="m" x="63" y="980">src/core/charon.ts</text>
+<text class="cap" x="63" y="997">admitted, and waiting for a</text>
+<text class="cap" x="63" y="1013">producer's slot</text>
+<rect x="50" y="1025" width="268" height="44" rx="5" class="ng"/>
+<text class="neg" x="63" y="1044">refuses</text>
+<text class="cap" x="63" y="1061">evicted under budget</text>
+<path class="ar" d="M184 1069 L184 1081" marker-end="url(#a)"/>
+<rect x="12" y="1082" width="30" height="92" rx="5" class="box"/>
+<text class="chip b" x="27" y="1133" text-anchor="middle">7</text>
+<rect x="50" y="1082" width="268" height="92" rx="5" class="box"/>
+<text class="chip b" x="63" y="1102">Tyr and Gladsheim: whose turn</text>
+<text class="m" x="63" y="1118">src/core/tyr.ts</text>
+<text class="cap" x="63" y="1135">the rotation read at a height,</text>
+<text class="cap" x="63" y="1151">against the seated set in chain</text>
+<text class="cap" x="63" y="1167">state</text>
+<rect x="50" y="1179" width="268" height="60" rx="5" class="ng"/>
+<text class="neg" x="63" y="1198">refuses</text>
+<text class="cap" x="63" y="1215">an unauthorised producer, before</text>
+<text class="cap" x="63" y="1231">the fork pool remembers it</text>
+<path class="ar" d="M184 1239 L184 1251" marker-end="url(#a)"/>
+<rect x="12" y="1252" width="30" height="76" rx="5" class="box"/>
+<text class="chip b" x="27" y="1295" text-anchor="middle">8</text>
+<rect x="50" y="1252" width="268" height="76" rx="5" class="box"/>
+<text class="chip b" x="63" y="1272">block sealed</text>
+<text class="m" x="63" y="1288">src/core/blockchain.ts</text>
+<text class="cap" x="63" y="1305">executed, state root computed,</text>
+<text class="cap" x="63" y="1321">header signed</text>
+<rect x="50" y="1333" width="268" height="60" rx="5" class="ng"/>
+<text class="neg" x="63" y="1352">refuses</text>
+<text class="cap" x="63" y="1369">over the byte budget on BOTH</text>
+<text class="cap" x="63" y="1385">paths, accept and offer</text>
+<path class="ar" d="M184 1393 L184 1405" marker-end="url(#a)"/>
+<rect x="12" y="1406" width="30" height="76" rx="5" class="box"/>
+<text class="chip b" x="27" y="1449" text-anchor="middle">9</text>
+<rect x="50" y="1406" width="268" height="76" rx="5" class="box"/>
+<text class="chip b" x="63" y="1426">Ratatoskr: gossip</text>
+<text class="m" x="63" y="1442">src/network/ratatoskr.ts</text>
+<text class="cap" x="63" y="1459">seen-cache, token buckets and hop</text>
+<text class="cap" x="63" y="1475">limits, all capped</text>
+<rect x="50" y="1487" width="268" height="44" rx="5" class="ng"/>
+<text class="neg" x="63" y="1506">refuses</text>
+<text class="cap" x="63" y="1523">dropped before relay if invalid</text>
+<path class="ar" d="M184 1531 L184 1543" marker-end="url(#a)"/>
+<rect x="12" y="1544" width="30" height="76" rx="5" class="box"/>
+<text class="chip b" x="27" y="1587" text-anchor="middle">10</text>
+<rect x="50" y="1544" width="268" height="76" rx="5" class="box"/>
+<text class="chip b" x="63" y="1564">Valkyrie: attestations</text>
+<text class="m" x="63" y="1580">consensus/poe.ts</text>
+<text class="cap" x="63" y="1597">collected and MEASURABLE on the</text>
+<text class="cap" x="63" y="1613">block</text>
+<rect x="50" y="1625" width="268" height="60" rx="5" class="ng"/>
+<text class="neg" x="63" y="1644">refuses</text>
+<text class="cap" x="63" y="1661">nothing: it does not decide what</text>
+<text class="cap" x="63" y="1677">is reported settled (see the note)</text>
+<path class="ar" d="M184 1685 L184 1697" marker-end="url(#a)"/>
+<rect x="12" y="1698" width="30" height="92" rx="5" class="box"/>
+<text class="chip b" x="27" y="1749" text-anchor="middle">11</text>
+<rect x="50" y="1698" width="268" height="92" rx="5" class="box"/>
+<text class="chip b" x="63" y="1718">Draupnir: persistence</text>
+<text class="m" x="63" y="1734">src/storage/draupnir.ts</text>
+<text class="cap" x="63" y="1751">appended, then snapshotted; a</text>
+<text class="cap" x="63" y="1767">restore reaches an identical state</text>
+<text class="cap" x="63" y="1783">root</text>
+<rect x="50" y="1795" width="268" height="60" rx="5" class="ng"/>
+<text class="neg" x="63" y="1814">refuses</text>
+<text class="cap" x="63" y="1831">a sequence gap is detected and the</text>
+<text class="cap" x="63" y="1847">log rewritten</text>
+<path class="ar" d="M184 1855 L184 1867" marker-end="url(#a)"/>
+<rect x="12" y="1868" width="30" height="76" rx="5" class="box"/>
+<text class="chip b" x="27" y="1911" text-anchor="middle">12</text>
+<rect x="50" y="1868" width="268" height="76" rx="5" class="box"/>
+<text class="chip b" x="63" y="1888">settlement</text>
+<text class="m" x="63" y="1904">src/core/blockchain.ts</text>
+<text class="cap" x="63" y="1921">DEPTH-based, at the governed</text>
+<text class="cap" x="63" y="1937">confirmation depth</text>
+<rect x="50" y="1949" width="268" height="76" rx="5" class="ng"/>
+<text class="neg" x="63" y="1968">refuses</text>
+<text class="cap" x="63" y="1985">a reorganisation below the</text>
+<text class="cap" x="63" y="2001">irreversible line, which rises</text>
+<text class="cap" x="63" y="2017">only with a quorum</text>
+<text class="cap" x="12" y="2067">Figure 2. Stage 10 is the honest one:</text>
+<text class="cap" x="12" y="2084">quorum is measurable on a block and does</text>
+<text class="cap" x="12" y="2101">not decide what is reported settled, which</text>
+<text class="cap" x="12" y="2118">is depth. Since 2026-10-10 a quorum raises</text>
+<text class="cap" x="12" y="2135">a second, irreversible line; Asgard has</text>
+<text class="cap" x="12" y="2152">never reached one, so no height there is</text>
+<text class="cap" x="12" y="2169">protected. See AUDITS.md and</text>
+<text class="cap" x="12" y="2186">docs/design/QUORUM_FINALITY.md.</text>
+<text class="cap" x="12" y="2203">© 2026 A.M. Stratulat</text>
+<text class="cap" x="12" y="2220">and the SourceLess Team. All rights reserved.</text>
+</svg>

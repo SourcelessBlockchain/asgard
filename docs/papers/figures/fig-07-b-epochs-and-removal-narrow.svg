@@ -1,0 +1,136 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 766" width="400" height="766" role="img" aria-labelledby="ti de">
+<title id="ti">Epochs and removal</title>
+<desc id="de">Three thread blocks in chain order: open at epoch 0 with members A, B and C; rekey to epoch 1 with A and B; rekey to epoch 2 with A, B and D. Each epoch key is wrapped to each member's inbox. C is removed at epoch 1, after which every node refuses a post naming epoch 0. D receives no wraps for epochs 0 and 1. The chain checks the epoch number, the participant set and one wrap commitment per member; it cannot check that the new key differs from the old, and there is no forward secrecy.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .band{fill:var(--band)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .dbox{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 4}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .ard{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:6 4}
+  .arg{stroke:var(--mut);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .arn{stroke:var(--neg);stroke-width:1.5;fill:none}
+  .ln{stroke:var(--rule);stroke-width:1.2;fill:none}
+  .lnd{stroke:var(--mut);stroke-width:1;fill:none;stroke-dasharray:3 4}
+  .lnk{stroke:var(--ink);stroke-width:1.2;fill:none}
+  .stk{stroke:var(--neg);stroke-width:1.4}
+  .styx{stroke:var(--ink);stroke-width:3}
+  .dot{fill:var(--ink)}
+  .bgf{fill:var(--bg)}
+</style>
+<rect width="400" height="766" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--mut)"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--neg)"/></marker></defs>
+<text class="t" x="12.0" y="40.0">Epochs and removal</text>
+<text class="s" x="12.0" y="59.0">Each rekey names a new epoch and member set. Each</text>
+<text class="s" x="12.0" y="76.0">listed member gets a wrap of that epoch's key;</text>
+<text class="s" x="12.0" y="93.0">others get none.</text>
+<path class="ar" d="M36.0 144.5 L388.0 144.5" marker-end="url(#a)"/>
+<rect x="42.0" y="111.0" width="110.0" height="67.0" rx="5" class="box"/>
+<text class="chip b" x="97.0" y="140.5" text-anchor="middle">open: epoch</text>
+<text class="chip b" x="97.0" y="157.5" text-anchor="middle">0, {A,B,C}</text>
+<rect x="160.0" y="111.0" width="110.0" height="67.0" rx="5" class="box"/>
+<text class="chip b" x="215.0" y="132.0" text-anchor="middle">rekey:</text>
+<text class="chip b" x="215.0" y="149.0" text-anchor="middle">epoch 1,</text>
+<text class="chip b" x="215.0" y="166.0" text-anchor="middle">{A,B}</text>
+<rect x="278.0" y="111.0" width="110.0" height="67.0" rx="5" class="box"/>
+<text class="chip b" x="333.0" y="132.0" text-anchor="middle">rekey:</text>
+<text class="chip b" x="333.0" y="149.0" text-anchor="middle">epoch 2,</text>
+<text class="chip b" x="333.0" y="166.0" text-anchor="middle">{A,B,D}</text>
+<rect x="46.0" y="194.0" width="46.0" height="28.0" rx="5" class="mk"/>
+<text class="chip b" x="69.0" y="213.0" text-anchor="middle">K0</text>
+<rect x="164.0" y="194.0" width="46.0" height="28.0" rx="5" class="mk"/>
+<text class="chip b" x="187.0" y="213.0" text-anchor="middle">K1</text>
+<rect x="282.0" y="194.0" width="46.0" height="28.0" rx="5" class="mk"/>
+<text class="chip b" x="305.0" y="213.0" text-anchor="middle">K2</text>
+<text class="chip b" x="16.0" y="257.0">A</text>
+<path class="ln" d="M12.0 274.0 L388.0 274.0"/>
+<text class="chip b" x="16.0" y="301.0">B</text>
+<path class="ln" d="M12.0 318.0 L388.0 318.0"/>
+<text class="chip b" x="16.0" y="399.0">C</text>
+<path class="ln" d="M12.0 470.0 L388.0 470.0"/>
+<text class="chip b" x="16.0" y="497.0">D</text>
+<path class="ln" d="M12.0 514.0 L388.0 514.0"/>
+<path class="lnk" d="M56.0 222.0 L56.0 394.0"/>
+<path class="ar" d="M56.0 252.0 L69.0 252.0" marker-end="url(#a)"/>
+<rect x="70.0" y="239.0" width="82.0" height="26.0" rx="5" class="box"/>
+<text class="chip" x="111.0" y="257.0" text-anchor="middle">wrap K0</text>
+<path class="ar" d="M56.0 296.0 L69.0 296.0" marker-end="url(#a)"/>
+<rect x="70.0" y="283.0" width="82.0" height="26.0" rx="5" class="box"/>
+<text class="chip" x="111.0" y="301.0" text-anchor="middle">wrap K0</text>
+<path class="ar" d="M56.0 394.0 L69.0 394.0" marker-end="url(#a)"/>
+<rect x="70.0" y="381.0" width="82.0" height="26.0" rx="5" class="box"/>
+<text class="chip" x="111.0" y="399.0" text-anchor="middle">wrap K0</text>
+<path class="lnk" d="M174.0 222.0 L174.0 296.0"/>
+<path class="ar" d="M174.0 252.0 L187.0 252.0" marker-end="url(#a)"/>
+<rect x="188.0" y="239.0" width="82.0" height="26.0" rx="5" class="box"/>
+<text class="chip" x="229.0" y="257.0" text-anchor="middle">wrap K1</text>
+<path class="ar" d="M174.0 296.0 L187.0 296.0" marker-end="url(#a)"/>
+<rect x="188.0" y="283.0" width="82.0" height="26.0" rx="5" class="box"/>
+<text class="chip" x="229.0" y="301.0" text-anchor="middle">wrap K1</text>
+<path class="lnk" d="M292.0 222.0 L292.0 492.0"/>
+<path class="ar" d="M292.0 252.0 L305.0 252.0" marker-end="url(#a)"/>
+<rect x="306.0" y="239.0" width="82.0" height="26.0" rx="5" class="box"/>
+<text class="chip" x="347.0" y="257.0" text-anchor="middle">wrap K2</text>
+<path class="ar" d="M292.0 296.0 L305.0 296.0" marker-end="url(#a)"/>
+<rect x="306.0" y="283.0" width="82.0" height="26.0" rx="5" class="box"/>
+<text class="chip" x="347.0" y="301.0" text-anchor="middle">wrap K2</text>
+<path class="ar" d="M292.0 492.0 L305.0 492.0" marker-end="url(#a)"/>
+<rect x="306.0" y="479.0" width="82.0" height="26.0" rx="5" class="box"/>
+<text class="chip" x="347.0" y="497.0" text-anchor="middle">wrap K2</text>
+<rect x="160.0" y="322.0" width="110.0" height="144.0" rx="5" class="ng"/>
+<path class="stk" style="stroke-width:2.2" d="M167.0 333.0 L179.0 345.0 M179.0 333.0 L167.0 345.0"/>
+<text class="neg" x="186.0" y="342.0">removed</text>
+<text class="cap" x="186.0" y="358.0">post</text>
+<text class="cap" x="186.0" y="374.0">naming</text>
+<text class="cap" x="186.0" y="390.0">epoch 0</text>
+<text class="cap" x="186.0" y="406.0">refused by</text>
+<text class="cap" x="186.0" y="422.0">every node</text>
+<text class="cap" x="186.0" y="438.0">after this</text>
+<text class="cap" x="186.0" y="454.0">block</text>
+<rect x="42.0" y="476.0" width="228.0" height="32.0" rx="5" class="dbox"/>
+<text class="chip" x="156.0" y="497.0" text-anchor="middle">no wraps for epochs 0–1</text>
+<rect x="12.0" y="526.0" width="376.0" height="72.0" rx="5" class="band"/>
+<text class="chip" x="22.0" y="547.0">Chain checks: epoch = current+1, full participant</text>
+<text class="chip" x="22.0" y="564.0">set, one wrap commitment per member.</text>
+<text class="neg" x="22.0" y="586.0">Chain cannot check: K1 ≠ K0 (AUDITS §9).</text>
+<rect x="12.0" y="608.0" width="376.0" height="48.0" rx="5" class="band"/>
+<text class="neg" x="22.0" y="628.0">No forward secrecy: wraps are to long-lived inbox</text>
+<text class="neg" x="22.0" y="644.0">keys.</text>
+<text class="cap" x="12.0" y="680.0">Removing a member is a rekey: the chain refuses</text>
+<text class="cap" x="12.0" y="697.0">old-epoch posts and checks one wrap commitment per</text>
+<text class="cap" x="12.0" y="714.0">member, but cannot check the new key is new.</text>
+<text class="cap" x="12.0" y="731.0">© 2026 A.M. Stratulat and the SourceLess Team.</text>
+<text class="cap" x="12.0" y="748">All rights reserved.</text>
+</svg>

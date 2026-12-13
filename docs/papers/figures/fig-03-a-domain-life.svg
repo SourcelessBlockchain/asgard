@@ -1,0 +1,169 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 706" width="820" height="706" role="img" aria-labelledby="ti de">
+<title id="ti">The life of an STR.domain and where its lock goes</title>
+<desc id="de">Five states of an STR.domain, Free, Allocated, Proved, Relinquished and Cooldown, joined by eight numbered transitions; a table gives each transition and what happens to the lock.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#eceae6;
+    --s1:#bfb8ab; --s2:#d9d3c8; --s3:#a99f8f;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+      --ok:#8fcf9f; --okbg:#1b2a20; --gry:#a3a9b2; --grybg:#23262c;
+      --s1:#4d5461; --s2:#373c45; --s3:#626a78;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+      --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#f1efeb;
+      --s1:#bfb8ab; --s2:#e3ded5; --s3:#8f8676;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .ci{font-size:12px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .mi{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .okt{font-size:12px;font-weight:650;fill:var(--ok)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .band{fill:var(--band)}
+  .bgr{fill:var(--bg)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .okb{fill:var(--okbg);stroke:var(--ok);stroke-width:1.2}
+  .gyb{fill:var(--grybg);stroke:var(--gry);stroke-width:1.2;stroke-dasharray:5 3}
+  .dsh{fill:var(--chip);stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 3}
+  .out{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:6 4}
+  .shade{fill:var(--markbg)}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .ard{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+  .ln{stroke:var(--rule);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .rl{stroke:var(--mut);stroke-width:1;fill:none}
+  .grid{stroke:var(--rule);stroke-width:1;fill:none}
+  .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+  .rlk{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .rld{stroke:var(--mut);stroke-width:1.2;fill:none;stroke-dasharray:5 4}
+  .s1{fill:var(--s1)} .s2{fill:var(--s2)} .s3{fill:var(--s3)}
+  .sep{stroke:var(--bg);stroke-width:2}
+  .tag{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+  .dot{fill:var(--ink)}
+  .okf{fill:var(--ok)} .mkf{fill:var(--mark)} .ngs{stroke:var(--neg);stroke-width:2.6;fill:none}
+  .gys{fill:none;stroke:var(--gry);stroke-width:1.6}
+  .hat{fill:url(#h);stroke:var(--mut);stroke-width:1}
+</style>
+<rect width="820" height="706" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--chip)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--mut)" stroke-width="2"/></pattern></defs>
+<text class="t" x="22" y="40">The life of an STR.domain and where its lock goes</text>
+<text class="s" x="22" y="62">Numbered arrows are transitions; the table below says what each one does with the lock.</text>
+<rect id="r1" x="22" y="136" width="126.4" height="127" rx="5" class="box"/>
+<text class="chip b" x="32" y="156.3" data-in="r1">Free</text>
+<rect id="r2" x="184.4" y="136" width="126.4" height="127" rx="5" class="box"/>
+<text class="chip b" x="194.4" y="156.3" data-in="r2">Allocated</text>
+<text class="ci" x="194.4" y="172.4" data-in="r2">can receive</text>
+<rect id="r3" x="346.8" y="136" width="126.4" height="127" rx="5" class="mk"/>
+<text class="chip b" x="356.8" y="156.3" data-in="r3">Proved</text>
+<text class="ci" x="356.8" y="172.4" data-in="r3">can send; lock</text>
+<text class="ci" x="356.8" y="188.4" data-in="r3">posted:</text>
+<text class="ci" x="356.8" y="204.4" data-in="r3">1,000 STR</text>
+<text class="ci" x="356.8" y="220.4" data-in="r3">personal /</text>
+<text class="ci" x="356.8" y="236.4" data-in="r3">5,000 STR</text>
+<text class="ci" x="356.8" y="252.4" data-in="r3">business</text>
+<rect id="r4" x="509.2" y="136" width="126.4" height="127" rx="5" class="box"/>
+<text class="chip b" x="519.2" y="156.3" data-in="r4">Relinquished</text>
+<text class="ci" x="519.2" y="172.4" data-in="r4">30-day window;</text>
+<text class="ci" x="519.2" y="188.4" data-in="r4">validator seat</text>
+<text class="ci" x="519.2" y="204.4" data-in="r4">suspended</text>
+<rect id="r5" x="671.6" y="136" width="126.4" height="127" rx="5" class="box"/>
+<text class="chip b" x="681.6" y="156.3" data-in="r5">Cooldown</text>
+<text class="ci" x="681.6" y="172.4" data-in="r5">30 days; nobody</text>
+<text class="ci" x="681.6" y="188.4" data-in="r5">may take</text>
+<path class="ar" d="M150.4 166 L182.4 166" marker-end="url(#a)"/>
+<circle class="tag" cx="166.4" cy="150" r="10"/>
+<text class="ci b" x="166.4" y="154.3" text-anchor="middle">1</text>
+<path class="ar" d="M312.8 166 L344.8 166" marker-end="url(#a)"/>
+<circle class="tag" cx="328.8" cy="150" r="10"/>
+<text class="ci b" x="328.8" y="154.3" text-anchor="middle">2</text>
+<path class="ar" d="M475.2 166 L507.2 166" marker-end="url(#a)"/>
+<circle class="tag" cx="491.2" cy="150" r="10"/>
+<text class="ci b" x="491.2" y="154.3" text-anchor="middle">6</text>
+<path class="ar" d="M637.6 166 L669.6 166" marker-end="url(#a)"/>
+<circle class="tag" cx="653.6" cy="150" r="10"/>
+<text class="ci b" x="653.6" y="154.3" text-anchor="middle">7</text>
+<path class="ar" d="M360.8 136 C360.8 92 396 92 396 135" marker-end="url(#a)"/>
+<circle class="tag" cx="378.4" cy="103" r="10"/>
+<text class="ci b" x="378.4" y="107.3" text-anchor="middle">3</text>
+<path class="ar" d="M424 136 C424 92 459.2 92 459.2 135" marker-end="url(#a)"/>
+<circle class="tag" cx="441.6" cy="103" r="10"/>
+<text class="ci b" x="441.6" y="107.3" text-anchor="middle">4</text>
+<path class="ar" d="M410 263 L410 287 L714.8 287 L714.8 265" marker-end="url(#a)"/>
+<circle class="tag" cx="562.4" cy="287" r="10"/>
+<text class="ci b" x="562.4" y="291.3" text-anchor="middle">5</text>
+<path class="ar" d="M754.8 263 L754.8 317 L85.2 317 L85.2 265" marker-end="url(#a)"/>
+<circle class="tag" cx="410" cy="317" r="10"/>
+<text class="ci b" x="410" y="321.3" text-anchor="middle">8</text>
+<text class="lab" x="22" y="356">TRANSITIONS</text>
+<rect x="22" y="367" width="776" height="24" rx="0" class="band"/>
+<circle class="tag" cx="38" cy="379" r="10"/>
+<text class="ci b" x="38" y="383.3" text-anchor="middle">1</text>
+<text class="ci b" x="58" y="383">Free → Allocated</text>
+<text class="ci" x="262" y="383">book</text>
+<rect x="22" y="391" width="776" height="24" rx="0" class="bgr"/>
+<circle class="tag" cx="38" cy="403" r="10"/>
+<text class="ci b" x="38" y="407.3" text-anchor="middle">2</text>
+<text class="ci b" x="58" y="407">Allocated → Proved</text>
+<text class="ci" x="262" y="407">prove + mint: lock posted</text>
+<rect x="22" y="415" width="776" height="40" rx="0" class="band"/>
+<circle class="tag" cx="38" cy="435" r="10"/>
+<text class="ci b" x="38" y="439.3" text-anchor="middle">3</text>
+<text class="ci b" x="58" y="431">Proved → Proved</text>
+<text class="ci" x="262" y="431">Handsal sale: seller's lock released, buyer posts lock (2 signatures, 2</text>
+<text class="ci" x="262" y="447">nonces)</text>
+<rect x="22" y="455" width="776" height="40" rx="0" class="bgr"/>
+<circle class="tag" cx="38" cy="475" r="10"/>
+<text class="ci b" x="38" y="479.3" text-anchor="middle">4</text>
+<text class="ci b" x="58" y="471">Proved → Proved</text>
+<text class="ci" x="262" y="471">Hamskipti rotation: name, wNFT, lock, 7 ledgers move to new address (2</text>
+<text class="ci" x="262" y="487">signatures, contiguous index)</text>
+<rect x="22" y="495" width="776" height="24" rx="0" class="band"/>
+<circle class="tag" cx="38" cy="507" r="10"/>
+<text class="ci b" x="38" y="511.3" text-anchor="middle">5</text>
+<text class="ci b" x="58" y="511">Proved → Cooldown</text>
+<text class="ci" x="262" y="511">Helgrind burn: lock refunded to burner; burner barred forever</text>
+<rect x="22" y="519" width="776" height="24" rx="0" class="bgr"/>
+<circle class="tag" cx="38" cy="531" r="10"/>
+<text class="ci b" x="38" y="535.3" text-anchor="middle">6</text>
+<text class="ci b" x="58" y="535">Proved → Relinquished</text>
+<text class="ci" x="262" y="535">relinquish: no refund</text>
+<rect x="22" y="543" width="776" height="40" rx="0" class="band"/>
+<circle class="tag" cx="38" cy="563" r="10"/>
+<text class="ci b" x="38" y="567.3" text-anchor="middle">7</text>
+<text class="ci b" x="58" y="559">Relinquished → Cooldown</text>
+<text class="ci" x="262" y="559">lapse-burn after day 30: lock refunded to former holder; former holder barred</text>
+<text class="ci" x="262" y="575">forever</text>
+<rect x="22" y="583" width="776" height="24" rx="0" class="bgr"/>
+<circle class="tag" cx="38" cy="595" r="10"/>
+<text class="ci b" x="38" y="599.3" text-anchor="middle">8</text>
+<text class="ci b" x="58" y="599">Cooldown → Free</text>
+<text class="ci" x="262" y="599">day 30</text>
+<rect id="r6" x="22" y="619" width="776" height="30" rx="5" class="mk"/>
+<text class="ci b" x="32" y="638.4" data-in="r6">No path releases the lock to a holder who keeps the name.</text>
+<text class="cap" x="22" y="675">Figure 5.1. The life of an STR.domain: five states, eight transitions, and where the lock goes on each.</text>
+<text class="cap" x="22" y="692">© 2026 A.M. Stratulat and the SourceLess Team. All rights reserved.</text>
+</svg>

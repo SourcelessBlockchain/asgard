@@ -1,0 +1,108 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 588" width="820" height="588" role="img" aria-labelledby="ti de">
+<title id="ti">The Styx line: what is on chain and what is not</title>
+<desc id="de">Hostless storage split by the Styx line. Above it, four Oort records that every node must agree on, all written into one state-root leaf. Below it, the chunks, manifest, key envelope and holder store that only one node needs. Only the 32-byte manifest root crosses the line, in the Oort rotate record; no key ever goes on chain.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .band{fill:var(--band)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .dbox{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 4}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .ard{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:6 4}
+  .arg{stroke:var(--mut);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .arn{stroke:var(--neg);stroke-width:1.5;fill:none}
+  .ln{stroke:var(--rule);stroke-width:1.2;fill:none}
+  .lnd{stroke:var(--mut);stroke-width:1;fill:none;stroke-dasharray:3 4}
+  .lnk{stroke:var(--ink);stroke-width:1.2;fill:none}
+  .stk{stroke:var(--neg);stroke-width:1.4}
+  .styx{stroke:var(--ink);stroke-width:3}
+  .dot{fill:var(--ink)}
+  .bgf{fill:var(--bg)}
+</style>
+<rect width="820" height="588" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--mut)"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--neg)"/></marker></defs>
+<text class="t" x="22.0" y="40.0">The Styx line: what is on chain and what is not</text>
+<text class="s" x="22.0" y="59.0">Above the line, records every node folds into state. Below it, data only the holder node needs. The dashed</text>
+<text class="s" x="22.0" y="76.0">arrow is the one thing that crosses: a 32-byte manifest root.</text>
+<rect x="22" y="94" width="776" height="222" rx="8" class="band"/>
+<text class="lab" x="34.0" y="120.0">ON CHAIN (nodes must agree)</text>
+<rect x="220.0" y="132.0" width="380.0" height="49.0" rx="5" class="mk"/>
+<text class="chip b" x="410.0" y="153.0" text-anchor="middle">State root leaf: Oort spaces</text>
+<text class="cap" x="410.0" y="169.0" text-anchor="middle">present once non-empty</text>
+<rect x="34.0" y="221.0" width="179.0" height="81.0" rx="5" class="box"/>
+<text class="chip b" x="44.0" y="242.0">Oort create</text>
+<text class="cap" x="44.0" y="258.0">spaceId, creator,</text>
+<text class="cap" x="44.0" y="274.0">creatorDomain,</text>
+<text class="cap" x="44.0" y="290.0">visibility, price</text>
+<path class="ar" d="M123.5 221.0 L267.5 181.0" marker-end="url(#a)"/>
+<rect x="225.0" y="221.0" width="179.0" height="81.0" rx="5" class="box"/>
+<text class="chip b" x="235.0" y="242.0">Oort grant</text>
+<text class="cap" x="235.0" y="258.0">spaceId, grantee,</text>
+<text class="cap" x="235.0" y="274.0">optional expiry</text>
+<path class="ar" d="M314.5 221.0 L362.5 181.0" marker-end="url(#a)"/>
+<rect x="416.0" y="221.0" width="179.0" height="81.0" rx="5" class="box"/>
+<text class="chip b" x="426.0" y="242.0">Oort revoke</text>
+<path class="ar" d="M505.5 221.0 L457.5 181.0" marker-end="url(#a)"/>
+<rect x="607.0" y="221.0" width="179.0" height="81.0" rx="5" class="box"/>
+<text class="chip b" x="617.0" y="242.0">Oort rotate</text>
+<text class="cap" x="617.0" y="258.0">epoch, manifest root</text>
+<path class="ar" d="M696.5 221.0 L552.5 181.0" marker-end="url(#a)"/>
+<rect x="22" y="396" width="776" height="133" rx="8" class="band"/>
+<text class="lab" x="34.0" y="422.0">OFF CHAIN (one node needs it)</text>
+<rect x="34.0" y="434.0" width="179.0" height="81.0" rx="5" class="box"/>
+<text class="chip b" x="44.0" y="455.0">Aerogel store</text>
+<text class="cap" x="44.0" y="471.0">holder disk</text>
+<rect x="225.0" y="434.0" width="179.0" height="81.0" rx="5" class="box"/>
+<text class="chip b" x="235.0" y="455.0">Perihelion envelope</text>
+<text class="cap" x="235.0" y="471.0">key wrapped</text>
+<text class="cap" x="235.0" y="487.0">ML-KEM-768+X25519,</text>
+<text class="cap" x="235.0" y="503.0">creator-signed</text>
+<rect x="416.0" y="434.0" width="179.0" height="81.0" rx="5" class="box"/>
+<text class="chip b" x="426.0" y="455.0">Accretion chunks</text>
+<text class="cap" x="426.0" y="471.0">262,144 B each, sealed</text>
+<rect x="607.0" y="434.0" width="179.0" height="81.0" rx="5" class="mk"/>
+<text class="chip b" x="617.0" y="455.0">Manifest</text>
+<text class="cap" x="617.0" y="471.0">chunk count, total</text>
+<text class="cap" x="617.0" y="487.0">bytes, Merkle root</text>
+<path class="styx" d="M22.0 356.0 L798.0 356.0"/>
+<rect x="32.0" y="345.0" width="62.0" height="22.0" rx="3" class="bgf"/>
+<text class="lab" x="38.0" y="361.0">STYX</text>
+<text class="neg" x="34.0" y="342.0">no key ever on chain</text>
+<path class="ard" d="M696.5 434.0 L696.5 302.0" marker-end="url(#a)"/>
+<rect x="590.2" y="325.0" width="98.3" height="20.0" rx="3" class="bgf"/>
+<text class="cap b" x="686.5" y="340.0" text-anchor="end">manifest root</text>
+<text class="cap" x="686.5" y="382.0" text-anchor="end">only a 32-byte root crosses</text>
+<text class="cap" x="22.0" y="553.0">Only a 32-byte manifest root crosses from the holder's disk to the chain; keys, envelopes and chunks never do.</text>
+<text class="cap" x="22.0" y="570.0">© 2026 A.M. Stratulat and the SourceLess Team. All rights reserved.</text>
+</svg>

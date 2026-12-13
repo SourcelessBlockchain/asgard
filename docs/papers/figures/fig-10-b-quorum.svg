@@ -1,0 +1,114 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 524" width="820" height="524" role="img" aria-labelledby="ti de">
+<title id="ti">The quorum that does not form</title>
+<desc id="de">Bar chart of attestations counted at 1,313 seats in slots 1 to 4: 143, 792, 789 and 816, all below the quorum line at 876. 219 frames were needed per link per slot and 192 were refilled; 51.5% of frames were refused. Asgard best observed 751 to 772 in October 2026.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    --ok:#2c6a38; --okbg:#e4f2e6; --gr:#5d636c; --grbg:#e9e8e5;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+      --ok:#8fd19e; --okbg:#1a2d1f; --gr:#aab0b9; --grbg:#363a42;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+      --ok:#2c6a38; --okbg:#e4f2e6; --gr:#5d636c; --grbg:#eeedeb;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .mi{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--ink)}
+  .cap{font-size:12px;fill:var(--mut)}
+  .c12{font-size:12px}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .okt{font-size:12px;font-weight:650;fill:var(--ok)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .grt{font-size:12px;font-weight:650;fill:var(--gr)}
+  .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+  .band{fill:var(--band)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .ok{fill:var(--okbg);stroke:var(--ok);stroke-width:1.2}
+  .gr{fill:var(--grbg);stroke:var(--gr);stroke-width:1}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .arg{stroke:var(--gr);stroke-width:1.3;fill:none}
+  .arn{stroke:var(--neg);stroke-width:1.5;fill:none}
+  .ln{stroke:var(--rule);stroke-width:1;fill:none}
+  .lnk{stroke:var(--ink);stroke-width:1;fill:none}
+  .life{stroke:var(--mut);stroke-width:1;stroke-dasharray:4 4;fill:none}
+  .d{stroke-dasharray:6 4}
+  .dt{stroke-dasharray:1.5 3}
+  .hatch{fill:url(#h);stroke:var(--mut);stroke-width:1.2;stroke-dasharray:6 4}
+</style>
+<rect width="820" height="524" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--gr)"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--neg)"/></marker><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--bg)"/><line x1="0" y1="0" x2="0" y2="8" stroke="var(--rule)" stroke-width="3"/></pattern></defs>
+<text class="t" x="22" y="40">The quorum that does not form</text>
+<text class="s" x="22" y="62">Attestations counted per slot at 1,313 seats against the 876 a quorum needs. A negative result: no slot</text>
+<text class="s" x="22" y="80">reaches the line.</text>
+<path class="ln" d="M74 418 L514 418"/>
+<text class="cap" x="66" y="422" text-anchor="end">0</text>
+<path class="ln" d="M74 360.879 L514 360.879"/>
+<text class="cap" x="66" y="364.879" text-anchor="end">250</text>
+<path class="ln" d="M74 303.758 L514 303.758"/>
+<text class="cap" x="66" y="307.758" text-anchor="end">500</text>
+<path class="ln" d="M74 246.637 L514 246.637"/>
+<text class="cap" x="66" y="250.637" text-anchor="end">750</text>
+<path class="ln" d="M74 189.516 L514 189.516"/>
+<text class="cap" x="66" y="193.516" text-anchor="end">1,000</text>
+<path class="ln" d="M74 118 L514 118"/>
+<text class="cap" x="66" y="122" text-anchor="end">1,313</text>
+<path class="lnk" d="M74 118 L74 418"/>
+<path class="lnk" d="M74 418 L514 418"/>
+<rect x="98.2" y="385.327" width="61.6" height="32.6733" rx="0" class="box" style="fill:var(--band);stroke:var(--ink)"/>
+<text class="chip b" x="129" y="403.327" text-anchor="middle">143</text>
+<text class="chip" x="129" y="436" text-anchor="middle">1</text>
+<rect x="208.2" y="237.04" width="61.6" height="180.96" rx="0" class="box" style="fill:var(--band);stroke:var(--ink)"/>
+<text class="chip b" x="239" y="255.04" text-anchor="middle">792</text>
+<text class="chip" x="239" y="436" text-anchor="middle">2</text>
+<rect x="318.2" y="237.726" width="61.6" height="180.274" rx="0" class="box" style="fill:var(--band);stroke:var(--ink)"/>
+<text class="chip b" x="349" y="255.726" text-anchor="middle">789</text>
+<text class="chip" x="349" y="436" text-anchor="middle">3</text>
+<rect x="428.2" y="231.557" width="61.6" height="186.443" rx="0" class="box" style="fill:var(--band);stroke:var(--ink)"/>
+<text class="chip b" x="459" y="249.557" text-anchor="middle">816</text>
+<text class="chip" x="459" y="436" text-anchor="middle">4</text>
+<text class="cap" x="294" y="456" text-anchor="middle">slot</text>
+<text class="cap" transform="translate(30 268.0) rotate(-90)" text-anchor="middle">attestations counted (0–1,313)</text>
+<path class="arn d" d="M74 217.848 L514 217.848"/>
+<text class="neg" x="80" y="210.848">quorum (876 of 1,313)</text>
+<rect x="542" y="118" width="256" height="82" rx="5" class="ng"/>
+<text class="chip b" x="552" y="139">Per link, per slot</text>
+<text class="c12" x="552" y="155">219 frames needed / 192 refilled</text>
+<text class="c12" x="552" y="171">per link per slot</text>
+<text class="c12" x="552" y="187">51.5% of frames refused</text>
+<rect x="542" y="214" width="256" height="112" rx="5" class="box"/>
+<text class="chip b" x="552" y="235">Inset: Asgard, October 2026</text>
+<text class="c12" x="552" y="253">best observed 751–772</text>
+<path class="lnk" d="M554 284 L784 284"/>
+<path class="lnk" d="M554 280 L554 288"/>
+<text class="cap" x="554" y="303" text-anchor="middle">0</text>
+<path class="lnk" d="M784 280 L784 288"/>
+<text class="cap" x="784" y="303" text-anchor="middle">1,313</text>
+<rect x="685.554" y="276" width="3.6786" height="16" rx="0" class="box" style="fill:var(--ink);stroke:none"/>
+<path class="arn d" d="M707.45 272 L707.45 296"/>
+<text class="neg" x="711.45" y="269">876</text>
+<text class="c12" x="681.554" y="269" text-anchor="end">751–772</text>
+<text class="cap" x="22" y="486">Figure B. One machine, six real TCP links, real limiter; node scripts/attest-measure.mjs. The y axis starts at zero.</text>
+<text class="cap" x="22" y="503">© 2026 A.M. Stratulat and the SourceLess Team. All rights reserved.</text>
+</svg>

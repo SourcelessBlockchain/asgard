@@ -1,0 +1,296 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 1274" width="820" height="1274" role="img" aria-labelledby="ti de">
+<title id="ti">The SourceLess ecosystem around the Asgard core</title>
+<desc id="de">The Asgard core as a circle in four quadrants: identity (STR.Domains registry, WNFT ledger, identity ledger), settlement (STR, CCOS, WSTR, STR_USD and ESTR ledgers, the feeless pool, ARSS paying the sealers), storage and state (account ledger, sparse state tree, pruning, the Sindri contract ledger with the STARW VM) and network (1,313 validator seats, quorum 876, P2P peers, chain ID 1313). Around it, five sectors of products with their published status, each with an arrow to the quadrant it uses: solid where the connection is described on a product site and visible on STRXplorer, dashed where it is stated on a site but not visible on chain. An outer band shows external chains reached through STR.Domains and fiat services, off chain, through CCoin Finance.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    --ok:#2c6a38; --okbg:#e4f2e6; --gr:#5d636c; --grbg:#e9e8e5;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+      --ok:#8fd19e; --okbg:#1a2d1f; --gr:#aab0b9; --grbg:#363a42;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+      --ok:#2c6a38; --okbg:#e4f2e6; --gr:#5d636c; --grbg:#eeedeb;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .mi{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--ink)}
+  .cap{font-size:12px;fill:var(--mut)}
+  .c12{font-size:12px}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .okt{font-size:12px;font-weight:650;fill:var(--ok)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .grt{font-size:12px;font-weight:650;fill:var(--gr)}
+  .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+  .band{fill:var(--band)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .ok{fill:var(--okbg);stroke:var(--ok);stroke-width:1.2}
+  .gr{fill:var(--grbg);stroke:var(--gr);stroke-width:1}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .arg{stroke:var(--gr);stroke-width:1.3;fill:none}
+  .arn{stroke:var(--neg);stroke-width:1.5;fill:none}
+  .ln{stroke:var(--rule);stroke-width:1;fill:none}
+  .lnk{stroke:var(--ink);stroke-width:1;fill:none}
+  .life{stroke:var(--mut);stroke-width:1;stroke-dasharray:4 4;fill:none}
+  .d{stroke-dasharray:6 4}
+  .dt{stroke-dasharray:1.5 3}
+  .hatch{fill:url(#h);stroke:var(--mut);stroke-width:1.2;stroke-dasharray:6 4}
+</style>
+<rect width="820" height="1274" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--gr)"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--neg)"/></marker><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--bg)"/><line x1="0" y1="0" x2="0" y2="8" stroke="var(--rule)" stroke-width="3"/></pattern></defs>
+<text class="t" x="22" y="40">The SourceLess ecosystem around the Asgard core</text>
+<text class="s" x="22" y="62">Each product points to the core quadrant it uses. Solid: described on a product site and visible on</text>
+<text class="s" x="22" y="80">STRXplorer. Dashed: stated on a site, not visible on chain.</text>
+<rect x="22" y="106" width="776" height="984" rx="22" class="band" style="stroke:var(--rule)"/><rect x="38" y="152" width="744" height="922" rx="14" style="fill:var(--bg);stroke:var(--rule)"/>
+<rect x="46" y="182" width="131.2" height="184" rx="6" class="box"/>
+<text class="chip b" x="55" y="203">STR.Domains</text>
+<rect x="55" y="209" width="40.4" height="19" rx="4" class="ok"/>
+<text class="okt" x="61" y="223">Live</text>
+<path class="lnk" style="stroke-width:1.6" d="M55 237 L71 237"/>
+<text class="c12" x="77" y="241">Identity:</text>
+<text class="c12" x="77" y="256">mints WNFT /</text>
+<text class="c12" x="77" y="271">resolves name</text>
+<rect x="195.2" y="182" width="131.2" height="184" rx="6" class="box"/>
+<text class="chip b" x="204.2" y="203">Domain</text>
+<text class="chip b" x="204.2" y="220">marketplace</text>
+<rect x="204.2" y="226" width="33.3" height="19" rx="4" class="box"/>
+<text class="c12 b" x="210.2" y="240">New</text>
+<path class="lnk" style="stroke-width:1.6" d="M204.2 254 L220.2 254"/>
+<text class="c12" x="226.2" y="258">Identity:</text>
+<text class="c12" x="226.2" y="273">trades names</text>
+<path class="lnk" style="stroke-width:1.6" d="M204.2 284 L220.2 284"/>
+<text class="c12" x="226.2" y="288">Settlement:</text>
+<text class="c12" x="226.2" y="303">trades names</text>
+<rect x="344.4" y="182" width="131.2" height="184" rx="6" class="box"/>
+<text class="chip b" x="353.4" y="203">SourceLess</text>
+<text class="chip b" x="353.4" y="220">Wallet</text>
+<rect x="353.4" y="226" width="90.1" height="19" rx="4" class="box"/>
+<text class="c12 b" x="359.4" y="240">Operational</text>
+<path class="lnk" style="stroke-width:1.6" d="M353.4 254 L369.4 254"/>
+<text class="c12" x="375.4" y="258">Settlement:</text>
+<text class="c12" x="375.4" y="273">signs</text>
+<text class="c12" x="375.4" y="288">transfers</text>
+<path class="lnk d" style="stroke-width:1.6" d="M353.4 299 L369.4 299"/>
+<text class="c12" x="375.4" y="303">Identity:</text>
+<text class="c12" x="375.4" y="318">self-custody</text>
+<text class="c12" x="375.4" y="333">sign-in</text>
+<rect x="493.6" y="182" width="131.2" height="184" rx="6" class="box"/>
+<text class="chip b" x="502.6" y="203">IgniteHeX</text>
+<rect x="502.6" y="209" width="111.4" height="34" rx="4" class="mk"/>
+<text class="mkt" x="508.6" y="223">v3 Live Beta /</text>
+<text class="mkt" x="508.6" y="238">DeFi Live</text>
+<path class="lnk d" style="stroke-width:1.6" d="M502.6 252 L518.6 252"/>
+<text class="c12" x="524.6" y="256">Settlement:</text>
+<text class="c12" x="524.6" y="271">member hub /</text>
+<text class="c12" x="524.6" y="286">DeFi</text>
+<rect x="642.8" y="182" width="131.2" height="184" rx="6" class="box"/>
+<text class="chip b" x="651.8" y="203">CCoin Finance</text>
+<rect x="651.8" y="209" width="40.4" height="19" rx="4" class="ok"/>
+<text class="okt" x="657.8" y="223">Live</text>
+<text class="cap" x="651.8" y="241">fiat services</text>
+<text class="cap" x="651.8" y="257">(off chain)</text>
+<path class="lnk d" style="stroke-width:1.6" d="M651.8 269 L667.8 269"/>
+<text class="c12" x="673.8" y="273">Settlement:</text>
+<text class="c12" x="673.8" y="288">STR</text>
+<text class="c12" x="673.8" y="303">on/off-ramp</text>
+<path class="lnk d" style="stroke-width:1.6" d="M651.8 314 L667.8 314"/>
+<text class="c12" x="673.8" y="318">Identity:</text>
+<text class="c12" x="673.8" y="333">STR.Domain</text>
+<text class="c12" x="673.8" y="348">KYC link</text>
+<rect x="46" y="410" width="162" height="109" rx="6" class="box"/>
+<text class="chip b" x="55" y="431">STR.talk app +</text>
+<text class="chip b" x="55" y="448">protocol</text>
+<rect x="55" y="454" width="139.8" height="19" rx="4" class="ok"/>
+<text class="okt" x="61" y="468">Live / mobile Live</text>
+<path class="lnk" style="stroke-width:1.6" d="M55 482 L71 482"/>
+<text class="c12" x="77" y="486">Identity:</text>
+<text class="c12" x="77" y="501">STR.Domain login</text>
+<rect x="46" y="533" width="162" height="137" rx="6" class="box"/>
+<text class="chip b" x="55" y="554">STR4TUS Browser</text>
+<rect x="55" y="560" width="83" height="19" rx="4" class="mk"/>
+<text class="mkt" x="61" y="574">Alpha v0.1</text>
+<path class="lnk" style="stroke-width:1.6" d="M55 588 L71 588"/>
+<text class="c12" x="77" y="592">Identity: passport</text>
+<text class="c12" x="77" y="607">login</text>
+<path class="lnk d" style="stroke-width:1.6" d="M55 618 L71 618"/>
+<text class="c12" x="77" y="622">Network: relay</text>
+<text class="c12" x="77" y="637">routing (stated,</text>
+<text class="c12" x="77" y="652">not verified)</text>
+<rect x="46" y="684" width="162" height="168" rx="6" class="box"/>
+<text class="chip b" x="55" y="705">SLNN Mesh</text>
+<rect x="55" y="711" width="75.9" height="19" rx="4" class="gr"/>
+<text class="grt" x="61" y="725">R&amp;D pilot</text>
+<text class="cap" x="55" y="743">11 stations</text>
+<path class="lnk" style="stroke-width:1.6" d="M55 755 L71 755"/>
+<text class="c12" x="77" y="759">Network:</text>
+<text class="c12" x="77" y="774">multi-bearer</text>
+<text class="c12" x="77" y="789">transport</text>
+<path class="lnk" style="stroke-width:1.6" d="M55 800 L71 800"/>
+<text class="c12" x="77" y="804">Storage: anchors</text>
+<text class="c12" x="77" y="819">~1 MB state per</text>
+<text class="c12" x="77" y="834">node</text>
+<rect x="612" y="410" width="162" height="107" rx="6" class="box"/>
+<text class="chip b" x="621" y="431">ARES AI</text>
+<rect x="621" y="437" width="141" height="34" rx="4" class="mk"/>
+<text class="mkt" x="627" y="451">engine Live; other</text>
+<text class="mkt" x="627" y="466">modules Beta</text>
+<path class="lnk d" style="stroke-width:1.6" d="M621 480 L637 480"/>
+<text class="c12" x="643" y="484">Settlement: ARSS</text>
+<text class="c12" x="643" y="499">compute fuel</text>
+<rect x="612" y="531" width="162" height="107" rx="6" class="box"/>
+<text class="chip b" x="621" y="552">AresLang</text>
+<rect x="621" y="558" width="40.4" height="19" rx="4" class="mk"/>
+<text class="mkt" x="627" y="572">Beta</text>
+<path class="lnk" style="stroke-width:1.6" d="M621 586 L637 586"/>
+<text class="c12" x="643" y="590">Storage: contracts</text>
+<text class="c12" x="643" y="605">on STARW VM /</text>
+<text class="c12" x="643" y="620">Sindri</text>
+<rect x="612" y="652" width="162" height="77" rx="6" class="box"/>
+<text class="chip b" x="621" y="673">AresMed</text>
+<rect x="621" y="679" width="40.4" height="19" rx="4" class="mk"/>
+<text class="mkt" x="627" y="693">Beta</text>
+<path class="lnk d" style="stroke-width:1.6" d="M621 707 L637 707"/>
+<text class="c12" x="643" y="711">Storage: records</text>
+<rect x="612" y="743" width="162" height="139" rx="6" class="box"/>
+<text class="chip b" x="621" y="764">SourceLess</text>
+<text class="chip b" x="621" y="781">Motorsport SL-MS1</text>
+<rect x="621" y="787" width="61.7" height="19" rx="4" class="gr"/>
+<text class="grt" x="627" y="801">Testing</text>
+<path class="lnk" style="stroke-width:1.6" d="M621 815 L637 815"/>
+<text class="c12" x="643" y="819">Storage: seals</text>
+<text class="c12" x="643" y="834">diagnostic records</text>
+<path class="lnk d" style="stroke-width:1.6" d="M621 845 L637 845"/>
+<text class="c12" x="643" y="849">Network: device</text>
+<text class="c12" x="643" y="864">node</text>
+<rect x="46" y="922" width="168.5" height="122" rx="6" class="box"/>
+<text class="chip b" x="55" y="943">SourceLess OS</text>
+<rect x="55" y="949" width="83" height="19" rx="4" class="mk"/>
+<text class="mkt" x="61" y="963">Alpha v0.1</text>
+<path class="lnk" style="stroke-width:1.6" d="M55 977 L71 977"/>
+<text class="c12" x="77" y="981">Identity:</text>
+<text class="c12" x="77" y="996">system-level ID</text>
+<rect x="232.5" y="922" width="168.5" height="122" rx="6" class="box"/>
+<text class="chip b" x="241.5" y="943">SourceLessNet Nodes</text>
+<text class="chip b" x="241.5" y="960">portal</text>
+<rect x="241.5" y="966" width="40.4" height="19" rx="4" class="ok"/>
+<text class="okt" x="247.5" y="980">Live</text>
+<path class="lnk" style="stroke-width:1.6" d="M241.5 994 L257.5 994"/>
+<text class="c12" x="263.5" y="998">Network: operators</text>
+<text class="c12" x="263.5" y="1013">/ seats</text>
+<rect x="419" y="922" width="168.5" height="122" rx="6" class="box"/>
+<text class="chip b" x="428" y="943">STRXplorer</text>
+<rect x="428" y="949" width="40.4" height="19" rx="4" class="ok"/>
+<text class="okt" x="434" y="963">Live</text>
+<text class="c12" x="428" y="981">reads all four</text>
+<text class="c12" x="428" y="996">quadrants (arrow</text>
+<text class="c12" x="428" y="1011">points out of the</text>
+<text class="c12" x="428" y="1026">core)</text>
+<rect x="605.5" y="922" width="168.5" height="122" rx="6" class="gr"/>
+<text class="chip b" x="614.5" y="943">Tech Docs,</text>
+<text class="chip b" x="614.5" y="960">Announcements,</text>
+<text class="chip b" x="614.5" y="977">Foundation</text>
+<text class="cap" x="614.5" y="994">information only;</text>
+<text class="cap" x="614.5" y="1009">no protocol connection</text>
+<text class="c12 b" x="44" y="125">Outer ring · external chains (multi-chain receive)</text>
+<text class="cap" x="44" y="141">via STR.Domains multi-chain receive</text>
+<text class="c12 b" x="776" y="125" text-anchor="end">Fiat services (off chain)</text>
+<text class="cap" x="776" y="141" text-anchor="end">via CCoin Finance</text>
+<path d="M410 598 L248.0 598.0 A162 162 0 0 1 410.0 436.0 Z" style="fill:var(--band);stroke:var(--ink);stroke-width:1.4"/>
+<path d="M410 598 L410.0 436.0 A162 162 0 0 1 572.0 598.0 Z" style="fill:var(--chip);stroke:var(--ink);stroke-width:1.4"/>
+<path d="M410 598 L572.0 598.0 A162 162 0 0 1 410.0 760.0 Z" style="fill:var(--band);stroke:var(--ink);stroke-width:1.4"/>
+<path d="M410 598 L410.0 760.0 A162 162 0 0 1 248.0 598.0 Z" style="fill:var(--chip);stroke:var(--ink);stroke-width:1.4"/>
+<text class="c12" x="400" y="546" text-anchor="end">STR.Domains registry</text>
+<text class="c12" x="400" y="562" text-anchor="end">WNFT ledger</text>
+<text class="c12" x="400" y="578" text-anchor="end">identity ledger</text>
+<text class="c12" x="420" y="500">STR, CCOS, WSTR,</text>
+<text class="c12" x="420" y="516">STR_USD, ESTR ledgers</text>
+<text class="c12" x="420" y="532">+ feeless pool</text>
+<text class="c12" x="420" y="548">ARSS pays the sealers</text>
+<text class="c12" x="420" y="640">Sindri contract ledger</text>
+<text class="c12" x="420" y="656">with the STARW VM</text>
+<text class="c12" x="420" y="672">account ledger</text>
+<text class="c12" x="420" y="688">sparse state tree</text>
+<text class="c12" x="420" y="704">pruning</text>
+<text class="c12" x="400" y="640" text-anchor="end">1,313 validator seats</text>
+<text class="c12" x="400" y="656" text-anchor="end">⅔ quorum = 876</text>
+<text class="c12" x="400" y="672" text-anchor="end">P2P peers</text>
+<text class="c12" x="400" y="688" text-anchor="end">chain ID 1313</text>
+<rect x="420" y="566" width="150" height="22" rx="4" class="gr" style="stroke-dasharray:4 3"/>
+<text class="grt" x="427" y="582">STR_USD: supply 0</text>
+<text class="cap" x="430" y="883" text-anchor="end">observation, 2026-12-13</text>
+<path class="ar" d="M165.2 366 L300.253 478.838" marker-end="url(#a)"/>
+<path class="ar" d="M303.165 366 L342.239 450.852" marker-end="url(#a)"/>
+<path class="ar" d="M314.4 366 L438.131 438.461" marker-end="url(#a)"/>
+<path class="ar" d="M433.027 366 L451.929 441.52" marker-end="url(#a)"/>
+<path class="ar d" d="M394.263 366 L381.869 438.461" marker-end="url(#a)"/>
+<path class="ar d" d="M516.835 366 L477.761 450.852" marker-end="url(#a)"/>
+<path class="ar d" d="M654.8 366 L519.747 478.838" marker-end="url(#a)"/>
+<path class="ar d" d="M654.8 366 L368.071 441.52" marker-end="url(#a)"/>
+<path class="ar" d="M208 502.71 L263.484 528.884" marker-end="url(#a)"/>
+<path class="ar" d="M208 580.748 L250.461 569.869" marker-end="url(#a)"/>
+<path class="ar d" d="M208 617.66 L250.461 626.131" marker-end="url(#a)"/>
+<path class="ar" d="M208 719.343 L271.129 681.42" marker-end="url(#a)"/>
+<path class="ar" d="M208 810 L438.131 810 L438.131 757.539" marker-end="url(#a)"/>
+<path class="ar d" d="M612 501.996 L556.316 528.461" marker-end="url(#a)"/>
+<path class="ar" d="M612 611.813 L569.539 626.131" marker-end="url(#a)"/>
+<path class="ar d" d="M612 664.025 L563.983 648.33" marker-end="url(#a)"/>
+<path class="ar" d="M612 751.106 L539.106 695.856" marker-end="url(#a)"/>
+<path class="ar d" d="M612 824 L381.869 824 L381.869 757.539" marker-end="url(#a)"/>
+<path class="ar" d="M228 922 L228 586.699 L247.395 586.699" marker-end="url(#a)"/>
+<path class="ar" d="M283.611 922 L289.611 707.399" marker-end="url(#a)"/>
+<path class="ar" d="M410 761 L477.742 921" marker-end="url(#a)"/>
+<path class="arg" d="M689.75 1044 L689.75 1074" marker-end="url(#g)"/>
+<path class="ar d" d="M186.2 152 L186.2 380 L319.483 463.647" marker-end="url(#a)"/>
+<path class="ar d" d="M633.8 152 L633.8 380 L532.206 491.653" marker-end="url(#a)"/>
+<text class="lab halo" x="46" y="172">IDENTITY &amp; COMMERCE</text>
+<text class="lab halo" x="493.6" y="172">FINANCE</text>
+<text class="lab halo" x="46" y="400">P2P &amp; COMMS</text>
+<text class="lab halo" x="774" y="400" text-anchor="end">AI &amp; APPLICATIONS</text>
+<text class="lab halo" x="46" y="912">INFRASTRUCTURE &amp; NODES</text>
+<text class="lab halo" x="400" y="530" text-anchor="end">IDENTITY</text>
+<text class="lab halo" x="420" y="484">SETTLEMENT</text>
+<text class="lab halo" x="420" y="624">STORAGE / STATE</text>
+<text class="lab halo" x="400" y="624" text-anchor="end">NETWORK</text>
+<text class="lab halo" x="430" y="852" text-anchor="end">ASGARD CORE</text>
+<text class="cap halo" x="430" y="868" text-anchor="end">Figures: STRXplorer node</text>
+<text class="lab" x="22" y="1112">LEGEND</text>
+<path class="ar" d="M22 1124 L55 1124" marker-end="url(#a)"/>
+<text class="c12" x="66" y="1128">connection described on a product site and visible on STRXplorer</text>
+<path class="ar d" d="M22 1145 L55 1145" marker-end="url(#a)"/>
+<text class="c12" x="66" y="1149">connection stated on a site but not visible on chain</text>
+<rect x="22" y="1157" width="34" height="16" rx="3" class="gr"/>
+<text class="c12" x="66" y="1170">informational site with no protocol connection</text>
+<rect x="22" y="1177" width="40.4" height="19" rx="4" class="ok"/>
+<text class="okt" x="28" y="1191">Live</text>
+<rect x="72.4" y="1177" width="104.3" height="19" rx="4" class="mk"/>
+<text class="mkt" x="78.4" y="1191">Beta or Alpha</text>
+<rect x="186.7" y="1177" width="146.9" height="19" rx="4" class="gr"/>
+<text class="grt" x="192.7" y="1191">R&amp;D, Testing or TBA</text>
+<rect x="343.6" y="1177" width="189.5" height="19" rx="4" class="box"/>
+<text class="c12 b" x="349.6" y="1191">other label, as published</text>
+<text class="cap" x="547.1" y="1191">status chips: the label text is the status</text>
+<text class="cap" x="22" y="1219">Figure 13. Products, statuses and connections as published on the SourceLess sites, read for this edition; core</text>
+<text class="cap" x="22" y="1236">figures from an STRXplorer node observation, 2026-12-13. A status is the site's own label, not a measurement.</text>
+<text class="cap" x="22" y="1253">© 2026 A.M. Stratulat and the SourceLess Team. All rights reserved.</text>
+</svg>

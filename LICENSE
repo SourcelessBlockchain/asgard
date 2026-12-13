@@ -1,0 +1,110 @@
+SOURCELESS PROPRIETARY LICENSE (SOURCE-VISIBLE)
+All Rights Reserved
+
+Copyright (c) 2026 Alexandru Marius Stratulat and the SourceLess Team.
+
+Owner and sole holder of intellectual property:
+    Alexandru Marius Stratulat (also Alexandru Stratulat, A.M. Stratulat)
+    on behalf of himself and the SourceLess Team
+    GitHub:  alexccoin  ·  SourcelessBlockchain
+    Email:   alex@sourceless.net
+    Web:     https://alexandrustratulat.io/  ·  SourceLess Team: https://sourceless.net
+
+------------------------------------------------------------------------------
+1. OWNERSHIP
+------------------------------------------------------------------------------
+This repository and everything in it, including source code, software
+development kits, documentation, white papers, specifications, conformance
+vectors, formal models, designs, diagrams, logos, names and every component and
+derivative (collectively, the "Work"), are the exclusive intellectual property
+of Alexandru Marius Stratulat and the SourceLess Team. The Work is protected by
+copyright and other intellectual-property laws and international treaties. All
+rights not expressly granted below are reserved.
+
+------------------------------------------------------------------------------
+2. WHAT PUBLIC AVAILABILITY DOES AND DOES NOT ALLOW
+------------------------------------------------------------------------------
+The Work is published so that it can be read and evaluated. It is "source
+visible", not open source.
+
+You MAY, without asking:
+  (a) view and read the Work on GitHub and on the SourceLess websites;
+  (b) use the platform features that GitHub's Terms of Service grant every user
+      of a public repository (viewing and forking within GitHub), and only
+      within those terms;
+  (c) quote short excerpts for commentary, review, research or journalism,
+      with attribution to "Alexandru Marius Stratulat and the SourceLess Team"
+      and a link to this repository.
+
+You may NOT, without the prior written consent of the owner: use, copy,
+reproduce, compile, run in production, modify, adapt, translate, merge,
+publish, distribute, sublicense, sell, lease or create derivative works of the
+Work, in whole or in part, by any means, outside the uses listed above. This
+includes building products, services, networks or forks from the Work, and
+using the Work to train or evaluate machine-learning systems.
+
+Written consent means an explicit, signed authorization from the owner named
+above. Absent such written authorization, every right is reserved and withheld.
+
+------------------------------------------------------------------------------
+3. DEVELOPERS BUILDING ON SOURCELESS
+------------------------------------------------------------------------------
+Developers who want to build applications on the SourceLess Asgard network with
+the client SDKs in this repository may request a developer license by writing
+to alex@sourceless.net. Licenses are granted in writing, case by case.
+
+------------------------------------------------------------------------------
+4. AUTHORIZED COLLABORATORS
+------------------------------------------------------------------------------
+Members of the SourceLess Team and other collaborators who have received
+written authorization from the owner may access and work on the Work solely for
+the purpose, and within the limits, of that authorization. That authorization
+is personal, non-transferable and revocable at any time by the owner. It does
+not transfer ownership and grants no right beyond its express written terms.
+
+------------------------------------------------------------------------------
+5. CONTRIBUTIONS
+------------------------------------------------------------------------------
+Any contribution submitted to this repository (issue, pull request, comment,
+patch or suggestion) is made on the basis that the owner may use it freely and
+without obligation. Submitting a contribution grants the owner a perpetual,
+worldwide, irrevocable, royalty-free license to use, modify and distribute it
+as part of the Work, and confirms that you have the right to grant it.
+
+------------------------------------------------------------------------------
+6. TRADEMARKS
+------------------------------------------------------------------------------
+This license grants no right to use the names, logos or marks of SourceLess or
+its products. See TRADEMARKS.md.
+
+------------------------------------------------------------------------------
+7. ATTRIBUTION AND NOTICES
+------------------------------------------------------------------------------
+The copyright and intellectual-property notices carried in this repository and
+inside its files must be preserved intact in any authorized copy or derivative.
+Removing, obscuring or altering them is prohibited.
+
+------------------------------------------------------------------------------
+8. THIRD-PARTY COMPONENTS
+------------------------------------------------------------------------------
+Third-party components keep their own licenses, listed in NOTICE. Nothing in
+this license alters those terms.
+
+------------------------------------------------------------------------------
+9. NO WARRANTY
+------------------------------------------------------------------------------
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE OWNER BE LIABLE
+FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK OR THE
+USE OR OTHER DEALINGS IN THE WORK. NOTHING IN THIS REPOSITORY IS AN OFFER OF
+SECURITIES, FINANCIAL ADVICE OR AN INVITATION TO INVEST.
+
+------------------------------------------------------------------------------
+10. CONTACT
+------------------------------------------------------------------------------
+Permission requests and licensing enquiries:
+    Alexandru Marius Stratulat  ·  SourceLess Team
+    alex@sourceless.net  ·  alexandrustratulat.io  ·  sourceless.net
+    github.com/alexccoin  ·  github.com/SourcelessBlockchain

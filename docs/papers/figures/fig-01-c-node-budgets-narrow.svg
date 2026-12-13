@@ -1,0 +1,146 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 929" width="400" height="929" role="img" aria-labelledby="ti de">
+<title id="ti">Node classes against their retention budgets</title>
+<desc id="de">Three bars, one per node class, each drawn from zero to that class retention budget. Pulsar shows its measured worst-case accounted retention by bucket; Quasar and Supernova show the stated worst-case gossip share.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#eceae6;
+    --s1:#bfb8ab; --s2:#d9d3c8; --s3:#a99f8f;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+      --ok:#8fcf9f; --okbg:#1b2a20; --gry:#a3a9b2; --grybg:#23262c;
+      --s1:#4d5461; --s2:#373c45; --s3:#626a78;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+      --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#f1efeb;
+      --s1:#bfb8ab; --s2:#e3ded5; --s3:#8f8676;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .ci{font-size:12px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .mi{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .okt{font-size:12px;font-weight:650;fill:var(--ok)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .band{fill:var(--band)}
+  .bgr{fill:var(--bg)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .okb{fill:var(--okbg);stroke:var(--ok);stroke-width:1.2}
+  .gyb{fill:var(--grybg);stroke:var(--gry);stroke-width:1.2;stroke-dasharray:5 3}
+  .dsh{fill:var(--chip);stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 3}
+  .out{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:6 4}
+  .shade{fill:var(--markbg)}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .ard{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+  .ln{stroke:var(--rule);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .rl{stroke:var(--mut);stroke-width:1;fill:none}
+  .grid{stroke:var(--rule);stroke-width:1;fill:none}
+  .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+  .rlk{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .rld{stroke:var(--mut);stroke-width:1.2;fill:none;stroke-dasharray:5 4}
+  .s1{fill:var(--s1)} .s2{fill:var(--s2)} .s3{fill:var(--s3)}
+  .sep{stroke:var(--bg);stroke-width:2}
+  .tag{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+  .dot{fill:var(--ink)}
+  .okf{fill:var(--ok)} .mkf{fill:var(--mark)} .ngs{stroke:var(--neg);stroke-width:2.6;fill:none}
+  .gys{fill:none;stroke:var(--gry);stroke-width:1.6}
+  .hat{fill:url(#h);stroke:var(--mut);stroke-width:1}
+</style>
+<rect width="400" height="929" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--chip)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--mut)" stroke-width="2"/></pattern></defs>
+<text class="t" x="12" y="40">Node classes against their</text>
+<text class="t" x="12" y="64">retention budgets</text>
+<text class="s" x="12" y="86">Each bar is on its own scale, from 0 to that class's</text>
+<text class="s" x="12" y="104">budget. Solid segments are measured; hatched</text>
+<text class="s" x="12" y="122">segments are stated and not re-measured.</text>
+<text class="s" x="12" y="140">Pulsar measured 2026-09-12 by driving the real</text>
+<text class="s" x="12" y="158">RatatoskrRouter and VerdandiSync to the class caps</text>
+<text class="s" x="12" y="176">(docs/reality/NODE_AND_HOSTLESS.md §C.1; host not</text>
+<text class="s" x="12" y="194">recorded there).</text>
+<text class="lab" x="12" y="228">PULSAR</text>
+<text class="cap" x="82" y="228">budget 716,800 B</text>
+<rect id="r1" x="12" y="236" width="376" height="30" rx="5" class="mk"/>
+<text class="mkt" x="22" y="255.4" data-in="r1">process RSS ≈ 94 MB — not this account</text>
+<rect x="12" y="274" width="376" height="30" rx="2" class="box"/>
+<rect x="12" y="274" width="139" height="30" rx="0" class="s1"/>
+<text class="ci b" x="81.5" y="294" text-anchor="middle">1</text>
+<path class="sep" d="M151 274 L151 304"/>
+<rect x="151" y="274" width="103.1" height="30" rx="0" class="s2"/>
+<text class="ci b" x="202.6" y="294" text-anchor="middle">2</text>
+<path class="sep" d="M254.1 274 L254.1 304"/>
+<rect x="254.1" y="274" width="94.5" height="30" rx="0" class="s3"/>
+<text class="ci b" x="301.4" y="294" text-anchor="middle">3</text>
+<path class="sep" d="M348.7 274 L348.7 304"/>
+<rect x="348.7" y="274" width="4" height="30" rx="0" class="s1"/>
+<path class="sep" d="M352.7 274 L352.7 304"/>
+<rect x="352.7" y="274" width="1.2" height="30" rx="0" class="s3"/>
+<path class="sep" d="M353.9 274 L353.9 304"/>
+<path class="rlk" d="M12 304 L12 309"/>
+<path class="rlk" d="M388 304 L388 309"/>
+<text class="cap" x="12" y="322">0</text>
+<text class="cap" x="388" y="322" text-anchor="end">716,800 B</text>
+<rect x="12" y="328" width="14" height="14" rx="2" class="s1"/>
+<text class="ci" x="34" y="340">1  gossip 264,960 B</text>
+<rect x="12" y="348" width="14" height="14" rx="2" class="s2"/>
+<text class="ci" x="34" y="360">2  sessions 196,608 B</text>
+<rect x="12" y="368" width="14" height="14" rx="2" class="s3"/>
+<text class="ci" x="34" y="380">3  Praeco 180,224 B</text>
+<rect x="12" y="388" width="14" height="14" rx="2" class="s1"/>
+<text class="ci" x="34" y="400">4  sync 7,680 B</text>
+<rect x="12" y="408" width="14" height="14" rx="2" class="s3"/>
+<text class="ci" x="34" y="420">5  checkpoint 389 B</text>
+<text class="ci b" x="12" y="444">total accounted 649,861 B (90.7%), segments left to</text>
+<text class="ci b" x="12" y="460">right in the order listed; unfilled: margin 66,939 B</text>
+<text class="lab" x="12" y="498">QUASAR</text>
+<text class="cap" x="76.7" y="498">budget 268,435,456 B (256 MiB)</text>
+<text class="ci" x="12" y="518">caps: 128 peers · 256 directory · 16,384 seen · 4,096</text>
+<text class="ci" x="12" y="534">blocks retained</text>
+<rect x="12" y="542" width="376" height="30" rx="2" class="box"/>
+<rect x="12" y="542" width="48.5" height="30" rx="0" class="hat"/>
+<path class="rlk" d="M12 572 L12 577"/>
+<path class="rlk" d="M388 572 L388 577"/>
+<text class="cap" x="12" y="590">0</text>
+<text class="cap" x="388" y="590" text-anchor="end">256 MiB</text>
+<text class="ci" x="12" y="608">worst-case gossip: 12.9% of budget (stated 2026-12-11,</text>
+<text class="ci" x="12" y="624">table not re-measured)</text>
+<text class="lab" x="12" y="658">SUPERNOVA</text>
+<text class="cap" x="103" y="658">budget 4,294,967,296 B (4 GiB)</text>
+<text class="ci" x="12" y="678">caps: 512 peers · 1,024 directory · 32,768 seen · all</text>
+<text class="ci" x="12" y="694">blocks</text>
+<rect x="12" y="702" width="376" height="30" rx="2" class="box"/>
+<rect x="12" y="702" width="23.7" height="30" rx="0" class="hat"/>
+<path class="rlk" d="M12 732 L12 737"/>
+<path class="rlk" d="M388 732 L388 737"/>
+<text class="cap" x="12" y="750">0</text>
+<text class="cap" x="388" y="750" text-anchor="end">4 GiB</text>
+<text class="ci" x="12" y="768">worst-case gossip: 6.3% of budget (stated 2026-12-11)</text>
+<rect id="r2" x="12" y="792" width="376" height="46" rx="5" class="band"/>
+<text class="ci b" x="22" y="811.4" data-in="r2">roll = 1,313 seats; directory caps 16 / 256 /</text>
+<text class="ci b" x="22" y="827.4" data-in="r2">1,024 — no node names the roll</text>
+<text class="cap" x="12" y="864">Figure N-3. Retention budgets by node class; a Pulsar's</text>
+<text class="cap" x="12" y="881">measured worst case is 90.7% of its 716,800 B.</text>
+<text class="cap" x="12" y="898">© 2026 A.M. Stratulat and the SourceLess Team.</text>
+<text class="cap" x="12" y="915">All rights reserved.</text>
+</svg>

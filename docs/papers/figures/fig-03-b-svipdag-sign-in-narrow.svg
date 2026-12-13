@@ -1,0 +1,127 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 876" width="400" height="876" role="img" aria-labelledby="ti de">
+<title id="ti">Sign-in with an STR.domain (Svipdag)</title>
+<desc id="de">Sequence: the application gate sends a challenge to the holder wallet, receives an ed25519 signature, asks Asgard chain state who holds the name, checks the statement, key and nonce, and hands the application a dated recognition.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#eceae6;
+    --s1:#bfb8ab; --s2:#d9d3c8; --s3:#a99f8f;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+      --ok:#8fcf9f; --okbg:#1b2a20; --gry:#a3a9b2; --grybg:#23262c;
+      --s1:#4d5461; --s2:#373c45; --s3:#626a78;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+      --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#f1efeb;
+      --s1:#bfb8ab; --s2:#e3ded5; --s3:#8f8676;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .ci{font-size:12px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .mi{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .okt{font-size:12px;font-weight:650;fill:var(--ok)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .band{fill:var(--band)}
+  .bgr{fill:var(--bg)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .okb{fill:var(--okbg);stroke:var(--ok);stroke-width:1.2}
+  .gyb{fill:var(--grybg);stroke:var(--gry);stroke-width:1.2;stroke-dasharray:5 3}
+  .dsh{fill:var(--chip);stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 3}
+  .out{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:6 4}
+  .shade{fill:var(--markbg)}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .ard{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+  .ln{stroke:var(--rule);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .rl{stroke:var(--mut);stroke-width:1;fill:none}
+  .grid{stroke:var(--rule);stroke-width:1;fill:none}
+  .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+  .rlk{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .rld{stroke:var(--mut);stroke-width:1.2;fill:none;stroke-dasharray:5 4}
+  .s1{fill:var(--s1)} .s2{fill:var(--s2)} .s3{fill:var(--s3)}
+  .sep{stroke:var(--bg);stroke-width:2}
+  .tag{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+  .dot{fill:var(--ink)}
+  .okf{fill:var(--ok)} .mkf{fill:var(--mark)} .ngs{stroke:var(--neg);stroke-width:2.6;fill:none}
+  .gys{fill:none;stroke:var(--gry);stroke-width:1.6}
+  .hat{fill:url(#h);stroke:var(--mut);stroke-width:1}
+</style>
+<rect width="400" height="876" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--chip)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--mut)" stroke-width="2"/></pattern></defs>
+<path class="ln" d="M62 188 L62 577"/>
+<path class="ln" d="M200 188 L200 577"/>
+<path class="ln" d="M338 188 L338 577"/>
+<text class="t" x="12" y="40">Sign-in with an STR.domain</text>
+<text class="t" x="12" y="64">(Svipdag)</text>
+<text class="s" x="12" y="86">The gate keeps its own copy of the statement; the</text>
+<text class="s" x="12" y="104">wallet returns only a signature and the nonce.</text>
+<rect id="r1" x="4" y="124" width="116" height="64" rx="5" class="band"/>
+<text class="chip b" x="62" y="144.3" text-anchor="middle" data-in="r1">Application</text>
+<text class="chip b" x="62" y="161.3" text-anchor="middle" data-in="r1">gate</text>
+<rect id="r2" x="142" y="124" width="116" height="64" rx="5" class="band"/>
+<text class="chip b" x="200" y="144.3" text-anchor="middle" data-in="r2">Holder</text>
+<text class="chip b" x="200" y="161.3" text-anchor="middle" data-in="r2">wallet</text>
+<text class="cap" x="200" y="177.4" text-anchor="middle" data-in="r2">(Gna / CLI)</text>
+<rect id="r3" x="280" y="124" width="116" height="64" rx="5" class="band"/>
+<text class="chip b" x="338" y="144.3" text-anchor="middle" data-in="r3">Asgard chain</text>
+<text class="chip b" x="338" y="161.3" text-anchor="middle" data-in="r3">state</text>
+<rect id="r4" x="12" y="204" width="268.6" height="75" rx="3" class="bgr"/>
+<text class="chip b" x="146.3" y="222.3" text-anchor="middle" data-in="r4">1. challenge</text>
+<text class="ci" x="146.3" y="238.4" text-anchor="middle" data-in="r4">statement svipdag-holder-login-v1:</text>
+<text class="ci" x="146.3" y="254.4" text-anchor="middle" data-in="r4">surface, origin, name, nonce, expiry ≤</text>
+<text class="ci" x="146.3" y="270.4" text-anchor="middle" data-in="r4">300 s</text>
+<path class="ar" d="M64 285 L197 285" marker-end="url(#a)"/>
+<rect id="r5" x="17.2" y="305" width="227.7" height="43" rx="3" class="bgr"/>
+<text class="chip b" x="131" y="323.4" text-anchor="middle" data-in="r5">2. ed25519 signature + nonce</text>
+<text class="ci" x="131" y="339.4" text-anchor="middle" data-in="r5">(no statement text sent)</text>
+<path class="ar" d="M198 354 L65 354" marker-end="url(#a)"/>
+<rect id="r6" x="109" y="374" width="181.9" height="27" rx="3" class="bgr"/>
+<text class="chip b" x="200" y="392.4" text-anchor="middle" data-in="r6">3. who holds STR.name?</text>
+<path class="ar" d="M64 407 L335 407" marker-end="url(#a)"/>
+<rect id="r7" x="128.1" y="427" width="143.7" height="27" rx="3" class="bgr"/>
+<text class="chip b" x="200" y="445.4" text-anchor="middle" data-in="r7">4. holder address</text>
+<path class="ar" d="M336 460 L65 460" marker-end="url(#a)"/>
+<rect id="r8" x="12" y="480" width="330" height="79" rx="5" class="box"/>
+<text class="chip b" x="22" y="500.4" data-in="r8">5. gate checks</text>
+<text class="ci" x="22" y="516.4" data-in="r8">· re-render the statement from its own copy</text>
+<text class="ci" x="22" y="532.4" data-in="r8">· key derives the holder address</text>
+<text class="ci" x="22" y="548.4" data-in="r8">· nonce unused and in time (skew 5 s)</text>
+<path class="ar" d="M62 577 L62 617" marker-end="url(#a)"/>
+<text class="ci b" x="72" y="593">6. recognition</text>
+<text class="ci" x="72" y="609">(dated; no token)</text>
+<rect id="r9" x="12" y="618" width="160" height="31" rx="5" class="band"/>
+<text class="chip b" x="92" y="638.4" text-anchor="middle" data-in="r9">Application</text>
+<rect id="r10" x="12" y="663" width="376" height="62" rx="5" class="gyb"/>
+<text class="ci b" x="22" y="682.4" data-in="r10">EVM path</text>
+<text class="ci" x="22" y="698.4" data-in="r10">Symbolon-linked secp256k1 wallet, personal_sign,</text>
+<text class="ci" x="22" y="714.4" data-in="r10">120 s, view-only, off by default</text>
+<rect id="r11" x="12" y="739" width="376" height="46" rx="5" class="mk"/>
+<text class="ci b" x="22" y="758.4" data-in="r11">Does not prove a person; authorises nothing; stale</text>
+<text class="ci b" x="22" y="774.4" data-in="r11">after sale, burn or rotation.</text>
+<text class="cap" x="12" y="811">Figure 5.2. Svipdag sign-in: a signed statement the gate</text>
+<text class="cap" x="12" y="828">re-renders, checked against the name's holder on Asgard.</text>
+<text class="cap" x="12" y="845">© 2026 A.M. Stratulat and the SourceLess Team.</text>
+<text class="cap" x="12" y="862">All rights reserved.</text>
+</svg>

@@ -1,0 +1,145 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 1056" width="400" height="1056" role="img" aria-labelledby="ti de">
+<title id="ti">From source to contract address</title>
+<desc id="de">AresLang source is parsed and compiled by areslang-1.3.0 into an ABI and an ARES module, packed into an ARES container whose bytecodeHex, with name, deployer and salt, is hashed to a zk13str contract address that has no key; the deployer signs a deploy authorization.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#eceae6;
+    --s1:#bfb8ab; --s2:#d9d3c8; --s3:#a99f8f;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+      --ok:#8fcf9f; --okbg:#1b2a20; --gry:#a3a9b2; --grybg:#23262c;
+      --s1:#4d5461; --s2:#373c45; --s3:#626a78;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+      --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#f1efeb;
+      --s1:#bfb8ab; --s2:#e3ded5; --s3:#8f8676;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .ci{font-size:12px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .mi{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .okt{font-size:12px;font-weight:650;fill:var(--ok)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .band{fill:var(--band)}
+  .bgr{fill:var(--bg)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .okb{fill:var(--okbg);stroke:var(--ok);stroke-width:1.2}
+  .gyb{fill:var(--grybg);stroke:var(--gry);stroke-width:1.2;stroke-dasharray:5 3}
+  .dsh{fill:var(--chip);stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 3}
+  .out{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:6 4}
+  .shade{fill:var(--markbg)}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .ard{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+  .ln{stroke:var(--rule);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .rl{stroke:var(--mut);stroke-width:1;fill:none}
+  .grid{stroke:var(--rule);stroke-width:1;fill:none}
+  .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+  .rlk{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .rld{stroke:var(--mut);stroke-width:1.2;fill:none;stroke-dasharray:5 4}
+  .s1{fill:var(--s1)} .s2{fill:var(--s2)} .s3{fill:var(--s3)}
+  .sep{stroke:var(--bg);stroke-width:2}
+  .tag{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+  .dot{fill:var(--ink)}
+  .okf{fill:var(--ok)} .mkf{fill:var(--mark)} .ngs{stroke:var(--neg);stroke-width:2.6;fill:none}
+  .gys{fill:none;stroke:var(--gry);stroke-width:1.6}
+  .hat{fill:url(#h);stroke:var(--mut);stroke-width:1}
+</style>
+<rect width="400" height="1056" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--chip)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--mut)" stroke-width="2"/></pattern></defs>
+<text class="t" x="12" y="40">From source to contract address</text>
+<text class="s" x="12" y="62">Source in, address out. The address is a hash of the</text>
+<text class="s" x="12" y="80">deployment, so no key exists for it.</text>
+<rect id="r1" x="12" y="104" width="376" height="47" rx="5" class="box"/>
+<text class="chip b" x="22" y="124.3" data-in="r1">1  AresLang source</text>
+<text class="m" x="22" y="140.4" data-in="r1">(.ares)</text>
+<path class="ar" d="M200 153 L200 171" marker-end="url(#a)"/>
+<rect id="r2" x="12" y="172" width="376" height="47" rx="5" class="box"/>
+<text class="chip b" x="22" y="192.3" data-in="r2">2  Parser</text>
+<text class="ci" x="22" y="208.4" data-in="r2">errors carry line:column</text>
+<path class="ar" d="M200 221 L200 239" marker-end="url(#a)"/>
+<rect id="r3" x="12" y="240" width="376" height="47" rx="5" class="box"/>
+<text class="chip b" x="22" y="260.4" data-in="r3">3  Compiler</text>
+<text class="m" x="22" y="276.4" data-in="r3">areslang-1.3.0</text>
+<path class="ar" d="M190 289 L103 311" marker-end="url(#a)"/>
+<path class="ar" d="M210 289 L297 311" marker-end="url(#a)"/>
+<text class="cap" x="73" y="305">(a)</text>
+<text class="cap" x="327" y="305">(b)</text>
+<rect id="r4" x="12" y="312" width="182" height="79" rx="5" class="box"/>
+<text class="chip b" x="22" y="332.4" data-in="r4">ABI</text>
+<text class="ci" x="22" y="348.4" data-in="r4">functions (non-internal)</text>
+<text class="ci" x="22" y="364.4" data-in="r4">constructor __init</text>
+<text class="ci" x="22" y="380.4" data-in="r4">events</text>
+<rect id="r5" x="206" y="312" width="182" height="79" rx="5" class="box"/>
+<text class="chip b" x="216" y="356.4" data-in="r5">ARES module</text>
+<path class="ar" d="M297 393 L297 411" marker-end="url(#a)"/>
+<rect id="r6" x="12" y="412" width="376" height="47" rx="5" class="box"/>
+<text class="chip b" x="22" y="432.4" data-in="r6">4  ARES container</text>
+<text class="ci" x="22" y="448.4" data-in="r6">magic ARES · version 1–3 · functions</text>
+<path class="ar" d="M72 461 L72 479" marker-end="url(#a)"/>
+<rect id="r7" x="12" y="480" width="140" height="31" rx="5" class="box"/>
+<text class="chip b" x="22" y="500.4" data-in="r7">5  bytecodeHex</text>
+<rect id="r8" x="182" y="480" width="206" height="143" rx="5" class="band"/>
+<text class="chip b" x="192" y="500.4" data-in="r8">Deploy authorization</text>
+<text class="ci" x="192" y="516.4" data-in="r8">chain = genesis hash</text>
+<text class="ci" x="192" y="532.4" data-in="r8">name</text>
+<text class="ci" x="192" y="548.4" data-in="r8">bytecodeHex</text>
+<text class="ci" x="192" y="564.4" data-in="r8">deployer</text>
+<text class="ci" x="192" y="580.4" data-in="r8">salt</text>
+<text class="ci" x="192" y="596.4" data-in="r8">nonce</text>
+<text class="ci b" x="192" y="612.4" data-in="r8">signed by deployer</text>
+<path class="ar" d="M154 495.5 L180 495.5" marker-end="url(#a)"/>
+<rect id="r9" x="142" y="637" width="50.8" height="30" rx="5" class="box"/>
+<text class="mi" x="167.4" y="656.4" text-anchor="middle" data-in="r9">name</text>
+<path class="ar" d="M167.4 671 L167.4 689" marker-end="url(#a)"/>
+<rect id="r10" x="202.8" y="637" width="79.6" height="30" rx="5" class="box"/>
+<text class="mi" x="242.6" y="656.4" text-anchor="middle" data-in="r10">deployer</text>
+<path class="ar" d="M242.6 671 L242.6 689" marker-end="url(#a)"/>
+<rect id="r11" x="292.4" y="637" width="50.8" height="30" rx="5" class="box"/>
+<text class="mi" x="317.8" y="656.4" text-anchor="middle" data-in="r11">salt</text>
+<path class="ar" d="M317.8 671 L317.8 689" marker-end="url(#a)"/>
+<path class="ar" d="M72 513 L72 689" marker-end="url(#a)"/>
+<rect id="r12" x="12" y="690" width="376" height="79" rx="5" class="box"/>
+<text class="chip b" x="22" y="710.4" data-in="r12">6</text>
+<text class="mi" x="22" y="726.4" data-in="r12">SHA-256(</text>
+<text class="mi" x="22" y="742.4" data-in="r12">"ares-contract:name:</text>
+<text class="mi" x="22" y="758.4" data-in="r12">bytecode:deployer:salt")</text>
+<path class="ar" d="M200 771 L200 789" marker-end="url(#a)"/>
+<rect id="r13" x="12" y="790" width="376" height="31" rx="5" class="box"/>
+<text class="chip" x="22" y="810.4" data-in="r13">first 40 hex</text>
+<path class="ar" d="M200 823 L200 841" marker-end="url(#a)"/>
+<rect id="r14" x="12" y="842" width="376" height="46" rx="5" class="mk"/>
+<text class="mi" x="22" y="861.4" data-in="r14">7  zk13str_&lt;40 hex&gt;_&lt;4 hex&gt;</text>
+<text class="ci b" x="22" y="877.4" data-in="r14">contract address, no key</text>
+<rect id="r15" x="12" y="902" width="376" height="46" rx="5" class="dsh"/>
+<text class="ci" x="22" y="921.4" data-in="r15">every node recompiles the source in the record; a</text>
+<text class="ci" x="22" y="937.4" data-in="r15">different compile fails the signature</text>
+<text class="cap" x="12" y="974">Figure 7.1. From AresLang source to a keyless contract</text>
+<text class="cap" x="12" y="991">address: compile, pack, hash with name, deployer and</text>
+<text class="cap" x="12" y="1008">salt.</text>
+<text class="cap" x="12" y="1025">© 2026 A.M. Stratulat and the SourceLess Team.</text>
+<text class="cap" x="12" y="1042">All rights reserved.</text>
+</svg>

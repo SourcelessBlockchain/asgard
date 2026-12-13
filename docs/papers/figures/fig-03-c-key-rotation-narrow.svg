@@ -1,0 +1,121 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 906" width="400" height="906" role="img" aria-labelledby="ti de">
+<title id="ti">What a key rotation moves</title>
+<desc id="de">A key-rotation record signed by the old and new keys moves the STR.domain, wNFT, attributes, lock and balances on seven ledgers to a new address; some things do not move, and three cases are refused.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#eceae6;
+    --s1:#bfb8ab; --s2:#d9d3c8; --s3:#a99f8f;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+      --ok:#8fcf9f; --okbg:#1b2a20; --gry:#a3a9b2; --grybg:#23262c;
+      --s1:#4d5461; --s2:#373c45; --s3:#626a78;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+      --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#f1efeb;
+      --s1:#bfb8ab; --s2:#e3ded5; --s3:#8f8676;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .ci{font-size:12px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .mi{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .okt{font-size:12px;font-weight:650;fill:var(--ok)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .band{fill:var(--band)}
+  .bgr{fill:var(--bg)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .okb{fill:var(--okbg);stroke:var(--ok);stroke-width:1.2}
+  .gyb{fill:var(--grybg);stroke:var(--gry);stroke-width:1.2;stroke-dasharray:5 3}
+  .dsh{fill:var(--chip);stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 3}
+  .out{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:6 4}
+  .shade{fill:var(--markbg)}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .ard{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+  .ln{stroke:var(--rule);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .rl{stroke:var(--mut);stroke-width:1;fill:none}
+  .grid{stroke:var(--rule);stroke-width:1;fill:none}
+  .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+  .rlk{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .rld{stroke:var(--mut);stroke-width:1.2;fill:none;stroke-dasharray:5 4}
+  .s1{fill:var(--s1)} .s2{fill:var(--s2)} .s3{fill:var(--s3)}
+  .sep{stroke:var(--bg);stroke-width:2}
+  .tag{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+  .dot{fill:var(--ink)}
+  .okf{fill:var(--ok)} .mkf{fill:var(--mark)} .ngs{stroke:var(--neg);stroke-width:2.6;fill:none}
+  .gys{fill:none;stroke:var(--gry);stroke-width:1.6}
+  .hat{fill:url(#h);stroke:var(--mut);stroke-width:1}
+</style>
+<rect width="400" height="906" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--chip)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--mut)" stroke-width="2"/></pattern></defs>
+<text class="t" x="12" y="40">What a key rotation moves</text>
+<text class="s" x="12" y="62">The old address is retired forever. What does not</text>
+<text class="s" x="12" y="80">move stays at the old address; a refused case stops</text>
+<text class="s" x="12" y="98">the rotation.</text>
+<rect id="r1" x="12" y="124" width="376" height="47" rx="5" class="box"/>
+<text class="chip b" x="200" y="144.3" text-anchor="middle" data-in="r1">Old address</text>
+<text class="neg" x="200" y="160.4" text-anchor="middle" data-in="r1">retired forever</text>
+<path class="ar" d="M42 173 L42 263" marker-end="url(#a)"/>
+<text class="chip b" x="62" y="197.3">key-rotation record</text>
+<text class="ci" x="62" y="213.4">signed by old key AND new key over identical</text>
+<text class="ci" x="62" y="229.4">bytes</text>
+<text class="mi" x="62" y="245.4">rotationIndex = lineage count</text>
+<rect id="r2" x="12" y="264" width="376" height="31" rx="5" class="okb"/>
+<text class="chip b" x="200" y="284.4" text-anchor="middle" data-in="r2">New address</text>
+<text class="lab" x="12" y="326">MOVES TO THE NEW ADDRESS</text>
+<rect id="r3" x="12" y="337" width="94" height="31" rx="5" class="okb"/>
+<text class="chip" x="22" y="357.4" data-in="r3">STR.domain</text>
+<rect id="r4" x="114" y="337" width="158.8" height="31" rx="5" class="okb"/>
+<text class="chip" x="124" y="357.4" data-in="r4">wNFT id (unchanged)</text>
+<rect id="r5" x="12" y="371" width="238" height="31" rx="5" class="okb"/>
+<text class="chip" x="22" y="391.4" data-in="r5">all attributes and commitments</text>
+<rect id="r6" x="12" y="405" width="151.6" height="31" rx="5" class="okb"/>
+<text class="chip" x="22" y="425.4" data-in="r6">the 1,000 STR lock</text>
+<rect id="r7" x="171.6" y="405" width="173.2" height="31" rx="5" class="okb"/>
+<text class="chip" x="181.6" y="425.4" data-in="r7">balances on 7 ledgers</text>
+<text class="lab" x="12" y="471">DOES NOT MOVE</text>
+<text class="cap" x="12" y="490">left behind at the old address</text>
+<rect id="r8" x="12" y="498" width="376" height="30" rx="5" class="box"/>
+<text class="ci" x="22" y="517.4" data-in="r8">Oort space ownership</text>
+<rect id="r9" x="12" y="534" width="376" height="30" rx="5" class="box"/>
+<text class="ci" x="22" y="553.4" data-in="r9">Occultation inbox key</text>
+<rect id="r10" x="12" y="570" width="376" height="30" rx="5" class="box"/>
+<text class="ci" x="22" y="589.4" data-in="r10">Gefjon grants by the old address</text>
+<rect id="r11" x="12" y="606" width="376" height="30" rx="5" class="box"/>
+<text class="ci" x="22" y="625.4" data-in="r11">contract address-keyed storage</text>
+<text class="lab" x="12" y="669">REFUSED</text>
+<text class="cap" x="12" y="688">the rotation is not accepted</text>
+<rect id="r12" x="12" y="696" width="376" height="30" rx="5" class="ng"/>
+<text class="ci" x="22" y="715.4" data-in="r12">Fenrir bond (native lock larger than the domain lock)</text>
+<rect id="r13" x="12" y="732" width="376" height="30" rx="5" class="ng"/>
+<text class="ci" x="22" y="751.4" data-in="r13">any lock on another ledger</text>
+<rect id="r14" x="12" y="768" width="376" height="30" rx="5" class="ng"/>
+<text class="ci" x="22" y="787.4" data-in="r14">Hybrid accounts</text>
+<text class="cap" x="12" y="824">Figure 5.3. A key rotation: what moves to the new</text>
+<text class="cap" x="12" y="841">address, what is left behind, and what refuses the</text>
+<text class="cap" x="12" y="858">rotation.</text>
+<text class="cap" x="12" y="875">© 2026 A.M. Stratulat and the SourceLess Team.</text>
+<text class="cap" x="12" y="892">All rights reserved.</text>
+</svg>

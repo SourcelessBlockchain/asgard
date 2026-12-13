@@ -1,0 +1,111 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 620" width="820" height="620" role="img" aria-labelledby="ti de">
+<title id="ti">Measured versus unmeasured</title>
+<desc id="de">Two-column ledger. Measured, each with host and date: sealing 4,862 tx/s, follower 24,284 tx/s and replay 0.23 ms per block on a Windows i9 on 2026-09-21; Asgard replay of heights 0 to 54,431 with equal roots on 2026-12-02; 12-confirmation settlement median 18 minutes, live 2026-11-15; tests 20,082 declared and 19,406 passing on 2026-12-11. Unmeasured or not proven: multi-node throughput, finality by quorum, independent operators, light-client following, post-quantum long-lived keys, external audit.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    --ok:#2c6a38; --okbg:#e4f2e6; --gr:#5d636c; --grbg:#e9e8e5;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+      --ok:#8fd19e; --okbg:#1a2d1f; --gr:#aab0b9; --grbg:#363a42;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+      --ok:#2c6a38; --okbg:#e4f2e6; --gr:#5d636c; --grbg:#eeedeb;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .mi{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--ink)}
+  .cap{font-size:12px;fill:var(--mut)}
+  .c12{font-size:12px}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .okt{font-size:12px;font-weight:650;fill:var(--ok)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .grt{font-size:12px;font-weight:650;fill:var(--gr)}
+  .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+  .band{fill:var(--band)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .ok{fill:var(--okbg);stroke:var(--ok);stroke-width:1.2}
+  .gr{fill:var(--grbg);stroke:var(--gr);stroke-width:1}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .arg{stroke:var(--gr);stroke-width:1.3;fill:none}
+  .arn{stroke:var(--neg);stroke-width:1.5;fill:none}
+  .ln{stroke:var(--rule);stroke-width:1;fill:none}
+  .lnk{stroke:var(--ink);stroke-width:1;fill:none}
+  .life{stroke:var(--mut);stroke-width:1;stroke-dasharray:4 4;fill:none}
+  .d{stroke-dasharray:6 4}
+  .dt{stroke-dasharray:1.5 3}
+  .hatch{fill:url(#h);stroke:var(--mut);stroke-width:1.2;stroke-dasharray:6 4}
+</style>
+<rect width="820" height="620" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--gr)"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--neg)"/></marker><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--bg)"/><line x1="0" y1="0" x2="0" y2="8" stroke="var(--rule)" stroke-width="3"/></pattern></defs>
+<text class="t" x="22" y="40">Measured versus unmeasured</text>
+<text class="s" x="22" y="62">Left: a figure exists, with the host and date it was taken on. Right: no figure exists, and none is</text>
+<text class="s" x="22" y="80">implied.</text>
+<text class="lab" x="22" y="112">MEASURED (host, date)</text>
+<rect x="22" y="124" width="380" height="66" rx="5" class="box"/>
+<text class="chip b" x="32" y="145">Sealing 256 tx</text>
+<text class="chip" x="32" y="162">4,862 tx/s</text>
+<text class="m" x="32" y="178">Windows i9, 2026-09-21</text>
+<rect x="22" y="198" width="380" height="66" rx="5" class="box"/>
+<text class="chip b" x="32" y="219">Follower</text>
+<text class="chip" x="32" y="236">24,284 tx/s</text>
+<text class="m" x="32" y="252">Windows i9, 2026-09-21</text>
+<rect x="22" y="272" width="380" height="66" rx="5" class="box"/>
+<text class="chip b" x="32" y="293">Replay</text>
+<text class="chip" x="32" y="310">0.23 ms/block</text>
+<text class="m" x="32" y="326">Windows i9, 2026-09-21</text>
+<rect x="22" y="346" width="380" height="66" rx="5" class="box"/>
+<text class="chip b" x="32" y="367">Asgard replay, heights 0–54,431</text>
+<text class="chip" x="32" y="384">equal roots</text>
+<text class="m" x="32" y="400">2026-12-02</text>
+<rect x="22" y="420" width="380" height="66" rx="5" class="box"/>
+<text class="chip b" x="32" y="441">12-confirmation settlement</text>
+<text class="chip" x="32" y="458">median 18 min</text>
+<text class="m" x="32" y="474">live, 2026-11-15</text>
+<rect x="22" y="494" width="380" height="66" rx="5" class="box"/>
+<text class="chip b" x="32" y="515">Tests</text>
+<text class="chip" x="32" y="532">20,082 declared / 19,406 passing</text>
+<text class="m" x="32" y="548">2026-12-11</text>
+<text class="lab" x="418" y="112">UNMEASURED / NOT PROVEN</text>
+<rect x="418" y="124" width="380" height="36" rx="5" class="box" style="stroke-dasharray:6 4;stroke:var(--mut)"/>
+<text class="chip" x="428" y="147">Multi-node throughput</text>
+<text class="cap" x="788" y="147" text-anchor="end">no figure</text>
+<rect x="418" y="168" width="380" height="36" rx="5" class="box" style="stroke-dasharray:6 4;stroke:var(--mut)"/>
+<text class="chip" x="428" y="191">Finality by quorum</text>
+<text class="cap" x="788" y="191" text-anchor="end">no figure</text>
+<rect x="418" y="212" width="380" height="36" rx="5" class="box" style="stroke-dasharray:6 4;stroke:var(--mut)"/>
+<text class="chip" x="428" y="235">Independent operators</text>
+<text class="cap" x="788" y="235" text-anchor="end">no figure</text>
+<rect x="418" y="256" width="380" height="36" rx="5" class="box" style="stroke-dasharray:6 4;stroke:var(--mut)"/>
+<text class="chip" x="428" y="279">Light-client following</text>
+<text class="cap" x="788" y="279" text-anchor="end">no figure</text>
+<rect x="418" y="300" width="380" height="36" rx="5" class="box" style="stroke-dasharray:6 4;stroke:var(--mut)"/>
+<text class="chip" x="428" y="323">Post-quantum long-lived keys</text>
+<text class="cap" x="788" y="323" text-anchor="end">no figure</text>
+<rect x="418" y="344" width="380" height="36" rx="5" class="box" style="stroke-dasharray:6 4;stroke:var(--mut)"/>
+<text class="chip" x="428" y="367">External audit</text>
+<text class="cap" x="788" y="367" text-anchor="end">no figure</text>
+<text class="cap" x="22" y="582">Figure C. Every measured figure is one process on one host unless it says live; none is a multi-node figure.</text>
+<text class="cap" x="22" y="599">© 2026 A.M. Stratulat and the SourceLess Team. All rights reserved.</text>
+</svg>

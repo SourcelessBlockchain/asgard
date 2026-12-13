@@ -1,0 +1,207 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 1895" width="330" height="1895" role="img" aria-labelledby="ti de">
+<title id="ti">SourceLess Chain: the layers</title>
+<desc id="de">Eight layers of the SourceLess chain, from the surfaces a person touches down to persistence, each band listing the named components that compose it.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .band{fill:var(--band)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+</style>
+<rect width="330" height="1895" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker></defs>
+<text class="t" x="12" y="40">SourceLess Chain: the</text>
+<text class="t" x="12" y="62">layers</text>
+<text class="s" x="12" y="84">Every name is a component in the tree. A</text>
+<text class="s" x="12" y="102">band is a layer; a chip is a module.</text>
+<text class="s" x="12" y="120">ZK13's production gate is live and no</text>
+<text class="s" x="12" y="138">circuit is bound to it. See</text>
+<text class="s" x="12" y="156">INNOVATIONS.md.</text>
+<rect x="12" y="170" width="306" height="154" rx="8" class="band"/>
+<text class="lab" x="24" y="194">SURFACES</text>
+<text class="cap" x="24" y="212">what a person or a program touches</text>
+<rect x="22" y="216" width="96" height="27" rx="5" class="box"/>
+<text class="chip" x="70" y="234" text-anchor="middle">strblk CLI</text>
+<rect x="125" y="216" width="119" height="27" rx="5" class="box"/>
+<text class="chip" x="184.5" y="234" text-anchor="middle">Iris JSON-RPC</text>
+<rect x="22" y="250" width="134" height="27" rx="5" class="box"/>
+<text class="chip" x="89" y="268" text-anchor="middle">Gungnir console</text>
+<rect x="163" y="250" width="73" height="27" rx="5" class="box"/>
+<text class="chip" x="199.5" y="268" text-anchor="middle">XPlorer</text>
+<rect x="22" y="284" width="88" height="27" rx="5" class="box"/>
+<text class="chip" x="66" y="302" text-anchor="middle">Astrolabe</text>
+<rect x="117" y="284" width="134" height="27" rx="5" class="box"/>
+<text class="chip" x="184" y="302" text-anchor="middle">Gna wallet page</text>
+<rect x="12" y="334" width="306" height="188" rx="8" class="band"/>
+<text class="lab" x="24" y="358">APPLICATION</text>
+<text class="cap" x="24" y="376">built on the chain</text>
+<rect x="22" y="380" width="156" height="27" rx="5" class="box"/>
+<text class="chip" x="100" y="398" text-anchor="middle">Skidbladnir wallet</text>
+<rect x="185" y="380" width="103" height="27" rx="5" class="box"/>
+<text class="chip" x="236.5" y="398" text-anchor="middle">STR domains</text>
+<rect x="22" y="414" width="51" height="27" rx="5" class="box"/>
+<text class="chip" x="47.5" y="432" text-anchor="middle">wNFT</text>
+<rect x="80" y="414" width="73" height="27" rx="5" class="box"/>
+<text class="chip" x="116.5" y="432" text-anchor="middle">Handsal</text>
+<rect x="160" y="414" width="81" height="27" rx="5" class="box"/>
+<text class="chip" x="200.5" y="432" text-anchor="middle">Helgrind</text>
+<rect x="22" y="448" width="103" height="27" rx="5" class="box"/>
+<text class="chip" x="73.5" y="466" text-anchor="middle">Occultation</text>
+<rect x="132" y="448" width="51" height="27" rx="5" class="box"/>
+<text class="chip" x="157.5" y="466" text-anchor="middle">Oort</text>
+<rect x="190" y="448" width="88" height="27" rx="5" class="box"/>
+<text class="chip" x="234" y="466" text-anchor="middle">Accretion</text>
+<rect x="22" y="482" width="51" height="27" rx="5" class="box"/>
+<text class="chip" x="47.5" y="500" text-anchor="middle">Echo</text>
+<rect x="12" y="532" width="306" height="154" rx="8" class="band"/>
+<text class="lab" x="24" y="556">EXECUTION</text>
+<text class="cap" x="24" y="574">deterministic contracts</text>
+<rect x="22" y="578" width="81" height="27" rx="5" class="box"/>
+<text class="chip" x="62.5" y="596" text-anchor="middle">AresLang</text>
+<rect x="110" y="578" width="119" height="27" rx="5" class="box"/>
+<text class="chip" x="169.5" y="596" text-anchor="middle">ARES bytecode</text>
+<rect x="22" y="612" width="81" height="27" rx="5" class="box"/>
+<text class="chip" x="62.5" y="630" text-anchor="middle">STARW VM</text>
+<rect x="110" y="612" width="149" height="27" rx="5" class="box"/>
+<text class="chip" x="184.5" y="630" text-anchor="middle">Hephaestus stdlib</text>
+<rect x="22" y="646" width="156" height="27" rx="5" class="box"/>
+<text class="chip" x="100" y="664" text-anchor="middle">Daedalus templates</text>
+<rect x="12" y="696" width="306" height="188" rx="8" class="band"/>
+<text class="lab" x="24" y="720">CHAIN</text>
+<text class="cap" x="24" y="738">state, and what may enter it</text>
+<rect x="22" y="742" width="141" height="27" rx="5" class="box"/>
+<text class="chip" x="92.5" y="760" text-anchor="middle">Yggdrasil ledger</text>
+<rect x="170" y="742" width="126" height="27" rx="5" class="box"/>
+<text class="chip" x="233" y="760" text-anchor="middle">Charon mempool</text>
+<rect x="22" y="776" width="103" height="27" rx="5" class="box"/>
+<text class="chip" x="73.5" y="794" text-anchor="middle">Styx screen</text>
+<rect x="132" y="776" width="156" height="27" rx="5" class="box"/>
+<text class="chip" x="210" y="794" text-anchor="middle">Logberg parameters</text>
+<rect x="22" y="810" width="134" height="27" rx="5" class="box"/>
+<text class="chip" x="89" y="828" text-anchor="middle">Odin governance</text>
+<rect x="163" y="810" width="73" height="27" rx="5" class="box"/>
+<text class="chip" x="199.5" y="828" text-anchor="middle">Althing</text>
+<rect x="22" y="844" width="111" height="27" rx="5" class="box"/>
+<text class="chip" x="77.5" y="862" text-anchor="middle">Feeless Pool</text>
+<rect x="140" y="844" width="103" height="27" rx="5" class="box"/>
+<text class="chip" x="191.5" y="862" text-anchor="middle">post-mining</text>
+<rect x="12" y="894" width="306" height="256" rx="8" class="band"/>
+<text class="lab" x="24" y="918">CONSENSUS</text>
+<text class="cap" x="24" y="936">who may produce, and when it is settled</text>
+<rect x="22" y="940" width="43" height="27" rx="5" class="box"/>
+<text class="chip" x="43.5" y="958" text-anchor="middle">PoE</text>
+<rect x="72" y="940" width="179" height="27" rx="5" class="box"/>
+<text class="chip" x="161.5" y="958" text-anchor="middle">Valkyrie attestations</text>
+<rect x="22" y="974" width="134" height="27" rx="5" class="box"/>
+<text class="chip" x="89" y="992" text-anchor="middle">Valhalla quorum</text>
+<rect x="22" y="1008" width="171" height="27" rx="5" class="box"/>
+<text class="chip" x="107.5" y="1026" text-anchor="middle">Gladsheim seated set</text>
+<rect x="22" y="1042" width="111" height="27" rx="5" class="box"/>
+<text class="chip" x="77.5" y="1060" text-anchor="middle">Tyr rotation</text>
+<rect x="140" y="1042" width="149" height="27" rx="5" class="box"/>
+<text class="chip" x="214.5" y="1060" text-anchor="middle">Skuld fork choice</text>
+<rect x="22" y="1076" width="96" height="27" rx="5" class="box"/>
+<text class="chip" x="70" y="1094" text-anchor="middle">Urd proofs</text>
+<rect x="125" y="1076" width="111" height="27" rx="5" class="box"/>
+<text class="chip" x="180.5" y="1094" text-anchor="middle">Norn density</text>
+<rect x="22" y="1110" width="73" height="27" rx="5" class="box"/>
+<text class="chip" x="58.5" y="1128" text-anchor="middle">Nidingr</text>
+<rect x="102" y="1110" width="66" height="27" rx="5" class="box"/>
+<text class="chip" x="135" y="1128" text-anchor="middle">Fenrir</text>
+<rect x="175" y="1110" width="81" height="27" rx="5" class="box"/>
+<text class="chip" x="215.5" y="1128" text-anchor="middle">Ragnarok</text>
+<rect x="12" y="1160" width="306" height="222" rx="8" class="band"/>
+<text class="lab" x="24" y="1184">NETWORK: SLNN</text>
+<text class="cap" x="24" y="1202">str:// addressing over a guarded bridge</text>
+<rect x="22" y="1206" width="149" height="27" rx="5" class="box"/>
+<text class="chip" x="96.5" y="1224" text-anchor="middle">Bifrost handshake</text>
+<rect x="178" y="1206" width="111" height="27" rx="5" class="box"/>
+<text class="chip" x="233.5" y="1224" text-anchor="middle">Rune framing</text>
+<rect x="22" y="1240" width="141" height="27" rx="5" class="box"/>
+<text class="chip" x="92.5" y="1258" text-anchor="middle">Ratatoskr gossip</text>
+<rect x="22" y="1274" width="141" height="27" rx="5" class="box"/>
+<text class="chip" x="92.5" y="1292" text-anchor="middle">Praeco discovery</text>
+<rect x="170" y="1274" width="134" height="27" rx="5" class="box"/>
+<text class="chip" x="237" y="1292" text-anchor="middle">Gleipnir limits</text>
+<rect x="22" y="1308" width="164" height="27" rx="5" class="box"/>
+<text class="chip" x="104" y="1326" text-anchor="middle">Mnemosyne retention</text>
+<rect x="193" y="1308" width="73" height="27" rx="5" class="box"/>
+<text class="chip" x="229.5" y="1326" text-anchor="middle">Arecibo</text>
+<rect x="22" y="1342" width="51" height="27" rx="5" class="box"/>
+<text class="chip" x="47.5" y="1360" text-anchor="middle">Rhea</text>
+<rect x="12" y="1392" width="306" height="188" rx="8" class="band"/>
+<text class="lab" x="24" y="1416">CRYPTOGRAPHY</text>
+<text class="cap" x="24" y="1434">classical today, hybrid alongside it</text>
+<rect x="22" y="1438" width="73" height="27" rx="5" class="box"/>
+<text class="chip" x="58.5" y="1456" text-anchor="middle">ed25519</text>
+<rect x="102" y="1438" width="134" height="27" rx="5" class="box"/>
+<text class="chip" x="169" y="1456" text-anchor="middle">Aegis ML-DSA-65</text>
+<rect x="22" y="1472" width="141" height="27" rx="5" class="box"/>
+<text class="chip" x="92.5" y="1490" text-anchor="middle">Aegis ML-KEM-768</text>
+<rect x="170" y="1472" width="119" height="27" rx="5" class="box"/>
+<text class="chip" x="229.5" y="1490" text-anchor="middle">Hybrid identity</text>
+<rect x="22" y="1506" width="51" height="27" rx="5" class="box"/>
+<text class="chip" x="47.5" y="1524" text-anchor="middle">ZK13</text>
+<rect x="80" y="1506" width="126" height="27" rx="5" class="box"/>
+<text class="chip" x="143" y="1524" text-anchor="middle">Fafnir sealing</text>
+<rect x="22" y="1540" width="103" height="27" rx="5" class="box"/>
+<text class="chip" x="73.5" y="1558" text-anchor="middle">Gaia beacon</text>
+<rect x="132" y="1540" width="88" height="27" rx="5" class="box"/>
+<text class="chip" x="176" y="1558" text-anchor="middle">GodCypher</text>
+<rect x="12" y="1590" width="306" height="188" rx="8" class="band"/>
+<text class="lab" x="24" y="1614">PERSISTENCE AND NODE</text>
+<text class="cap" x="24" y="1632">what survives a restart</text>
+<rect x="22" y="1636" width="111" height="27" rx="5" class="box"/>
+<text class="chip" x="77.5" y="1654" text-anchor="middle">Draupnir log</text>
+<rect x="140" y="1636" width="88" height="27" rx="5" class="box"/>
+<text class="chip" x="184" y="1654" text-anchor="middle">snapshots</text>
+<rect x="235" y="1636" width="58" height="27" rx="5" class="box"/>
+<text class="chip" x="264" y="1654" text-anchor="middle">Mimir</text>
+<rect x="22" y="1670" width="103" height="27" rx="5" class="box"/>
+<text class="chip" x="73.5" y="1688" text-anchor="middle">Hestia node</text>
+<rect x="132" y="1670" width="119" height="27" rx="5" class="box"/>
+<text class="chip" x="191.5" y="1688" text-anchor="middle">Cerberus lock</text>
+<rect x="22" y="1704" width="103" height="27" rx="5" class="box"/>
+<text class="chip" x="73.5" y="1722" text-anchor="middle">Horkos gate</text>
+<rect x="132" y="1704" width="111" height="27" rx="5" class="box"/>
+<text class="chip" x="187.5" y="1722" text-anchor="middle">Themis roles</text>
+<rect x="22" y="1738" width="103" height="27" rx="5" class="box"/>
+<text class="chip" x="73.5" y="1756" text-anchor="middle">Argus audit</text>
+<rect x="132" y="1738" width="119" height="27" rx="5" class="box"/>
+<text class="chip" x="191.5" y="1756" text-anchor="middle">Snotra realms</text>
+<text class="cap" x="12" y="1813">Figure 1. The layered structure. The module</text>
+<text class="cap" x="12" y="1830">inventory is the generated table in</text>
+<text class="cap" x="12" y="1847">docs/SYSTEM_MAP.md.</text>
+<text class="cap" x="12" y="1864">© 2026 A.M. Stratulat</text>
+<text class="cap" x="12" y="1881">and the SourceLess Team. All rights reserved.</text>
+</svg>

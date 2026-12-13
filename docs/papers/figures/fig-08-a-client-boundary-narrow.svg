@@ -1,0 +1,104 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 957" width="400" height="957" role="img" aria-labelledby="ti de">
+<title id="ti">The client boundary and the two doors</title>
+<desc id="de">Clients sit outside consensus: the Python and JS SDKs, the STR4TUS browser and 18 read-only ecosystem apps. They reach the node only through two public doors, Iris JSON-RPC and Heidrun REST. SDKs send signed records with the key kept in the client; STR4TUS reads through both doors, pinned to genesis; ecosystem apps only GET. Nothing in the SDK tree is imported by the chain code.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .band{fill:var(--band)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .dbox{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 4}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .ard{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:6 4}
+  .arg{stroke:var(--mut);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .arn{stroke:var(--neg);stroke-width:1.5;fill:none}
+  .ln{stroke:var(--rule);stroke-width:1.2;fill:none}
+  .lnd{stroke:var(--mut);stroke-width:1;fill:none;stroke-dasharray:3 4}
+  .lnk{stroke:var(--ink);stroke-width:1.2;fill:none}
+  .stk{stroke:var(--neg);stroke-width:1.4}
+  .styx{stroke:var(--ink);stroke-width:3}
+  .dot{fill:var(--ink)}
+  .bgf{fill:var(--bg)}
+</style>
+<rect width="400" height="957" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--mut)"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--neg)"/></marker></defs>
+<text class="t" x="12.0" y="40.0">The client boundary and the two</text>
+<text class="t" x="12.0" y="62.0">doors</text>
+<text class="s" x="12.0" y="81.0">Above the dashed line is outside consensus; a client</text>
+<text class="s" x="12.0" y="98.0">reaches the node only through one of the two public</text>
+<text class="s" x="12.0" y="115.0">doors.</text>
+<text class="lab" x="12.0" y="146.0">CLIENTS (outside consensus)</text>
+<rect x="12.0" y="158.0" width="376.0" height="65.0" rx="5" class="box"/>
+<text class="chip b" x="22.0" y="179.0">Python SDK</text>
+<text class="cap" x="22.0" y="195.0">sourceless 0.3.0 — 1 dependency</text>
+<text class="cap b" x="22.0" y="211.0">to Iris: signed record (key stays in client)</text>
+<rect x="12.0" y="231.0" width="376.0" height="65.0" rx="5" class="box"/>
+<text class="chip b" x="22.0" y="252.0">JS SDK</text>
+<text class="cap" x="22.0" y="268.0">@sourceless/sdk 0.3.0 — 0 dependencies</text>
+<text class="cap b" x="22.0" y="284.0">to Iris: signed record (key stays in client)</text>
+<rect x="36.0" y="304.0" width="352.0" height="64.0" rx="5" class="mk"/>
+<text class="mkt" x="46.0" y="324.0">Conformance vectors</text>
+<text class="cap" x="46.0" y="340.0">JS 186/186 · Python 186/186 · 212/212</text>
+<text class="cap" x="46.0" y="356.0">byte-identical (2026-12-13)</text>
+<rect x="12.0" y="376.0" width="376.0" height="81.0" rx="5" class="box"/>
+<text class="chip b" x="22.0" y="397.0">STR4TUS</text>
+<text class="cap" x="22.0" y="413.0">desktop · web · gate, via asgard-client</text>
+<text class="cap b" x="22.0" y="429.0">to Iris and Heidrun: reads, genesis-pinned per</text>
+<text class="cap b" x="22.0" y="445.0">door</text>
+<rect x="12.0" y="465.0" width="376.0" height="65.0" rx="5" class="box"/>
+<text class="chip b" x="22.0" y="486.0">18 ecosystem apps</text>
+<text class="cap" x="22.0" y="502.0">read-only</text>
+<text class="cap b" x="22.0" y="518.0">to Heidrun: GET only</text>
+<path class="ard" d="M12.0 552.0 L388.0 552.0"/>
+<path class="ar" d="M200.0 534.0 L200.0 582.0" marker-end="url(#a)"/>
+<text class="cap b" x="12.0" y="566.0">Consensus boundary —</text>
+<text class="cap b" x="12.0" y="582.0">nothing in sdk/ imported</text>
+<text class="cap b" x="12.0" y="598.0">by src/</text>
+<text class="lab" x="12.0" y="629.0">PUBLIC DOORS</text>
+<rect x="12.0" y="641.0" width="376.0" height="49.0" rx="5" class="mk"/>
+<text class="chip b" x="22.0" y="662.0">Iris JSON-RPC 2.0</text>
+<text class="cap" x="22.0" y="678.0">100 verbs: 63 read · 2 compute · 35 write</text>
+<rect x="12.0" y="698.0" width="376.0" height="49.0" rx="5" class="mk"/>
+<text class="chip b" x="22.0" y="719.0">Heidrun REST /v1</text>
+<text class="cap" x="22.0" y="735.0">41 routes (live, 2026-12-11), keyless GET</text>
+<path class="ar" d="M200.0 747.0 L200.0 769.0" marker-end="url(#a)"/>
+<text class="lab" x="12.0" y="786.0">NODE (inside consensus)</text>
+<rect x="12.0" y="798.0" width="376.0" height="49.0" rx="5" class="band"/>
+<text class="chip b" x="22.0" y="819.0">State transition · block path · mempool</text>
+<text class="cap" x="22.0" y="835.0">1 runtime dependency</text>
+<text class="cap" x="12.0" y="871.0">Clients reach the node only through Iris and Heidrun;</text>
+<text class="cap" x="12.0" y="888.0">keys stay in the client and no SDK code is imported by</text>
+<text class="cap" x="12.0" y="905.0">the chain.</text>
+<text class="cap" x="12.0" y="922.0">© 2026 A.M. Stratulat and the SourceLess Team.</text>
+<text class="cap" x="12.0" y="939">All rights reserved.</text>
+</svg>

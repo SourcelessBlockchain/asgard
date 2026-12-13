@@ -1,0 +1,192 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 789" width="820" height="789" role="img" aria-labelledby="ti de">
+<title id="ti">Gas ladder of the STARW VM</title>
+<desc id="de">Gas per instruction on a logarithmic axis, from 1 for stack, arithmetic and compare to 2,100 for TRANSFER, against the default call limit of 1,000,000, the record limit of 10,000,000 and the block limit of 60,000,000; an inset shows Daedalus template maximum-call gas on a linear axis.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#eceae6;
+    --s1:#bfb8ab; --s2:#d9d3c8; --s3:#a99f8f;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+      --ok:#8fcf9f; --okbg:#1b2a20; --gry:#a3a9b2; --grybg:#23262c;
+      --s1:#4d5461; --s2:#373c45; --s3:#626a78;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+      --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#f1efeb;
+      --s1:#bfb8ab; --s2:#e3ded5; --s3:#8f8676;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .ci{font-size:12px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .mi{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .okt{font-size:12px;font-weight:650;fill:var(--ok)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .band{fill:var(--band)}
+  .bgr{fill:var(--bg)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .okb{fill:var(--okbg);stroke:var(--ok);stroke-width:1.2}
+  .gyb{fill:var(--grybg);stroke:var(--gry);stroke-width:1.2;stroke-dasharray:5 3}
+  .dsh{fill:var(--chip);stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 3}
+  .out{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:6 4}
+  .shade{fill:var(--markbg)}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .ard{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+  .ln{stroke:var(--rule);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .rl{stroke:var(--mut);stroke-width:1;fill:none}
+  .grid{stroke:var(--rule);stroke-width:1;fill:none}
+  .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+  .rlk{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .rld{stroke:var(--mut);stroke-width:1.2;fill:none;stroke-dasharray:5 4}
+  .s1{fill:var(--s1)} .s2{fill:var(--s2)} .s3{fill:var(--s3)}
+  .sep{stroke:var(--bg);stroke-width:2}
+  .tag{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+  .dot{fill:var(--ink)}
+  .okf{fill:var(--ok)} .mkf{fill:var(--mark)} .ngs{stroke:var(--neg);stroke-width:2.6;fill:none}
+  .gys{fill:none;stroke:var(--gry);stroke-width:1.6}
+  .hat{fill:url(#h);stroke:var(--mut);stroke-width:1}
+</style>
+<rect width="820" height="789" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--chip)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--mut)" stroke-width="2"/></pattern></defs>
+<path class="grid" d="M260 166 L260 518"/>
+<path class="grid" d="M326.2 166 L326.2 518"/>
+<path class="grid" d="M392.5 166 L392.5 518"/>
+<path class="grid" d="M458.8 166 L458.8 518"/>
+<path class="grid" d="M525 166 L525 518"/>
+<path class="grid" d="M591.2 166 L591.2 518"/>
+<path class="grid" d="M657.5 166 L657.5 518"/>
+<path class="grid" d="M723.8 166 L723.8 518"/>
+<path class="grid" d="M790 166 L790 518"/>
+<text class="t" x="22" y="40">Gas ladder of the STARW VM</text>
+<text class="s" x="22" y="62">Logarithmic scale: the axis starts at 1 gas, not zero, and each gridline is ten times the last.</text>
+<text class="s" x="22" y="80">A trailing + means a size surcharge on top of the base cost.</text>
+<text class="ci" x="770.3" y="118" text-anchor="end">block limit 60,000,000</text>
+<text class="ci" x="718.8" y="136" text-anchor="end">record limit 10,000,000</text>
+<text class="ci" x="652.5" y="154" text-anchor="end">default call limit 1,000,000</text>
+<path class="rld" d="M775.3 110 L775.3 518"/>
+<path class="rld" d="M723.8 128 L723.8 518"/>
+<path class="rld" d="M657.5 146 L657.5 518"/>
+<text class="ci" x="252" y="181" text-anchor="end">stack / arith / compare</text>
+<path class="rlk" d="M260 177 L260 177"/>
+<circle class="dot" cx="260" cy="177" r="4"/>
+<text class="ci b halo" x="268" y="181">1</text>
+<text class="ci" x="252" y="203" text-anchor="end">TIMESTAMP / HEIGHT / SELF / LEN</text>
+<path class="rlk" d="M260 199 L279.9 199"/>
+<circle class="dot" cx="279.9" cy="199" r="4"/>
+<text class="ci b halo" x="287.9" y="203">2</text>
+<text class="ci" x="252" y="225" text-anchor="end">SUBU</text>
+<path class="rlk" d="M260 221 L291.6 221"/>
+<circle class="dot" cx="291.6" cy="221" r="4"/>
+<text class="ci b halo" x="299.6" y="225">3</text>
+<text class="ci" x="252" y="247" text-anchor="end">REQUIRE</text>
+<path class="rlk" d="M260 243 L306.3 243"/>
+<circle class="dot" cx="306.3" cy="243" r="4"/>
+<text class="ci b halo" x="314.3" y="247">5</text>
+<text class="ci" x="252" y="269" text-anchor="end">CONCAT</text>
+<path class="rlk" d="M260 265 L311.6 265"/>
+<circle class="dot" cx="311.6" cy="265" r="4"/>
+<path class="ard" d="M315.6 265 L333.6 265"/>
+<text class="ci b halo" x="337.6" y="269">6+</text>
+<text class="ci" x="252" y="291" text-anchor="end">backward jump</text>
+<path class="rlk" d="M260 287 L346.2 287"/>
+<circle class="dot" cx="346.2" cy="287" r="4"/>
+<text class="ci b halo" x="354.2" y="291">20</text>
+<text class="ci" x="252" y="313" text-anchor="end">LOAD</text>
+<path class="rlk" d="M260 309 L372.6 309"/>
+<circle class="dot" cx="372.6" cy="309" r="4"/>
+<text class="ci b halo" x="380.6" y="313">50</text>
+<text class="ci" x="252" y="335" text-anchor="end">MLOAD</text>
+<path class="rlk" d="M260 331 L375.3 331"/>
+<circle class="dot" cx="375.3" cy="331" r="4"/>
+<text class="ci b halo" x="383.3" y="335">55</text>
+<text class="ci" x="252" y="357" text-anchor="end">SHA256</text>
+<path class="rlk" d="M260 353 L377.8 353"/>
+<circle class="dot" cx="377.8" cy="353" r="4"/>
+<path class="ard" d="M381.8 353 L399.8 353"/>
+<text class="ci b halo" x="403.8" y="357">60+</text>
+<text class="ci" x="252" y="379" text-anchor="end">ISADDR</text>
+<path class="rlk" d="M260 375 L382.2 375"/>
+<circle class="dot" cx="382.2" cy="375" r="4"/>
+<text class="ci b halo" x="390.2" y="379">70</text>
+<text class="ci" x="252" y="401" text-anchor="end">CALL</text>
+<path class="rlk" d="M260 397 L392.5 397"/>
+<circle class="dot" cx="392.5" cy="397" r="4"/>
+<text class="ci b halo" x="400.5" y="401">100</text>
+<text class="ci" x="252" y="423" text-anchor="end">EMIT</text>
+<path class="rlk" d="M260 419 L392.5 419"/>
+<circle class="dot" cx="392.5" cy="419" r="4"/>
+<text class="ci b halo" x="400.5" y="423">100</text>
+<text class="ci" x="252" y="445" text-anchor="end">STORE</text>
+<path class="rlk" d="M260 441 L412.4 441"/>
+<circle class="dot" cx="412.4" cy="441" r="4"/>
+<text class="ci b halo" x="420.4" y="445">200</text>
+<text class="ci" x="252" y="467" text-anchor="end">MSTORE</text>
+<path class="rlk" d="M260 463 L415.2 463"/>
+<circle class="dot" cx="415.2" cy="463" r="4"/>
+<text class="ci b halo" x="423.2" y="467">220</text>
+<text class="ci" x="252" y="489" text-anchor="end">BALANCE</text>
+<path class="rlk" d="M260 485 L432.4 485"/>
+<circle class="dot" cx="432.4" cy="485" r="4"/>
+<text class="ci b halo" x="440.4" y="489">400</text>
+<text class="ci" x="252" y="511" text-anchor="end">TRANSFER</text>
+<path class="rlk" d="M260 507 L480.1 507"/>
+<circle class="dot" cx="480.1" cy="507" r="4"/>
+<text class="ci b halo" x="488.1" y="511">2,100</text>
+<path class="rlk" d="M260 518 L790 518"/>
+<text class="cap" x="260" y="534" text-anchor="middle">1</text>
+<text class="cap" x="326.2" y="534" text-anchor="middle">10</text>
+<text class="cap" x="392.5" y="534" text-anchor="middle">100</text>
+<text class="cap" x="458.8" y="534" text-anchor="middle">1k</text>
+<text class="cap" x="525" y="534" text-anchor="middle">10k</text>
+<text class="cap" x="591.2" y="534" text-anchor="middle">100k</text>
+<text class="cap" x="657.5" y="534" text-anchor="middle">1M</text>
+<text class="cap" x="723.8" y="534" text-anchor="middle">10M</text>
+<text class="cap" x="790" y="534" text-anchor="middle">100M</text>
+<text class="cap" x="790" y="550" text-anchor="end">gas per instruction (log scale, from 1)</text>
+<text class="chip b" x="34" y="588">Daedalus templates: maximum-call gas</text>
+<text class="cap" x="34" y="605">linear scale from 0</text>
+<rect x="210.4" y="620" width="180.9" height="16" rx="2" class="s1"/>
+<text class="ci" x="300.9" y="652" text-anchor="middle">non-paying templates 1,144–2,373</text>
+<rect x="499.1" y="620" width="179.7" height="16" rx="2" class="s1"/>
+<text class="ci" x="588.9" y="652" text-anchor="middle">STR-paying templates 3,105–4,326</text>
+<path class="rlk" d="M42 664 L778 664"/>
+<path class="rlk" d="M42 664 L42 668"/>
+<text class="cap" x="42" y="681" text-anchor="middle">0</text>
+<path class="rlk" d="M189.2 664 L189.2 668"/>
+<text class="cap" x="189.2" y="681" text-anchor="middle">1,000</text>
+<path class="rlk" d="M336.4 664 L336.4 668"/>
+<text class="cap" x="336.4" y="681" text-anchor="middle">2,000</text>
+<path class="rlk" d="M483.6 664 L483.6 668"/>
+<text class="cap" x="483.6" y="681" text-anchor="middle">3,000</text>
+<path class="rlk" d="M630.8 664 L630.8 668"/>
+<text class="cap" x="630.8" y="681" text-anchor="middle">4,000</text>
+<path class="rlk" d="M778 664 L778 668"/>
+<text class="cap" x="778" y="681" text-anchor="middle">5,000</text>
+<text class="ci b" x="34" y="704">TRANSFER + BALANCE = 2,500</text>
+<text class="cap" x="34" y="720">measured on the VM (MEASURED_GAS, contracts/daedalus.ts)</text>
+<rect x="22" y="568" width="776" height="164" rx="8" class="out"/>
+<text class="cap" x="22" y="758">Figure 7.3. Gas per STARW instruction against the call, record and block limits.</text>
+<text class="cap" x="22" y="775">© 2026 A.M. Stratulat and the SourceLess Team. All rights reserved.</text>
+</svg>

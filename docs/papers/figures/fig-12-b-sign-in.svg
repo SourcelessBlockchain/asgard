@@ -1,0 +1,122 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 787" width="820" height="787" role="img" aria-labelledby="ti de">
+<title id="ti">Sign in with an STR.domain</title>
+<desc id="de">Sequence between Browser, Wallet (Gna), the Gate (Svipdag served by Thrymgjoll) and Asgard state: the browser requests a challenge; the gate returns one bound to surface, origin, chain and nonce, valid 5 minutes and once; the wallet shows the plain-text statement and returns an ed25519 signature; the gate asks Asgard who holds the name, gets the holder key, and records a recognition without issuing any token. A side branch lets a linked external wallet sign with personal_sign within 2 minutes for a view-only session. The six things a sign-in does not prove are listed below.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    --ok:#2c6a38; --okbg:#e4f2e6; --gr:#5d636c; --grbg:#e9e8e5;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+      --ok:#8fd19e; --okbg:#1a2d1f; --gr:#aab0b9; --grbg:#363a42;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+      --ok:#2c6a38; --okbg:#e4f2e6; --gr:#5d636c; --grbg:#eeedeb;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .mi{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--ink)}
+  .cap{font-size:12px;fill:var(--mut)}
+  .c12{font-size:12px}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .okt{font-size:12px;font-weight:650;fill:var(--ok)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .grt{font-size:12px;font-weight:650;fill:var(--gr)}
+  .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+  .band{fill:var(--band)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .ok{fill:var(--okbg);stroke:var(--ok);stroke-width:1.2}
+  .gr{fill:var(--grbg);stroke:var(--gr);stroke-width:1}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .arg{stroke:var(--gr);stroke-width:1.3;fill:none}
+  .arn{stroke:var(--neg);stroke-width:1.5;fill:none}
+  .ln{stroke:var(--rule);stroke-width:1;fill:none}
+  .lnk{stroke:var(--ink);stroke-width:1;fill:none}
+  .life{stroke:var(--mut);stroke-width:1;stroke-dasharray:4 4;fill:none}
+  .d{stroke-dasharray:6 4}
+  .dt{stroke-dasharray:1.5 3}
+  .hatch{fill:url(#h);stroke:var(--mut);stroke-width:1.2;stroke-dasharray:6 4}
+</style>
+<rect width="820" height="787" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--gr)"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--neg)"/></marker><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--bg)"/><line x1="0" y1="0" x2="0" y2="8" stroke="var(--rule)" stroke-width="3"/></pattern></defs>
+<text class="t" x="22" y="40">Sign in with an STR.domain</text>
+<text class="s" x="22" y="62">The gate asks the chain, not a roster. Nothing is issued on success: the result is a recognition of one</text>
+<text class="s" x="22" y="80">moment.</text>
+<rect x="27" y="110" width="184" height="42" rx="5" class="box"/>
+<text class="chip b" x="119" y="135" text-anchor="middle">Browser</text>
+<rect x="221" y="110" width="184" height="42" rx="5" class="box"/>
+<text class="chip b" x="313" y="135" text-anchor="middle">Wallet (Gna)</text>
+<rect x="415" y="110" width="184" height="42" rx="5" class="box"/>
+<text class="chip b" x="507" y="127" text-anchor="middle">Gate (Svipdag /</text>
+<text class="chip b" x="507" y="143" text-anchor="middle">Thrymgjoll)</text>
+<rect x="609" y="110" width="184" height="42" rx="5" class="box"/>
+<text class="chip b" x="701" y="135" text-anchor="middle">Asgard state</text>
+<path class="life" d="M119 152 L119 470"/><path class="life" d="M313 152 L313 470"/><path class="life" d="M507 152 L507 470"/><path class="life" d="M701 152 L701 470"/>
+<text class="c12 halo" x="127" y="182">1. request challenge</text>
+<path class="ar" d="M119 191 L506 191" marker-end="url(#a)"/>
+<text class="c12 halo" x="127" y="213">2. challenge (surface, origin, chain binding, nonce; 5</text>
+<text class="c12 halo" x="127" y="229">min, single use)</text>
+<path class="ar" d="M507 238 L120 238" marker-end="url(#a)"/>
+<text class="c12 halo" x="127" y="260">3. show the plain-text</text>
+<text class="c12 halo" x="127" y="276">statement</text>
+<path class="ar" d="M119 285 L312 285" marker-end="url(#a)"/>
+<text class="c12 halo" x="321" y="307">4. ed25519 signature</text>
+<path class="ar" d="M313 316 L506 316" marker-end="url(#a)"/>
+<text class="c12 halo" x="515" y="338">5. "who holds STR.&lt;name&gt;?"</text>
+<path class="ar" d="M507 347 L700 347" marker-end="url(#a)"/>
+<text class="c12 halo" x="515" y="369">6. holder key</text>
+<path class="ar" d="M701 378 L508 378" marker-end="url(#a)"/>
+<rect x="405" y="392" width="204" height="66" rx="5" class="mk"/>
+<text class="chip b" x="415" y="413">7. recognition</text>
+<text class="c12" x="415" y="429">no token, cookie or session</text>
+<text class="c12" x="415" y="445">issued</text>
+<text class="lab" x="22" y="486">SIDE BRANCH: A LINKED EXTERNAL WALLET (WINDOW 2 MIN)</text>
+<rect x="22" y="496" width="238.667" height="50" rx="5" class="box"/>
+<text class="chip b" x="32" y="517">external wallet</text>
+<text class="c12" x="32" y="533">signs with personal_sign</text>
+<rect x="290.667" y="496" width="238.667" height="50" rx="5" class="box"/>
+<text class="chip b" x="300.667" y="517">Asgard state</text>
+<text class="c12" x="300.667" y="533">"is this key linked?"</text>
+<path class="ar" d="M260.667 521 L289.667 521" marker-end="url(#a)"/>
+<rect x="559.333" y="496" width="238.667" height="50" rx="5" class="mk"/>
+<text class="chip b" x="569.333" y="517">view-only session</text>
+<text class="c12" x="569.333" y="533">no operator surface accepts it</text>
+<path class="ar" d="M529.333 521 L558.333 521" marker-end="url(#a)"/>
+<text class="lab" x="22" y="572">WHAT A SIGN-IN DOES NOT PROVE</text>
+<rect x="22" y="582" width="383" height="34" rx="5" class="ng"/>
+<text class="c12" x="32" y="603">✕  does not prove a person</text>
+<rect x="415" y="582" width="383" height="34" rx="5" class="ng"/>
+<text class="c12" x="425" y="603">✕  authorises no transfer, vote or record</text>
+<rect x="22" y="622" width="383" height="50" rx="5" class="ng"/>
+<text class="c12" x="32" y="643">✕  does not survive a sale, burn or key rotation of</text>
+<text class="c12" x="32" y="659">the name</text>
+<rect x="415" y="622" width="383" height="50" rx="5" class="ng"/>
+<text class="c12" x="425" y="643">✕  does not prove the browser is honest</text>
+<rect x="22" y="678" width="383" height="34" rx="5" class="ng"/>
+<text class="c12" x="32" y="699">✕  grants no role</text>
+<rect x="415" y="678" width="383" height="34" rx="5" class="ng"/>
+<text class="c12" x="425" y="699">✕  says nothing about the name's class</text>
+<text class="cap" x="22" y="732">Figure B. Svipdag (src/identity/svipdag.ts) served by the Thrymgjoll door; the side branch is</text>
+<text class="cap" x="22" y="749">src/identity/svipdag-evm.ts.</text>
+<text class="cap" x="22" y="766">© 2026 A.M. Stratulat and the SourceLess Team. All rights reserved.</text>
+</svg>

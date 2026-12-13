@@ -1,0 +1,139 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 912" width="820" height="912" role="img" aria-labelledby="ti de">
+<title id="ti">What a governance decision can do</title>
+<desc id="de">A governance proposal carries a typed action and a frozen electorate. It passes a vote of more than half of total registered power, waits out a timelock of 7 days, or 30 days for changes to governance itself, and is enacted by Odin, which returns an effect as a value that block execution applies. There are eleven possible outcomes. Supply caps, the post-mining ceiling, the burn interval and threshold and the per-epoch $TR ceiling are compiled in and cannot be reached by vote.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .band{fill:var(--band)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .dbox{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 4}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .ard{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:6 4}
+  .arg{stroke:var(--mut);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .arn{stroke:var(--neg);stroke-width:1.5;fill:none}
+  .ln{stroke:var(--rule);stroke-width:1.2;fill:none}
+  .lnd{stroke:var(--mut);stroke-width:1;fill:none;stroke-dasharray:3 4}
+  .lnk{stroke:var(--ink);stroke-width:1.2;fill:none}
+  .stk{stroke:var(--neg);stroke-width:1.4}
+  .styx{stroke:var(--ink);stroke-width:3}
+  .dot{fill:var(--ink)}
+  .bgf{fill:var(--bg)}
+</style>
+<rect width="820" height="912" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--mut)"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--neg)"/></marker></defs>
+<text class="t" x="22.0" y="40.0">What a governance decision can do</text>
+<text class="s" x="22.0" y="59.0">Read down the left, then across. Odin never touches a ledger: it returns an effect, and block execution</text>
+<text class="s" x="22.0" y="76.0">applies it. What is struck through below is outside any vote.</text>
+<text class="lab" x="492.0" y="107.0">ONE OF 11 OUTCOMES</text>
+<rect x="22.0" y="94.0" width="410.0" height="49.0" rx="5" class="box"/>
+<text class="chip b" x="32.0" y="115.0">Proposal</text>
+<text class="cap" x="32.0" y="131.0">typed action, frozen electorate: keys + powers</text>
+<path class="ar" d="M72.0 143.0 L72.0 164.0" marker-end="url(#a)"/>
+<path class="mk" d="M72 165 L118.0 195.0 L72 225 L26.0 195.0 Z"/>
+<text class="chip b" x="72.0" y="200.0" text-anchor="middle">Vote</text>
+<text class="chip" x="132.0" y="191.0">&gt; 50% of total registered power;</text>
+<text class="chip" x="132.0" y="208.0">against-votes close early</text>
+<path class="ar" d="M72.0 225.0 L72.0 246.0" marker-end="url(#a)"/>
+<rect x="22.0" y="247.0" width="410.0" height="129.0" rx="5" class="box"/>
+<text class="chip b" x="32.0" y="268.0">Timelock</text>
+<rect x="32.0" y="277.0" width="390.0" height="33.0" rx="5" class="band"/>
+<text class="chip" x="42.0" y="298.0">7 days — ordinary</text>
+<rect x="32.0" y="316.0" width="390.0" height="50.0" rx="5" class="band"/>
+<text class="chip" x="42.0" y="337.0">30 days — set-parameter on governance keys,</text>
+<text class="chip" x="42.0" y="354.0">schedule-rules</text>
+<path class="ar" d="M72.0 376.0 L72.0 397.0" marker-end="url(#a)"/>
+<rect x="22.0" y="398.0" width="410.0" height="33.0" rx="5" class="box"/>
+<text class="chip b" x="32.0" y="419.0">Odin enacts</text>
+<path class="ar" d="M72.0 431.0 L72.0 470.0" marker-end="url(#a)"/>
+<text class="cap b" x="84.0" y="455.0">returns an Effect (value, no ledger handle)</text>
+<rect x="22.0" y="471.0" width="410.0" height="33.0" rx="5" class="mk"/>
+<text class="chip b" x="32.0" y="492.0">Block execution applies</text>
+<rect x="492.0" y="120.0" width="306.0" height="129.0" rx="5" class="box"/>
+<text class="chip b" x="502.0" y="141.0">set-parameter</text>
+<text class="cap" x="502.0" y="157.0">5 governed keys, none economic:</text>
+<text class="m" x="502.0" y="173.0">chain.blockTargetSeconds</text>
+<text class="m" x="502.0" y="189.0">chain.requiredConfirmations</text>
+<text class="m" x="502.0" y="205.0">governance.votingWindowMs</text>
+<text class="m" x="502.0" y="221.0">governance.ordinaryTimelockMs</text>
+<text class="m" x="502.0" y="237.0">governance.governanceChangeTimelockMs</text>
+<rect x="492.0" y="255.0" width="306.0" height="33.0" rx="5" class="box"/>
+<text class="chip b" x="502.0" y="276.0">admit-member</text>
+<rect x="492.0" y="294.0" width="306.0" height="33.0" rx="5" class="box"/>
+<text class="chip b" x="502.0" y="315.0">remove-member</text>
+<rect x="492.0" y="333.0" width="306.0" height="33.0" rx="5" class="box"/>
+<text class="chip b" x="502.0" y="354.0">burn-pool</text>
+<rect x="492.0" y="372.0" width="306.0" height="49.0" rx="5" class="box"/>
+<text class="chip b" x="502.0" y="393.0">halt-chain</text>
+<text class="cap" x="502.0" y="409.0">narrow only</text>
+<rect x="492.0" y="427.0" width="306.0" height="33.0" rx="5" class="box"/>
+<text class="chip b" x="502.0" y="448.0">rotate-attestors</text>
+<rect x="492.0" y="466.0" width="306.0" height="33.0" rx="5" class="box"/>
+<text class="chip b" x="502.0" y="487.0">admit-validator</text>
+<rect x="492.0" y="505.0" width="306.0" height="33.0" rx="5" class="box"/>
+<text class="chip b" x="502.0" y="526.0">evict-validator</text>
+<rect x="492.0" y="544.0" width="306.0" height="33.0" rx="5" class="box"/>
+<text class="chip b" x="502.0" y="565.0">rekey-validator</text>
+<rect x="492.0" y="583.0" width="306.0" height="49.0" rx="5" class="box"/>
+<text class="chip b" x="502.0" y="604.0">schedule-rules</text>
+<text class="cap" x="502.0" y="620.0">lead ≥ 1,325 blocks</text>
+<rect x="492.0" y="638.0" width="306.0" height="49.0" rx="5" class="box"/>
+<text class="chip b" x="502.0" y="659.0">eject</text>
+<text class="cap" x="502.0" y="675.0">Nidingr seat + Fenrir bond burn</text>
+<path class="ar" d="M474.0 184.5 L491.0 184.5" marker-end="url(#a)"/>
+<path class="ar" d="M474.0 271.5 L491.0 271.5" marker-end="url(#a)"/>
+<path class="ar" d="M474.0 310.5 L491.0 310.5" marker-end="url(#a)"/>
+<path class="ar" d="M474.0 349.5 L491.0 349.5" marker-end="url(#a)"/>
+<path class="ar" d="M474.0 396.5 L491.0 396.5" marker-end="url(#a)"/>
+<path class="ar" d="M474.0 443.5 L491.0 443.5" marker-end="url(#a)"/>
+<path class="ar" d="M474.0 482.5 L491.0 482.5" marker-end="url(#a)"/>
+<path class="ar" d="M474.0 521.5 L491.0 521.5" marker-end="url(#a)"/>
+<path class="ar" d="M474.0 560.5 L491.0 560.5" marker-end="url(#a)"/>
+<path class="ar" d="M474.0 607.5 L491.0 607.5" marker-end="url(#a)"/>
+<path class="ar" d="M474.0 662.5 L491.0 662.5" marker-end="url(#a)"/>
+<path class="lnk" d="M432.0 487.5 L474.0 487.5"/>
+<path class="lnk" d="M474.0 184.5 L474.0 662.5"/>
+<circle cx="474.0" cy="487.5" r="3" class="dot"/>
+<rect x="22.0" y="707.0" width="776.0" height="67.0" rx="5" class="ng"/>
+<path class="stk" style="stroke-width:2.2" d="M35.0 731.5 L53.0 749.5 M53.0 731.5 L35.0 749.5"/>
+<text class="neg" x="66.0" y="728.0">OUTSIDE GOVERNANCE</text>
+<text class="chip" x="66.0" y="745.0">Supply caps, post-mining 10%, burn 182 d / 51%, $TR 10M/epoch</text>
+<path class="stk" d="M64.0 741.0 L472.1 741.0"/>
+<text class="neg" x="66.0" y="762.0">compiled in, not reachable by vote</text>
+<rect x="22.0" y="786.0" width="776.0" height="50.0" rx="5" class="dbox"/>
+<text class="chip" x="32.0" y="807.0">Electorate: validator roll (1,313 / 66,360 / threshold 33,844) until 25 franchise holders; then one</text>
+<text class="chip" x="32.0" y="824.0">active master wNFT = one vote</text>
+<text class="cap" x="22.0" y="860.0">A vote can reach only eleven typed outcomes and five non-economic parameters; supply caps and burn rules are</text>
+<text class="cap" x="22.0" y="877.0">compiled in and outside any vote.</text>
+<text class="cap" x="22.0" y="894.0">© 2026 A.M. Stratulat and the SourceLess Team. All rights reserved.</text>
+</svg>

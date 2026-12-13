@@ -1,0 +1,118 @@
+<!-- SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+     GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 675" width="820" height="675" role="img" aria-labelledby="ti de">
+<title id="ti">Sign-in with an STR.domain (Svipdag)</title>
+<desc id="de">Sequence: the application gate sends a challenge to the holder wallet, receives an ed25519 signature, asks Asgard chain state who holds the name, checks the statement, key and nonce, and hands the application a dated recognition.</desc>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+    --band:#efece6; --chip:#ffffff; --chipr:#c3bfb7;
+    --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+    --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#eceae6;
+    --s1:#bfb8ab; --s2:#d9d3c8; --s3:#a99f8f;
+  }
+  @media screen and (prefers-color-scheme:dark){
+    :root{
+      --bg:#14161a; --ink:#e9e7e3; --mut:#b4bac4; --rule:#3b3f47;
+      --band:#1e2127; --chip:#262a31; --chipr:#434853;
+      --mark:#e0b257; --markbg:#2f2716; --neg:#e99182; --negbg:#3a1f1a;
+      --ok:#8fcf9f; --okbg:#1b2a20; --gry:#a3a9b2; --grybg:#23262c;
+      --s1:#4d5461; --s2:#373c45; --s3:#626a78;
+    }
+  }
+  @media print{
+    :root{
+      --bg:#ffffff; --ink:#15171c; --mut:#4c525c; --rule:#cbc8c2;
+      --band:#f4f2ee; --chip:#ffffff; --chipr:#9a968e;
+      --mark:#8a5a00; --markbg:#fdf3df; --neg:#8c2f20; --negbg:#fbe9e5;
+      --ok:#2c6a3f; --okbg:#e6f2e8; --gry:#5f646c; --grybg:#f1efeb;
+      --s1:#bfb8ab; --s2:#e3ded5; --s3:#8f8676;
+    }
+  }
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--ink)}
+  .t{font-size:19px;font-weight:650}
+  .s{font-size:13px;fill:var(--mut)}
+  .lab{font-size:13px;font-weight:650;letter-spacing:.04em}
+  .chip{font-size:13px}
+  .ci{font-size:12px}
+  .b{font-weight:650}
+  .m{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;fill:var(--mut)}
+  .mi{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px}
+  .cap{font-size:12px;fill:var(--mut)}
+  .neg{font-size:12px;font-weight:650;fill:var(--neg)}
+  .okt{font-size:12px;font-weight:650;fill:var(--ok)}
+  .mkt{font-size:12px;font-weight:650;fill:var(--mark)}
+  .band{fill:var(--band)}
+  .bgr{fill:var(--bg)}
+  .box{fill:var(--chip);stroke:var(--chipr);stroke-width:1}
+  .mk{fill:var(--markbg);stroke:var(--mark);stroke-width:1.2}
+  .ng{fill:var(--negbg);stroke:var(--neg);stroke-width:1.2}
+  .okb{fill:var(--okbg);stroke:var(--ok);stroke-width:1.2}
+  .gyb{fill:var(--grybg);stroke:var(--gry);stroke-width:1.2;stroke-dasharray:5 3}
+  .dsh{fill:var(--chip);stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 3}
+  .out{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:6 4}
+  .shade{fill:var(--markbg)}
+  .ar{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .ard{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+  .ln{stroke:var(--rule);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .rl{stroke:var(--mut);stroke-width:1;fill:none}
+  .grid{stroke:var(--rule);stroke-width:1;fill:none}
+  .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+  .rlk{stroke:var(--ink);stroke-width:1.5;fill:none}
+  .rld{stroke:var(--mut);stroke-width:1.2;fill:none;stroke-dasharray:5 4}
+  .s1{fill:var(--s1)} .s2{fill:var(--s2)} .s3{fill:var(--s3)}
+  .sep{stroke:var(--bg);stroke-width:2}
+  .tag{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+  .dot{fill:var(--ink)}
+  .okf{fill:var(--ok)} .mkf{fill:var(--mark)} .ngs{stroke:var(--neg);stroke-width:2.6;fill:none}
+  .gys{fill:none;stroke:var(--gry);stroke-width:1.6}
+  .hat{fill:url(#h);stroke:var(--mut);stroke-width:1}
+</style>
+<rect width="820" height="675" fill="var(--bg)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--chip)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--mut)" stroke-width="2"/></pattern></defs>
+<path class="ln" d="M130 129 L130 502"/>
+<path class="ln" d="M420 129 L420 502"/>
+<path class="ln" d="M690 129 L690 502"/>
+<text class="t" x="22" y="40">Sign-in with an STR.domain (Svipdag)</text>
+<text class="s" x="22" y="62">The gate keeps its own copy of the statement; the wallet returns only a signature and the nonce.</text>
+<rect id="r1" x="30" y="82" width="200" height="47" rx="5" class="band"/>
+<text class="chip b" x="130" y="102.3" text-anchor="middle" data-in="r1">Application gate</text>
+<rect id="r2" x="320" y="82" width="200" height="47" rx="5" class="band"/>
+<text class="chip b" x="420" y="102.3" text-anchor="middle" data-in="r2">Holder wallet</text>
+<text class="cap" x="420" y="118.4" text-anchor="middle" data-in="r2">(Gna / CLI)</text>
+<rect id="r3" x="590" y="82" width="200" height="47" rx="5" class="band"/>
+<text class="chip b" x="690" y="102.3" text-anchor="middle" data-in="r3">Asgard chain state</text>
+<rect id="r4" x="97.2" y="145" width="355.7" height="59" rx="3" class="bgr"/>
+<text class="chip b" x="275" y="163.3" text-anchor="middle" data-in="r4">1. challenge</text>
+<text class="ci" x="275" y="179.4" text-anchor="middle" data-in="r4">statement svipdag-holder-login-v1: surface, origin,</text>
+<text class="ci" x="275" y="195.4" text-anchor="middle" data-in="r4">name, nonce, expiry ≤ 300 s</text>
+<path class="ar" d="M132 210 L417 210" marker-end="url(#a)"/>
+<rect id="r5" x="161.2" y="230" width="227.7" height="43" rx="3" class="bgr"/>
+<text class="chip b" x="275" y="248.3" text-anchor="middle" data-in="r5">2. ed25519 signature + nonce</text>
+<text class="ci" x="275" y="264.4" text-anchor="middle" data-in="r5">(no statement text sent)</text>
+<path class="ar" d="M418 279 L133 279" marker-end="url(#a)"/>
+<rect id="r6" x="319" y="299" width="181.9" height="27" rx="3" class="bgr"/>
+<text class="chip b" x="410" y="317.4" text-anchor="middle" data-in="r6">3. who holds STR.name?</text>
+<path class="ar" d="M132 332 L687 332" marker-end="url(#a)"/>
+<rect id="r7" x="338.1" y="352" width="143.7" height="27" rx="3" class="bgr"/>
+<text class="chip b" x="410" y="370.4" text-anchor="middle" data-in="r7">4. holder address</text>
+<path class="ar" d="M688 385 L133 385" marker-end="url(#a)"/>
+<rect id="r8" x="22" y="405" width="330" height="79" rx="5" class="box"/>
+<text class="chip b" x="32" y="425.4" data-in="r8">5. gate checks</text>
+<text class="ci" x="32" y="441.4" data-in="r8">· re-render the statement from its own copy</text>
+<text class="ci" x="32" y="457.4" data-in="r8">· key derives the holder address</text>
+<text class="ci" x="32" y="473.4" data-in="r8">· nonce unused and in time (skew 5 s)</text>
+<path class="ar" d="M130 502 L130 542" marker-end="url(#a)"/>
+<text class="ci b" x="140" y="518">6. recognition</text>
+<text class="ci" x="140" y="534">(dated; no token)</text>
+<rect id="r9" x="50" y="543" width="160" height="31" rx="5" class="band"/>
+<text class="chip b" x="130" y="563.4" text-anchor="middle" data-in="r9">Application</text>
+<rect id="r10" x="458" y="502" width="340" height="62" rx="5" class="gyb"/>
+<text class="ci b" x="468" y="521.4" data-in="r10">EVM path</text>
+<text class="ci" x="468" y="537.4" data-in="r10">Symbolon-linked secp256k1 wallet,</text>
+<text class="ci" x="468" y="553.4" data-in="r10">personal_sign, 120 s, view-only, off by default</text>
+<rect id="r11" x="22" y="588" width="776" height="30" rx="5" class="mk"/>
+<text class="ci b" x="32" y="607.4" data-in="r11">Does not prove a person; authorises nothing; stale after sale, burn or rotation.</text>
+<text class="cap" x="22" y="644">Figure 5.2. Svipdag sign-in: a signed statement the gate re-renders, checked against the name's holder on Asgard.</text>
+<text class="cap" x="22" y="661">© 2026 A.M. Stratulat and the SourceLess Team. All rights reserved.</text>
+</svg>
