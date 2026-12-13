@@ -332,7 +332,7 @@ describe('parameter names against the catalogue', () => {
     }
   })();
   const paramsOf = (verb) => {
-    const row = catalogue.match(new RegExp(`name: '${verb}',[^\n]*?params: '\{([^}]*)\}'`));
+    const row = catalogue.match(new RegExp(`name: '${verb}',[^\n]*?params: '\\{([^}]*)\\}'`));
     assert.ok(row, `the catalogue has no params for ${verb}`);
     return row[1].split(',').map((name) => name.trim().replace(/\?$/, '')).filter(Boolean).sort();
   };

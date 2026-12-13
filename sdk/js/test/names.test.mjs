@@ -170,7 +170,7 @@ describe('a second name, refused in words before anything is signed', () => {
     const other = await payee();
     const { client, methods } = node({ domainHolder: { domain: 'STR.taken', holder: other } });
     await assert.rejects(() => client.claimDomain(me, 'STR.taken'), (error) => {
-      assert.match(error.message, new RegExp(`STR\.taken is held by ${other}`));
+      assert.match(error.message, new RegExp(`STR\\.taken is held by ${other}`));
       assert.match(error.message, /Nothing was signed/);
       return true;
     });

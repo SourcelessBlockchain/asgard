@@ -103,6 +103,13 @@ export {
  * `expectedRootHex` is the root it was held to - the caller's, when one was passed, otherwise the
  * one the node sent beside it - and `computedRootHex` is what the preimage actually hashes to.
  */
+/** The endpoint without trailing slashes, in one linear pass (no backtracking regular expression). */
+function trimTrailingSlashes(text) {
+  let end = text.length;
+  while (end > 0 && text.charCodeAt(end - 1) === 47) end -= 1;
+  return text.slice(0, end);
+}
+
 export class RecordsRootMismatch extends Error {
   constructor(height, expectedRootHex, computedRootHex, against) {
     super(
@@ -257,7 +264,7 @@ export class Client {
    * set. No redirect is followed; see `exchange` in `transport.js`.
    */
   constructor(endpoint = DEFAULT_ENDPOINT, options = {}) {
-    this.endpoint = String(endpoint).replace(/\/+$/, '');
+    this.endpoint = trimTrailingSlashes(String(endpoint));
     checkEndpoint(this.endpoint, options.allowInsecureHttp);
     this.timeoutMs = options.timeoutMs === undefined ? 15_000 : checkTimeoutMs(options.timeoutMs);
     this.maxResponseBytes = options.maxResponseBytes === undefined
