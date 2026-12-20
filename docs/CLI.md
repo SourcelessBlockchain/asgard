@@ -337,3 +337,12 @@ address. **It changes nothing, signs nothing and sends nothing:** every call is 
 watch-only file with no key, and it writes no file. The exit code is 1 when anything differs. A node that lies
 about its own state can lie here too; ask a second one with `--node`. The wallet server answers the same read
 at `GET /api/reconcile`.
+
+## `strblk ar3s`: the Ar3SLang toolchain
+
+`strblk ar3s <command> …` runs the Ar3SLang 0.3.0 command shipped beside the node in `tools/ar3slang/`, with every argument
+unchanged, and exits with its exit code. A command `ar3s` does not have is refused, and so is a
+build without the toolchain; neither runs anything. Each compiled file is checked against the
+toolchain's SHA-256 manifest before every start. `strblk wallet deploy <file.ar3s> --arg … --dry-run`
+lowers an Ar3SLang contract and digests it exactly as the two-step `ar3s emit-asgard` then
+`wallet deploy` would. [Ar3SLang](AR3SLANG.md) §9 has the commands and what each refuses.

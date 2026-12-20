@@ -364,6 +364,9 @@ curl -s $RPC -X POST -H 'content-type: application/json'   -d '{"jsonrpc":"2.0",
   the compiler returns it, and the human report lists that ABI, a row per function (parameter types,
   return type, mutability) and per event (`printDryRunAbi` (`src/cli/daedalus.ts:131`)). Over
   JSON-RPC, `simulateDeploy` runs a deployment against current state and commits nothing.
+- **An Ar3SLang contract deploys as AresLang.** `strblk wallet deploy <file.ar3s> --arg … --dry-run`
+  binds the constructor values into the source, lowers it to AresLang on the same machine and then
+  digests it like any `.ares` file; see [Ar3SLang](AR3SLANG.md) §9.
 - **The read verbs live under `strblk contract`, not `strblk wallet`**, because they need no key.
   `strblk contract view <address>` prints a contract's ABI, storage and event feed, and
   `strblk contract simulate <address> <fn>` runs a function without committing anything

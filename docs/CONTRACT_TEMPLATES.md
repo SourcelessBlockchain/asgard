@@ -32,6 +32,12 @@ carries it**, and its entry states the warning the name is for — a template is
 being read closely, so each ships with the adversarial test that proves its guard is
 load-bearing.
 
+**Ergane, beside this catalogue and not inside it.** XPlorer also lists Ergane, the Ar3SLang
+contract catalogue of 310 contracts in 13 families, at `/contracts/ergane`, linked from the
+template page in one row. None of its contracts is a Daedalus template: an Ergane contract is
+lowered from Ar3SLang into AresLang and carries figures measured once on a local test chain, where
+a template here is pinned against a published vector. See [Ar3SLang](AR3SLANG.md) §10.
+
 ---
 
 ## 1. What was verified, and when
