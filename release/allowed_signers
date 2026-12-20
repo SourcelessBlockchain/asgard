@@ -1,0 +1,22 @@
+# SourceLess Chain — Intellectual property of Alexandru Marius Stratulat and the SourceLess Team.
+# GitHub: alexccoin · Email: alex@sourceless.net · All rights reserved. No use without written consent. See LICENSE.
+#
+# The PUBLIC keys that sign SourceLess release manifests: SHA256SUMS.sig beside SHA256SUMS at
+# https://asgard.xplstr.org/get/. OpenSSH allowed_signers format, scoped to the namespace
+# "sourceless-release", so these keys sign nothing else.
+#
+# This copy lives on GitHub ON PURPOSE: the download host serves the release and its signature, and
+# this file, from a different host, says which keys may sign it. A key fetched from the download
+# host would prove only that the host agrees with itself.
+#
+# Verify a release (OpenSSH 8.1 or newer), from the folder holding SHA256SUMS and SHA256SUMS.sig:
+#   ssh-keygen -Y verify -f allowed_signers -I release@sourceless -n sourceless-release \
+#     -s SHA256SUMS.sig < SHA256SUMS
+# then check each file you downloaded against SHA256SUMS (sha256sum -c, or Get-FileHash).
+#
+# The 2026-12-15 key is retired and signs nothing new; its line stays so the releases it signed
+# still verify. The 2026-12-19 key signs every release since. Both are held off the download host.
+# 2026-12-15, retired 2026-12-19:
+release@sourceless namespaces="sourceless-release" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAqxS8ZpsOKr7bsBafWnQjwezdcB63hJqM3ryavMiS38
+# 2026-12-19, current:
+release@sourceless namespaces="sourceless-release" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL7W6gzBqN/qQEY8EolXJyrFvew32aOFR4u+N2vWwO16

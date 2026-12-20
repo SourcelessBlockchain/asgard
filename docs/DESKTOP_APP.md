@@ -58,9 +58,11 @@ certificate, or the host serving it.
 
 ## 3. What is published, and what is not
 
-**The Argo installer is `NOT PUBLISHED`.** The native shell is built with Tauri, and an installer
-is produced only on a machine set up with that toolchain for the target platform. There
-is no Authenticode signature for any Windows download here either; see `DOWNLOADS.md`.
+**The Argo installers for Windows and Linux are published, unsigned.** Since 2026-12-18 the
+download page offers the Windows (NSIS) and Linux (`.deb`, `.AppImage`) installers under *Desktop
+app*, with their sizes and SHA-256 digests. None carries a code signature: no Authenticode on
+Windows, no signed package repository on Linux. The macOS image is still `NOT PUBLISHED`: without an
+Apple Developer ID it cannot be notarized. See §6 for what a download can be checked against.
 
 **What IS published for Windows** is the four standalone executables under `bin/windows-x64/`,
 each carrying its own Node runtime, so nothing has to be installed first. Together they are exactly
@@ -181,9 +183,15 @@ running node its own `--dir`.
 
 - **It does not produce blocks**, and nothing on this page makes it. See §2.
 - **It holds no key on your behalf.** Close the wallet tab and a key you did not export is gone.
-- **It is not signed** on Windows or anywhere else; the digests in `SHA256SUMS` are worth what this
-  page's certificate is worth, and the genesis pin is the independent check. `DOWNLOADS.md` says
-  exactly how weak that is.
+- **It carries no code signature** on Windows or anywhere else: the operating system cannot name a
+  publisher for it. What can be checked is the **release manifest**. `SHA256SUMS` at
+  `https://asgard.xplstr.org/get/` is signed (`SHA256SUMS.sig`) by a key held off the download host,
+  and the keys allowed to sign it are published in this repository, on a different host, in
+  [`release/allowed_signers`](../release/allowed_signers), which also gives the `ssh-keygen -Y verify`
+  command. The manifest covers the download page and the install scripts, and they carry the digest
+  of every installer and binary they offer. A download that matches those digests is the file the
+  release key's holder published; it is still not a publisher identity the operating system knows.
+  The genesis pin remains the independent check on the chain itself.
 - **It does not run on a phone.** A node needs a process the mobile platforms do not let an app
   start; a mobile app would be the wallet and the explorer against somebody else's node.
 

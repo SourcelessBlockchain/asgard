@@ -99,16 +99,29 @@ with a non-null `payloadHashHex`, and a call authorization whose arguments inclu
 
 | Language | Path | State | Suite |
 |---|---|---|---|
-| Python 3.11+ | [`python/`](python/) | **Built, conformance-tested, live-tested.** One dependency | **319** tests — `npm run sdk:python` |
-| JavaScript / TypeScript | [`js/`](js/) | **Built, conformance-tested, live-tested.** Zero dependencies, Node and browser | **351** tests — `npm run sdk:js` |
+| Python 3.11+ | [`python/`](python/) | **Built, conformance-tested, live-tested.** One dependency | `npm run sdk:python` |
+| JavaScript / TypeScript | [`js/`](js/) | **Built, conformance-tested, live-tested.** Zero dependencies, Node and browser | `npm run sdk:js` |
 | Browser, in the main tree | `src/wallet/gna.ts`, `src/wallet/web-crypto.ts` | The chain's own in-tab wallet. Not a published client | part of `npm test` |
 
-Both counts are real pass counts from a real run on 2026-12-04, not a count of test functions:
-`Ran 319 tests … OK` (none skipped) and `# pass 351 / # fail 0`, after the six record kinds in §3
-gained signers and vectors and a review hardened what they refuse. They read 297 and 326 on 2026-12-01, after the hardening that followed
-an independent review of the Python client (§3.6), and 191 and 212 on 2026-11-23. Reproduce them
-with the commands in the table. `npm run sdk:conformance` read `117/117` for each client and
-`143/143` values byte-identical between them on the same day.
+**What this repository runs today.** On 2026-12-20, from a clean checkout of this repository with
+Node 22 and Python 3.13 (`cryptography` 44):
+
+| Command | Passed | Skipped | Failed |
+|---|---|---|---|
+| `npm run sdk:js` | 377 | 17 | 0 |
+| `npm run sdk:python` | 355 | 8 | 0 |
+| `npm run sdk:conformance` | 186/186 vectors per client, 212/212 values byte-identical between them | | 0 |
+
+**The skips are the comparisons this public edition cannot make.** Each of the 17 JavaScript and
+8 Python skips looks for a file of the chain's own tree — the node catalogue, the wallet's refusal
+list, the identity rules — that this repository does not carry, and says so when it skips. They run,
+and must pass, only where that tree is present. A skip for any other reason is a failure of the run,
+not a smaller run.
+
+**Older counts were full-tree counts.** Earlier editions of this page quoted 319 and 351 tests
+(2026-12-04), 297 and 326 (2026-12-01) and 191 and 212 (2026-11-23), and `117/117` vectors with
+`143/143` values. Those were measured in the full tree, with the private comparisons running, before
+the vector set grew. They are history, not what this repository reproduces.
 
 ### Running the Python suite
 
@@ -660,7 +673,9 @@ value movement*, *has no proved STR.domain* — is the answer they are looking f
 ## 7. One wordlist
 
 `sdk/build-wordlists.mjs` generates the BIP-39 English list into both SDKs from
-`src/crypto/bip39-wordlist.ts`, and `npm run sdk:wordlists` fails if either copy is stale. It
+`src/crypto/bip39-wordlist.ts`, and `node sdk/build-wordlists.mjs --check` fails if either copy is
+stale. That source file is in the chain's own tree, not in this public edition, so the check runs
+there; here each SDK's suite still recomputes the published digest of the list it ships. It
 exists because `sdk/python/sourceless/wordlist.py` carried the line *"GENERATED … by
 `scripts/build-python-sdk.mjs`. Do not edit"* and that script was never in the tree — so the list
 was hand-maintained under a notice telling the next person not to maintain it. Each SDK's suite
