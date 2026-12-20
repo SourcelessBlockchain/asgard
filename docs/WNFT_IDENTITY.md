@@ -564,24 +564,41 @@ Stated so nobody assumes otherwise.
   identity method and that the `strblk` CLI had no identity command. All three were closed
   together: **Iris** (`src/network/iris.ts`) is the public JSON-RPC endpoint every node opens by
   default and `IRIS_METHODS` publishes `submitWnft`, `submitWnftTransfer` and `submitDomainBurn`
-  among its eleven write methods, and `strblk wallet identity get`/`set` is the CLI. **What is
-  still true is narrower**: a wNFT record has no SLNN protocol, so one accepted by Iris is queued
-  on that node only until that node's own slot comes round; and no wallet in this tree can
-  *produce* a burn or a transfer record — `Skidbladnir` has no signing method for either, so the
-  door exists and the hand to open it does not. See `docs/book/IDENTITY_AND_WALLET.md` §11.
-- **No lock release.** §3. The guard is built and proved; the operation is not.
+  among its eleven write methods, and `strblk wallet identity get`/`set` is the CLI. A wNFT record
+  accepted by Iris travels between peers: Kvasir carries `wnft`, `domain-burn` and `wnft-transfer`
+  records (`KVASIR_PENDING_FIELD` (`src/network/kvasir.ts:131`)), so it is announced and sealed by
+  whichever node leads next. The CLI wallet produces both the burn and the transfer:
+  `strblk wallet burn` signs a burn (`cmdBurn` (`src/cli/wallet.ts:4765`)), and `sell` with `buy`
+  signs a transfer (`cmdSell` (`src/cli/wallet.ts:4637`), `cmdBuy` (`src/cli/wallet.ts:4707`)).
+  `Skidbladnir` itself has no method for either. See `docs/book/IDENTITY_AND_WALLET.md` §11.
+- **The lock comes back on three paths, and a bare release is refused on purpose.** `strblk wallet
+  burn` refunds it, a sale releases the seller's lock when the buyer's seals, and `relinquish`
+  followed by `lapse-burn` after 30 days refunds it to the former holder. A release that keeps the
+  domain and takes the lock back is refused by `releaseLock` (`src/identity/wnft.ts:709`), because
+  an identity with no lock behind it has no sybil cost. §3.
 - **No per-block cap on identity records — but the queue and the block are bounded.** This bullet
   said `submitWnft` pushes onto an unbounded array and `produceBlock` seals all of it. It refuses
   past `MAX_PENDING_RECORDS` = 1,024 (`src/core/blockchain.ts`), and a block is bounded at
   seal by `MAX_BLOCK_BYTES` = 400,000 (`src/core/blockchain.ts`) — a bound that exists
   because a wNFT holder using only legal records inside every published limit sealed a
   729,810-byte block against a 523,235-byte frame ceiling, and every node reported a valid chain
-  while the follower stopped. What remains true is that no record KIND has a count ceiling of its
-  own the way transactions have 100. This is a block-plane property rather than an identity one,
-  but a wNFT record is the cheapest to produce.
-- **No key-rotation record.** `rotateVaultWallet` rotates the holder's *vault* wrapping key
-  with no chain transaction and nothing re-committed, which is correct and tested. Changing
-  the wallet a **domain** is bound to is a different operation and does not exist.
+  while the follower stopped. Presence records are capped at 128 a block as a block rule
+  (`MAX_PRESENCE_RECORDS_PER_BLOCK` (`src/core/hervist.ts:81`)). A producer considers at most a set
+  number of domain allocations and registrations (`IDENTITY_RECORDS_PER_BLOCK`
+  (`src/core/blockchain.ts:1374`)), of proposals (`PROPOSALS_PER_BLOCK`
+  (`src/core/blockchain.ts:1268`)), and at most 64 wNFT updates and separately 64 wNFT sales
+  (`WNFT_RECORDS_PER_BLOCK` (`src/core/blockchain.ts:1400`)) for one block it seals, leaving the rest
+  queued in order. Those are producer policy only: a block over them from another producer is still
+  valid, and for wNFT records the byte budget is the only bound a receiving node checks. This is a
+  block-plane property rather than an identity one, but a wNFT record is the cheapest to produce.
+- **Key rotation.** `rotateVaultWallet` rotates the holder's *vault* wrapping key with no chain
+  transaction and nothing re-committed, which is correct and tested. Changing the wallet a
+  **domain** is bound to is Hamskipti's key-rotation record (`KeyRotationRecord`
+  (`src/identity/hamskipti.ts:180`)): signed by both the retiring key and the new one, applied on
+  the block path (`applyKeyRotation` (`src/core/blockchain.ts:21056`)), and produced by
+  `strblk wallet rotate` (`cmdRotate` (`src/cli/wallet.ts:4159`)). A rotation to a key held
+  elsewhere runs in three steps, `rotate offer`, `rotate countersign` and `rotate submit`
+  ([CLI](CLI.md)). A hybrid post-quantum account cannot rotate through this record.
 - **No recovery.** If the wallet key is gone the seed is gone, and with it the openings and
   any ability to disclose or decrypt. The holder's independent backup is the 32-byte
   `vault.seedHex` they can write down. There is no escrow and no recovery service, because

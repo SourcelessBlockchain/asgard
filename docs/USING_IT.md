@@ -40,6 +40,11 @@ installed by hand from the download page's *Browser extension* section.
 Identity and the wallet §6.6 says
 what may frame the wallet and what the extension can ask of it.
 
+Once the wallet is open, its home screen is a dashboard: **Wallet Light** (balance and activity at a
+glance) or **Wallet Pro** (the full board). Three controls in the top bar each do one thing: *Light /
+Pro* switches the dashboard, *Widgets* arranges what it shows, and the swatch button changes the look
+of every SourceLess page. None of them closes the wallet or asks for the password again.
+
 ---
 
 ## 2. Make a wallet, and decide about the recovery phrase now

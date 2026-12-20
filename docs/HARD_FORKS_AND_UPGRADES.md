@@ -199,6 +199,48 @@ consequence, stated so it is not discovered: **a passed vote naming a version no
 halts the chain at the height it names, and there is no action that un-schedules one.** Treat a
 `schedule-rules` vote with the same care as a `halt-chain` vote.
 
+### 3.4 Scheduled on Asgard: rule version 12 at height 80,000
+
+Asgard's compiled schedule is `[3 from 0, 12 from 80,000]` (`ASGARD_RULE12_HEIGHT`, Logberg
+`chain.asgardRule12Height`, `src/core/snotra.ts`). It is a release-scheduled activation, the
+keep-genesis kind of §2.1: no vote scheduled it, and no vote may. Asgard goes from version 3 straight
+to 12 and never schedules 9 or 11. The development realm stays on 3, and Midgard III on 3 then 8.
+
+**What version 12 carries.** Version 12, `nafnvordr-stadgengill` (`src/core/logretta.ts`, record 12),
+is version 3 plus three rules, taken together at one height:
+
+- **The names rule** (versions 9 and 10, **Nafnvörðr**, `src/identity/nafnvordr.ts`): a block is
+  invalid if it books a name of 1 to 4 characters without a signed approval, which binds the chain,
+  the name, the receiving wallet, its date and its expiry (30 days at most) and books once. A wallet
+  holds one unproved booking at a time.
+- **Missed-turn suspension** (version 11): a seat that leaves ten due turns in a row unsealed is
+  skipped by the producer rotation from the next epoch anchor, until it seals again. It is not
+  ejected, not slashed and loses no balance; it stays seated and still counts in the quorum
+  denominator. A missed turn is read from sealed blocks alone, so every node and every replay
+  charges the same seats.
+- **The bounded standby leader** (**Staðgengill**): a slot whose leader is absent may be sealed by
+  its one standby, `roster[(slot × stride) mod N]` (`TyrSchedule.standbyLeaderForSlot`,
+  `src/core/tyr.ts:462`), where the stride is the first whole number at or above `0.618 N` that is
+  coprime with `N`. The standby is lawful only when its block's slot and stamp are at least 90 s
+  (the grace, Logberg `consensus.standbyLeaderGraceMs`) past its parent's; the slot's own leader stays
+  lawful throughout, and fork choice prefers the leader over its standby at one slot. The standby is
+  named by the slot number and the committed rotation alone, so every node names the same seat.
+
+**Measured** (101 seats, 50 of them dead and consecutive in rotation order, every block an idle one
+sealed a heartbeat after its parent): the worst gap between blocks was 183 s in every epoch under
+version 3, and 90 to 96 s under version 12, with a mean of 70 to 76 s. Every core accepted every
+standby block, and the replay from genesis and the restore from a snapshot equalled the live node
+byte for byte. Below the activation, the Asgard schedule sealed the same producers, block hashes and
+snapshot as the build before it.
+
+**What an operator does.** Every seat and every follower must run a build carrying this schedule
+before height 80,000 (§3.1). A node declares 12 on the wire only from the tip before the activation
+(79,999); up to tip 79,998 it declares `[2, 3]`, the set its older peers compare against. A build
+without the schedule does not stop at 80,000, because to it the schedule is still `[3 from 0]`: it
+refuses the first standby block as out of turn and forks off there. `consensusSchedule` over
+JSON-RPC answers the schedule a node holds, and `parameters` the AresLang compiler a deploy landing
+in the next block must be built with; versions 3 and 12 both pin `areslang-1.3.0`.
+
 ---
 
 ## 4. Worked example — the `permissionless-admission` rule (register version 5, designed as v4)
