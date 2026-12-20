@@ -22,7 +22,10 @@
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
-    "test:python": "node sdk/python/run-tests.mjs",
+    "sdk:js": "npm run test --workspace sdk/js",
+    "sdk:python": "node sdk/python/run-tests.mjs",
+    "sdk:conformance": "node sdk/conformance-report.mjs",
+    "test:python": "npm run sdk:python",
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "devDependencies": {
