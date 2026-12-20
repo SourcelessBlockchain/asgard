@@ -359,8 +359,8 @@ contract storage and nothing else**. Chain-wide parameters belong to the Althing
 majority of its electorate, and there are exactly **eleven** governance action kinds in `Odin`:
 `set-parameter` over an enumerated bounded registry, `admit-member`, `remove-member`, `burn-pool`,
 `halt-chain`, `rotate-attestors`, `schedule-rules`, `admit-validator`, `evict-validator`,
-`rekey-validator`, and the names rule's action that sets who approves short names (from rule
-version 9 or 10 only).
+`rekey-validator`, and the names rule's action that sets who approves short names (under the rule
+versions that carry the names rule: 9, 10 and 12).
 **None of them mints a token, credits an account or writes arbitrary state**, deliberately,
 because *"a governance system that can change anything is a governance system that can be used to
 steal."* A DAO template that presents itself as SourceLess governance is presenting authority it
@@ -480,7 +480,7 @@ still missing.
 | An aggregate argument type (array or list) | Blocks every batch operation in the catalogue: a batch transfer, a batch mint, an airdrop in one call. Every AresLang parameter is one scalar, so n movements are n signed call records, atomic individually and never together. Still true as of `areslang-1.2.0` |
 | An integer-to-string builtin | Blocks `tokenUri` derived as `baseUri + id`, so `zk13-nft.ares` stores every token's whole URI in permanent state. The builtins are `len`, `concat`, `balance` and the statement `transfer`, and none of them renders a number |
 | A signature-verify opcode | Blocks any check of the form "the issuer signed this". Hashing exists since AresLang 1.3.0: `SHA256` (0x2b) and the `sha256` builtin, in `ARES_BUILTIN_CALLS` (`runtime/compiler.ts:121`), take a string or an address and return the hex digest, so a commit-reveal is writable |
-| ~~A committed test for the nine templates added 2026-09-17~~ — **closed 2026-10-07** | `TEMPLATES` (`tests/helpers/templates.ts:45`) lists all nineteen templates, so the catalogue-wide properties reach each one, and the nine have their own suites |
+| A committed test for the nine templates added 2026-09-17 — **closed 2026-10-07** | `TEMPLATES` (`tests/helpers/templates.ts:45`) lists all nineteen templates, so the catalogue-wide properties reach each one, and the nine have their own suites |
 | A `NAMING.md` amendment for the asset standards family | `docs/NAMING.md:136` entry (3) names the *ZK13 token standard*; there are now four — fungible, NFT, multi-token, vault. Owed to the naming owner, who is the only desk that may edit that file |
 
 ---

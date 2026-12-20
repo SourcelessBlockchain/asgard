@@ -226,7 +226,7 @@ is version 3 plus three rules, taken together at one height:
   lawful throughout, and fork choice prefers the leader over its standby at one slot. The standby is
   named by the slot number and the committed rotation alone, so every node names the same seat.
 
-**Measured** (101 seats, 50 of them dead and consecutive in rotation order, every block an idle one
+**Measured** (101 seats, 50 of them offline and consecutive in rotation order, every block an idle one
 sealed a heartbeat after its parent): the worst gap between blocks was 183 s in every epoch under
 version 3, and 90 to 96 s under version 12, with a mean of 70 to 76 s. Every core accepted every
 standby block, and the replay from genesis and the restore from a snapshot equalled the live node
