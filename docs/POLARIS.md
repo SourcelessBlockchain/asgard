@@ -168,7 +168,7 @@ not read them files the same two non-bugs.
 
 *Corrected 2026-10-29. Polaris printed "an IDLE network does not advance … `produceBlock` returns null
 rather than minting an empty block" until then. The heartbeat
-(`heartbeatDue` `src/node/hestia.ts:5136`, shipped 2026-10-11) made the first half false past height 0, and `produceBlock` returns
+(`heartbeatDue` `src/node/hestia.ts:5273`, shipped 2026-10-11) made the first half false past height 0, and `produceBlock` returns
 a block; the `null` is the node's turn declining before it is called (the `return null` under `heartbeatDue`, `src/node/hestia.ts:3455`). The
 measurement below was taken before the heartbeat existed and is kept as the reading it was.*
 

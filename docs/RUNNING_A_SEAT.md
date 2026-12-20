@@ -182,10 +182,10 @@ a number somebody plans around without it being about them. *Corrected 2026-10-2
 
 | | |
 |---|---|
-| CPU, RAM and disk for a mainnet seat | Functions of mainnet's parameters and its traffic. Neither exists |
+| CPU, RAM and disk for a mainnet seat | Functions of mainnet's parameters and its traffic. Asgard's parameters are fixed by its pinned genesis and its realm record, `ASGARD` (`src/core/snotra.ts:663`), and it carries traffic. No CPU, RAM or disk figure has been measured on an outside operator's machine, so none is published |
 | Bandwidth | Same. The per-peer frame budget is in [SLNN](SLNN_PROTOCOL.md); the load is not knowable yet |
-| Expected uptime | There is no liveness penalty, so this is an operational norm rather than a protocol rule — and norms for a network with no operators are invented ones |
-| Rewards | [Tokenomics](TOKENOMICS.md) carries post-mining and emission. What a seat earns depends on genesis allocations that do not exist |
+| Expected uptime | There is no liveness penalty in force, so this is an operational norm rather than a protocol rule. Rule version 11 (`missed-turn-suspension`), scheduled in no realm on its own, skips a seat that leaves ten due turns in a row unsealed from the producer rotation until it seals again; it is not slashed, loses no balance and stays seated. Asgard takes it inside rule version 12 from height 80,000, with the bounded standby leader ([Hard forks and upgrades](HARD_FORKS_AND_UPGRADES.md)): every seat and every follower must run a build carrying that schedule before the height. An older build does not stop there; it forks off at the first standby block |
+| Rewards | [Tokenomics](TOKENOMICS.md) carries post-mining and emission; its §4 says what a seat that seals blocks earns in ARSS, by class, and from which height |
 | How many seats | **1,313** on Asgard's roll, written into its genesis on 2026-09-24 (`strblk genesis --genesis <the Asgard file>` prints `validators 1313`) |
 
 If you need these to decide, the honest answer is that the decision is not available yet.

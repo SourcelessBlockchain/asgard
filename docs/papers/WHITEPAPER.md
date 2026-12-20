@@ -911,7 +911,8 @@ decision with a stated height.
    Asgard, so quorum finality (items 1–3) would then ship as a version above 8.
 
 **Security of every link**
-5. Forward secrecy on SLNN (handshake 4.0.0) and in-session rekey; a forward-secret ratchet for STR.talk.
+5. Forward secrecy and in-session rekey on every SLNN link, as the network's nodes move to the build that
+   carries them; a forward-secret ratchet for STR.talk.
 6. Post-quantum key rotation for STR.Domains.
 7. Formal models run in CI, and an external review of the finality design.
 8. An independent attack on every trust boundary that only its author has attacked so far.
@@ -927,6 +928,26 @@ decision with a stated height.
 13. The inclusion probe run on Asgard and the single-node benchmark re-run on the current tree.
 14. A multi-host, multi-operator harness with real latency and clock skew.
 15. Dated live counters on the explorer for names, sales, rotations, messages and spaces.
+
+**Ghost: witnessed payments beside settlement**
+
+Work in progress. None of it changes a block, a state root, a validity rule or an activation height,
+and none of it runs on Asgard: every part refuses the Asgard genesis and chain id until a later step
+opens it.
+
+16. **The Ghost node (Pinnace)**, a node under one million bytes that every named wallet would carry. It
+    starts from a committed sample of the chain checked against two operators, rather than from a fold
+    of every block, follows the tip, and checks whose turn each block was.
+17. **The Ghost witness (Picket)**: for each sender and nonce, five candidate witnesses drawn from the
+    named wallets present in that epoch, a signed statement (a Writ) from each, and the next candidate after
+    10 seconds of silence. A receiver that holds Writs from three candidates, with a fourth's vouch
+    carried inside them, shows *Witnessed, not settled*; only a
+    block at depth 12 shows *Settled*. Two statements by one key for two different transfers are
+    evidence against that key.
+18. **Wallet Ghost mode**, off by default: the wallet's Send tab would ask the witnesses through the relays
+    it dials out to, checks every Writ in its own code, and labels a payment *Pending*, *Witnessed, not
+    settled*, *In block* or *Settled at depth 12*. A payment that does not pass every check goes the
+    ordinary way, and the wallet says why.
 
 ---
 

@@ -40,7 +40,8 @@ drawers. The bottom bar says who you are speaking as and whether your inbox key 
 
 ## 2. Unlocking
 
-STR.talk speaks as the STR.domain of your wallet's first account. It derives every key it needs **in
+STR.talk speaks as the STR.domain of your wallet's first account, or of the account you name on the
+opening step (§9). It derives every key it needs **in
 the tab**, from the same 24 words as your wallet, and sends none of them anywhere.
 
 The page opens on the step this browser can take. It looks for one thing first: is a wallet kept in
@@ -120,6 +121,11 @@ its STR.domain, and the page checks each one against the chain. A post that fail
 - An open room has no member list. The right column shows who has been **seen posting here**.
 - The first name to post in a room is its creator, and may hide posts in it with a signed hide list
   that the courier enforces. A room whose last post expires is forgotten, creator and hide list too.
+  The courier records the creator as the name **and the address that held it**,
+  `creatorAddressOf` (`src/messaging/thingvellir.ts:755`), and honours the hide right only while that
+  name is held by that address, or by an address it rotated its key to, so it does not pass to
+  whoever buys or re-proves the name next.
+  A room kept from before this was recorded has no hide right until it is forgotten.
 
 ### Direct messages: "end-to-end encrypted"
 
@@ -197,8 +203,13 @@ If a send fails, your text stays and the page says what is known. *"Not sent. Yo
 here."* means nothing went out. *"Delivery unknown"* means it may have arrived, for example when the
 answer never came back. The page never sends anything again by itself.
 
-Direct messages and private rooms say *"kept in this tab only"* at the top: a reload or **Lock** loses
-them.
+Where the wallet is kept in this browser, direct messages and private
+rooms say at the top that their messages are kept in this browser, sealed under your account, until
+you choose **Forget this device** (`keptNote` (`src/talk-web/ui/render.ts:142`)); a private room adds
+that its room key is kept in this tab only, and a reload or **Lock** loses it. After an unlock with the
+words alone, or once the browser refuses a write, they still say *"kept in this tab only"*
+(`KeptHistory.keepsInBrowser` (`src/talk-web/history-store.ts:305`)). The **Lock** sheet no longer
+counts a message the browser keeps (`lossOf` (`src/talk-web/ui/loss.ts:30`)).
 
 ### What is new
 
@@ -206,6 +217,15 @@ A conversation shows how many messages came since you looked, and each invitatio
 title and the **Rooms** button on a phone show the total. What arrives while the tab is hidden counts too,
 in the conversation you left open as well, and a line reading *"New since 14:32"* marks where you stopped.
 All of this is counted in the tab. Nobody is told what you have read.
+
+### The mark beside a name
+
+The first line of each run by one sender, and each name in the members column, carries a small mark: the
+name's **Pennant**. It is drawn in the tab from the name and the address the message was checked against,
+so it needs no upload and no lookup, and two holders of one name over time get two different marks. It
+never replaces the name, which is always written beside it. A line the tab could not check against an
+address has no mark. A key rotation draws a new mark for now, because nothing the tab reads says which
+address began the holder's tenure.
 
 ---
 
@@ -220,10 +240,18 @@ conversation, and Escape closes a panel. `/help` lists everything below.
 | `/msg STR.name text` | Send an end-to-end encrypted direct message |
 | `/query STR.name` | Open a direct conversation without sending anything |
 | `/part` | Leave the conversation you are in |
-| `/mute STR.name` | Hide a name **in this browser only**. Nobody else is affected and nobody is told |
+| `/mute STR.name` | Hide a name **in this browser, for this account only**, sealed with its kept messages. Nobody else is affected and nobody is told |
 | `/unmute STR.name` | Show a muted name again. `/unmute` alone lists who is muted |
 | `/private label STR.a STR.b` | Create an end-to-end encrypted private room of up to 64 members. **New private room** in the side bar does the same |
 | `/invite STR.name`, `/kick STR.name` | Change who is in the private room you are in |
+| `/me action` | Post an action, drawn as `* name action`. It is sent as an ordinary post whose text begins `/me `, so a page that does not draw actions shows the line as written. In an open room anyone can read it |
+| `/whois STR.name` | Show the name card from the chain: who holds the name, whether an inbox key is published by that holder, and whether its own public site is anchored. Three public chain reads, nothing else; it never says where a name has been seen |
+| `/list` | List the open rooms this courier holds, busiest first, and add them to the side bar |
+| `/names` | List who is in the conversation, as the member column shows it. An open room has no member list: it names who was seen posting there in this tab |
+| `/ignore STR.name`, `/unignore STR.name` | The same as `/mute` and `/unmute`. Alone, either lists who is muted |
+| `/clear` | Empty the window on screen, in this tab only. Nothing is removed from the courier or from what this browser keeps |
+| `/topic` | Show the conversation's line. Setting a topic needs room settings on the courier, so `/topic text` sends nothing |
+| `/hide STR.name` | **For the name that opened an open room on this courier only.** Hide that name's posts shown here, up to 64 at a time, on the courier: they are left out of every read from now on. **Hide post** on a line hides one. A tab that already showed a post keeps it until it reloads. Everybody else is told who opened the room and why they cannot. The right belongs to the first name to post in the room on this courier, and only while the address that opened the room still holds that name: a buyer of the name is refused, and so is the seller once the name is sold. To stop seeing a name in your own browser, use `/ignore` |
 | `/help` | List the commands |
 
 ---
@@ -306,11 +334,48 @@ the old one, is the next phase of STR.talk.
 
 ## 9. Honest limits
 
-- **No forward secrecy yet.** §8. The chain cannot tell a fresh key from the old one sealed again, so a creator who chose to reuse the
-  old key could let a removed member keep reading. This page's own code always makes a fresh key. Removal is a property of an honest creator, not something the chain enforces.
-- **Messages live in the tab.** Once your tab has shown a message, the courier forgets it at the tab's
-  next look, a few seconds later, and after that a reload or a closed tab loses it. One read in the last
-  seconds before that may come once more. There is no history across devices, and no second device.
+- **No forward secrecy yet.** §8. The ratchet is not built.
+- **Removal holds for an honest room creator.** A new key is made and sealed by the room's creator.
+  The chain cannot tell a fresh key from the old one sealed again, so a creator who chose to reuse the
+  old key could let a removed member keep reading. This page's own code always makes a fresh key.
+  Removal is a property of an honest creator, not something the chain enforces.
+- **A private room's membership is held by name, and the name can change hands.** Members are
+  STR.domains on chain, so whoever holds a member's name next is that member to the courier: they may
+  fetch the room's sealed posts and post at the current epoch, as
+  `mayRead` (`src/messaging/occultation.ts:1813`) answers by name. They cannot open what was sealed before, because each epoch
+  key was sealed to the inbox key the previous holder published. But the next membership change seals
+  a fresh key to the inbox key the name holds THEN, which is the new holder's, and from that epoch on
+  they read the room. Ending a membership when its name changes hands needs a chain rule, not a
+  courier check, so a room's creator who learns that a member's name has changed hands removes that
+  member before making any other change.
+- **Messages are kept in this browser, sealed, and on no other device.** The courier forgets a message
+  once your tab has taken it, and the tab keeps the direct messages, private-room posts and notices it
+  opened in this browser, so a reload shows them again: `KeptHistory` (`src/talk-web/history-store.ts:198`).
+  They are sealed with AES-256-GCM under a key derived from your account's own key, in a slot whose
+  name is derived the same way, so the browser's files hold ciphertext only. At most 200 messages per
+  conversation and 1,000 in all are kept, the oldest going first. Open-room posts are not kept: the
+  courier holds those for every reader. *Forget this device*, at the top of the chat, removes every
+  account's kept messages and the mute list from this browser (two clicks, because it cannot be
+  undone): `forgetKeptHistory` (`src/talk-web/history-store.ts:141`). An unlock with the 24 words alone
+  keeps nothing here, as it promised. Anyone who opens your wallet in this browser can read what is
+  kept, exactly as they could use the wallet. One read in the last seconds before the courier forgets
+  may come once more. **There is no history across devices, and no second device:** that needs
+  delivery to each device, which is a change of format.
+  The mute list is kept the same way, sealed inside each account's slot, so one account's mutes say
+  nothing to another and an unlock with the 24 words alone writes none; the list an earlier version
+  kept in the clear is moved into the first sealed unlock and then removed:
+  `WebTalkSession.openKept` (`src/talk-web/session.ts:448`). *Forget this device* also unregisters the
+  notification worker, `TalkNotifier.disable` (`src/talk-web/ui/notify.ts:88`), and another tab open on
+  the same account stops writing once the slot is gone, so it cannot put back what was forgotten:
+  `KeptHistory.forgottenElsewhere` (`src/talk-web/history-store.ts:318`). It is removal from the
+  browser's storage, not a secure erasure: the browser's own files may hold the old bytes until the
+  browser reuses them. A slot that is there and does not open is never written over; the page says so,
+  and keeps that visit in the tab only: `KeptHistory.unopened` (`src/talk-web/history-store.ts:245`).
+  Two limits stay. **The slot is one sealed whole**, so whoever can write this browser's storage can
+  put back an older copy of it, an older history or an older mute list, and the page cannot tell it
+  from the newest. **What is on disk says something**: that STR.talk is used in this browser, how many
+  accounts keep a slot, roughly how much each holds, from its size, and when it was last written;
+  never who, or what.
 - **One tab per browser, not per person.** The page keeps two tabs of one browser from taking each
   other's messages. It cannot see another browser, another profile or another device. Open under one
   name in two of those, each message reaches only one of them.
@@ -322,10 +387,17 @@ the old one, is the next phase of STR.talk.
   holder. When they differ, or the second node does not answer within 8 seconds, nothing is sealed
   and nothing is sent, and the page says which name it was and why. An answer both agree on is
   remembered for that name and key until the tab locks, so a conversation does not ask twice for every
-  message. What is still the courier's word alone: who is in a room, a room's epoch, who held a name
+  message. What is still the courier's word alone: who held a name
   when a message you receive was written, and the parcels and posts themselves (each of those is
-  checked against its signature, as above, but not against a second node). And the two nodes are run
+  checked against its signature, as above, but not against a second node). Who is in a private room
+  and its epoch are asked of the second node too, every time before a
+  message is sealed to the room and before its members are changed, and nothing is sealed when the
+  two differ: `SecondDoor.confirmRoom` (`src/talk-web/second-door.ts:196`). A room's answer is never
+  remembered, because an epoch moves at every change of members. And the two nodes are run
   by the same operator today: this stops one node that lies, not an operator who makes both lie.
+  The page the wallet serves always names its second node, the public door unless it is told another: `talkPageHtml` (`src/talk-web/ui/page.ts:30`). A session made without one checks
+  nothing beyond the courier, and the page then says *not cross-checked* beside a direct message or
+  a private room: `WebTalkSession.crossChecked` (`src/talk-web/session.ts:343`).
 - **The code has not been externally audited.** It is tested in this repository, including tests that
   open with the page's code what the node's code sealed, and the other way round. Neither it nor the post-quantum
   library it uses has had an independent review.
@@ -334,9 +406,17 @@ the old one, is the next phase of STR.talk.
   to pin it. That is true of any messenger served as a web page, and it is one reason the
   command-line `strblk talk` exists beside the page.
 - **The social graph of private rooms is public.** §6.
-- **One account only.** The page speaks for the first account of your 24 words.
-- **Not a scale system yet.** There are no push notifications, the page polls every few seconds, and
-  the courier's rate limits are set per address and per name rather than tuned by measurement.
+- **Any account of your 24 words, one at a time.** The opening step has an *Account* field, 0 by default, the
+  first account as before. Any other number opens the account the wallet derives at that number, with
+  its own name, its own inbox key and its own kept messages, none shared with another account:
+  `WebTalkSession.unlock` (`src/talk-web/session.ts:237`). Each account needs its own proved STR.domain.
+- **Not a scale system yet.** There is no push service, of any vendor, and the page polls every few
+  seconds. There is a local notification: once you click *Notify me* and your browser
+  allows it, a poll that brings a message while the tab is out of sight shows one notification, which
+  names nobody and quotes nothing, through a service worker that has no network handler at all:
+  `TalkNotifier` (`src/talk-web/ui/notify.ts:56`) and `TALK_SW_SOURCE` (`src/talk-web/ui/talk-sw.ts:17`).
+  Nothing is asked or registered before that click, and nothing reaches you while the tab is closed.
+  And the courier's rate limits are set per address and per name rather than tuned by measurement.
 
 ---
 

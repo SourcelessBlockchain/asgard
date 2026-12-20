@@ -191,7 +191,7 @@ can never be credited again** — see key rotation in §8.
 
 **An idle chain seals an empty block about once a minute.** With nothing held anywhere, the slot's
 leader seals a **heartbeat** — a block that carries no record — once the head is 60 seconds old
-(`heartbeatDue` `src/node/hestia.ts:5136`), so an idle chain is not indistinguishable from a broken one.
+(`heartbeatDue` `src/node/hestia.ts:5273`), so an idle chain is not indistinguishable from a broken one.
 It is a floor and not a cadence: only a reachable leader can seal, so the gap is often longer.
 Measured on Asgard on 2026-10-29 over 506 blocks (heights 16609 to 17114, read with `blockByHeight`):
 505 were heartbeats, and the gap had a median of 64 s and a maximum of 1,390 s. *This paragraph said
@@ -210,10 +210,10 @@ that must validate completely before anything is swapped in. A reorg that half-a
 the fork it was meant to heal.
 
 **The `final` status is a depth, and since 2026-10-10 it is not a promise that the block cannot be
-reorganised** (`finalityStatus` `src/core/blockchain.ts:16105`). The line that actually refuses a reorganisation is
+reorganised** (`src/core/blockchain.ts:16932`). The line that actually refuses a reorganisation is
 a second one, the **irreversible line**, and it rises only at a height where the node measured a
 quorum of **Valkyrie** attestations — a seated validator's signed judgement that a block is good
-(`irreversibleHeight` `src/core/blockchain.ts:14613`; fork choice reads it as `irreversible` `src/core/skuld.ts:1509`). Live `getStatus` on 2026-10-29 at height 17109
+(`irreversibleHeight` `src/core/blockchain.ts:15405`; fork choice reads it as `irreversible` `src/core/skuld.ts:1509`). Live `getStatus` on 2026-10-29 at height 17109
 answered `finalityBacking: { depthLine: 17098, irreversibleLine: -1, backed: false }`. **Read
 `finalityBacking.backed` before treating a payment as irreversible.** At the gaps measured above, the
 twelve-block depth itself took a median of about **14 minutes** after the block carrying a payment
@@ -387,7 +387,6 @@ Stated here rather than left for you to discover.
   when an operator opts in with `--peer-lookup`. Hvergelmir (a faster state store) is no longer one of
   them: it backs the node's chain snapshot, opt-in with `SOURCELESS_HVERGELMIR=true` or
   `strblk node --hvergelmir`, and is off by default.
-- **The published site is a static front end** with no chain behind it.
 
 Each volume of the technical book states the limits of its own layer in full,
 with a file and a line for every claim.

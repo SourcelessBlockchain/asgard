@@ -130,9 +130,30 @@ Also established before any application byte:
   **both** primitives, not either. A quantum adversary recording the link today does not recover it
   later. *(This said bare ML-KEM-768 until 2026-09-13; the combiner landed and the sentence did
   not move. The version field records the change.)* `BIFROST_VERSION` is `slnn-handshake-3.0.0`.
+- **Forward secrecy, between two nodes on a build from 2026-12-13 on** (`src/network/bifrost-fs.ts`).
+  The dialer adds a throwaway hybrid ML-KEM-768 + X25519 key to the challenge and offers the
+  capability `slnn-fs-1`; the responder encapsulates to it as well as to the static key, and the
+  session key needs both secrets. The throwaway secret is held only against the challenge object
+  the dialer keeps between the two legs and is dropped when the response is verified, so a
+  recording plus the node's whole keystore does not open the session. Offered, not version-bumped:
+  a node on an earlier build ignores the two extra fields and answers with the legacy leg, and the
+  new node falls back to the legacy key. **The fallback cannot be forced.** A responder that could
+  have done forward secrecy and answers without it ends its signed response nonce with eight fixed
+  bytes (the TLS 1.3 downgrade sentinel, RFC 8446 §4.1.3), so a relay that strips the offer is
+  refused by name. A node may also `require` it, which refuses every un-upgraded peer.
 
 Replay is bounded by a 30-second challenge window, and a response is refused if it echoes a
 different nonce.
+
+**Key epochs — Máni** (`src/network/mani.ts`). A forward-secret session renews its key after 2^20
+frames, 1 GiB or ten minutes, whichever comes first, counting both directions. The dialer sends an
+offer (a fresh hybrid public key) sealed under the current key; the responder answers with the
+ciphertext, sealed under the current key, and moves; the dialer moves when it reads the answer.
+Each epoch's key is chained from the previous one and mixed with the renewal's fresh secret, so a
+key read out of one epoch opens neither the one before nor the one after. Frames of epoch 0 are
+the version-1 sealed frames every build reads; later epochs are version 2, which names the epoch in
+the authenticated header, and the counter restarts under each epoch's own key. A session with a
+peer on an earlier build never renews and never sees a version-2 frame.
 
 ## 5. Node tiers and the under-1MB claim
 
@@ -236,25 +257,38 @@ network's bandwidth:
   them
 - `sync` — the checkpoint must deserialize into a well-formed proof
 
-## 8.
+## 8. What is not built
 
-Three items listed here in the original draft have since shipped and are struck from the list:
+Seven items the original draft listed here as missing have since shipped:
 a TCP socket transport (`src/network/tcp.ts`, exercised over real sockets in
 `tests/integration/tcp.integration.test.ts`); frame sealing with the session key (`sealFrame` /
 `openFrame` in `src/network/bifrost.ts`, applied to every application frame through
-`StarwNode.deliver`); and block-range sync (`src/network/verdandi.ts`, which requests and
-streams bounded ranges of blocks, not merely head advertisements).
+`StarwNode.deliver`); block-range sync (`src/network/verdandi.ts`, which requests and
+streams bounded ranges of blocks, not merely head advertisements); and, on 2026-12-13, forward
+secrecy and rekey in the sealed link, the WebSocket transports, relayed dialling, and backpressure
+with one connection per peer. The four added on 2026-12-13, and the limits each keeps:
 
-- **WebSocket (`ws`/`wss`) and SLNN Mesh transports.** `TransportKind` names them and
-  `parseStrAddress` accepts them, but only `tcp` and `memory` have implementations; an address
-  naming one of the other three parses and then cannot be dialled.
-- **No forward secrecy in the sealed link.** The session key rests on the node's long-lived,
-  on-disk KEM keypair; there is no ephemeral key and no rekey. ~~Confidentiality also rests on
-  bare ML-KEM-768 rather than the hybrid combiner.~~ **That second clause is no longer true and is
-  struck rather than deleted: the hybrid combiner shipped, and confidentiality now rests on
-  ML-KEM-768 **and** X25519 together.** The forward-secrecy limit above is unaffected and stands —
-  a hybrid key with no ephemeral half is still a key that does not rotate. Set out in
+- **WebSocket (`ws`/`wss`) — Zephyrus** (`src/network/websocket.ts`, `src/network/websocket-frame.ts`).
+  It keeps every bound the TCP transport keeps and carries the same sealed frames. The running node
+  builds the TCP transport, and Praeco, Tessera and the named-holder list pass on `tcp` endpoints,
+  so a WebSocket endpoint is advertised once the network's nodes carry it. The dialling side has no
+  HTTP proxy support, no compression and no certificate pinning.
+- **Forward secrecy and key epochs** (§4, `src/network/bifrost-fs.ts`, `src/network/mani.ts`). It holds
+  between two nodes on a build from 2026-12-13 on; a session with a node on an earlier build falls
+  back to the legacy key, the node's long-lived on-disk KEM keypair. Erasure is by reachability, not
+  zeroing, because JavaScript cannot wipe a string; a renewal does not protect against an attacker who
+  stays inside the process; and the handshake itself is in the clear. Confidentiality rests on
+  ML-KEM-768 **and** X25519 together, through the hybrid combiner. Set out in
   `docs/book/NETWORK.md` §4.2 and §11.2 and, for the forward-secrecy cost, next to
   `deriveSessionKey` in `bifrost.ts`.
-- **No NAT traversal, no connection pooling, no backpressure** beyond rate limiting and the
-  outbound write-queue bound.
+- **Relayed dialling — Portunus** (`src/network/portunus.ts`), opt-in at both ends. A node that cannot be
+  dialled holds a reservation at a relay its operator lists, and a dialler reaches it through a byte
+  splice at that relay, with Bifrost end to end, so the relay holds no session key. A relay learns who
+  reaches whom, and when. `TransportKind` names `mesh` for this path; the running node does not yet
+  open it. NAT traversal by hole punching is not part of it.
+- **Backpressure and one connection per peer — Aeolus** (`src/network/aeolus.ts`). A peer whose outbound
+  queue is past watermarks taken from the STARW class budget is shed relay and discovery frames by
+  tier, and Verdandi declines to build a block range for it. A crossed dial keeps the connection the
+  lower node id dialled, on both ends, when both ends run this build; and the idle deadline counts
+  what arrives, not what this node writes. Shedding is per peer, not a bound on the node's outbound
+  memory across all peers, and nothing already queued is reordered.

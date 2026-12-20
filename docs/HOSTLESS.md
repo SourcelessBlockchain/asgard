@@ -219,8 +219,9 @@ disk.
 **Staying findable.** Other nodes learn who holds a public site from an announcement that you sign
 and the holder passes on. One announcement lasts thirty minutes. `site`, `put`, `resume`, `import`
 and `rotate` each send one. After that, `strblk hostless announce --space <space id> --node <holder>`
-signs a fresh one for the version the chain names now, and signs no chain record; run it again
-whenever you want the site to stay findable. With `--standing-life L` it also signs a longer
+signs a fresh one for the version the chain names now, and signs no chain record. It then stays running and signs another about every 25 minutes, until you stop it, the name lapses or the
+holder no longer holds the site; `--no-keep` signs one and exits, for a script or a scheduled job
+(*Honest limits*, below). With `--standing-life L` it also signs a longer
 standing, which a holder whose operator turned on `--standing-announce send` keeps renewing by
 itself for as long as `L`, at most 14 days. No standing is signed unless you name `L`. A holder that
 does not take standings says so, and the thirty-minute announcement is sent all the same.
@@ -460,10 +461,26 @@ it is full, it also releases versions of anybody's that the chain has not named 
 and whose later version it holds whole, oldest first. It never releases a version the chain names now,
 except that accounts holding no proved STR.domain share a quarter of it between them, oldest first out.
 
-Two limits of that, said plainly. The ten minutes are counted in the holder's memory, so a holder restarted
-more often than that never releases another account's version. And on a chain branch that later loses, a
-version can look replaced when it is the one that stays: if its account published a later version there and
-the holder has it whole, the earlier one may be released. Publish again if that happens to you.
+Two rules of that, said plainly. The ten minutes are written beside the held pieces and taken back at the next start
+(`loadAerogelClock` (`src/hostless/aerogel-clock.ts:60`),
+`RocheStore.restoreClock` (`src/network/roche.ts:1008`)), so a holder restarted every five minutes still releases one after ten minutes in all. Only watched time counts: the time
+the holder was down is not added, an age is never taken back larger than the time since the moment written
+beside it, a moment that is missing or later than now starts the clock again, and on a node that sees its
+chain the age is also cut to the time since the block it marked was produced
+(`restoredCredit` (`src/network/roche-clock.ts:127`)). The age is also cut to the time from the moment written
+to the file's last modification, a file modified after now is not believed, and a holder that cannot see its
+chain takes back at most nine of the ten minutes, so it watches the version go unnamed itself before it
+releases it. The file's trust boundary is the data directory: whoever can write there can delete the held
+pieces outright, so these rules keep a stale or careless file from releasing a version early, not the
+directory's own writer. And another account's version is released only once the head the holder saw when the later version was first anchored is
+at or below the chain's settled line and still on its chain
+(`replacementSettled` (`src/network/roche.ts:974`)); a later version on a branch that loses leaves the earlier one held. The
+settled line is a depth line, the head less the confirmations the node waits for. It is not a promise, and it
+carries that line's known limit: a branch fork choice ranks higher can still replace blocks below it, which
+a node reports as the `competing-branch-won` fault. A version released after such a
+branch is gone from that holder. What is left:
+your own next version still releases your earlier one at once, settled or not, so after a lost branch publish
+again.
 
 ---
 
@@ -633,14 +650,34 @@ peers that it holds it, so a holder's operator is identifiable as a host of that
   each time only where the holder says it holds that version whole and the account still holds its name;
   each announcement lasts thirty minutes, says publicly that the wallet of this account is open at that
   moment, and is not a standing. The wallet locks itself after 15 minutes without use by default, which
-  stops it, so the first announcement is usually the only one. Otherwise nothing announces a site for you:
-  run `announce` again, or name a standing life.
+  stops it, so the first announcement is usually the only one. At a command line, `space announce` renews
+  by default (`keepRound` (`src/cli/space-keep.ts:105`), `keepFindable` (`src/cli/space-keep.ts:150`)). After its first
+  announcement it stays running and announces again about every 25 minutes, each wait drawn afresh up to
+  2 minutes either side so renewers started together do not renew in lockstep, and the latest still well
+  inside the thirty-minute life (`keepDelayMs` (`src/cli/space-keep.ts:47`)). It stops when the name
+  lapses, when the holder answers that it holds nothing of the space any more, or on Ctrl-C. `--no-keep`
+  announces once and exits, which is what a script or a scheduled job should pass; `--keep` is still read
+  and means the default (`announceKeeps` (`src/cli/space-keep.ts:57`)). Each renewal still says publicly
+  that the account is online at that moment. **It runs where the creator's key is, not in the holder:** a
+  beacon is the creator's signature, and a holder node cannot mint one, so a holder still renews nothing
+  for you unless its operator turned on standings (§5). Otherwise name a standing life.
 - **The gateway reads content from its holder, and from keepers only where its operator names them.**
   Pieces can be announced to other holders, but the gateway asks the holder it is configured with first
   (and the holders named with `--holder`). A gateway given keepers (`--keeper <keeper id>@<URL>`) asks each
   of them in turn, by the version's content root, where the holders do not hold that version or are down,
-  and checks what a keeper sends exactly as it checks a holder. Another node that keeps a copy is not
-  asked. A gateway with no keepers cannot serve a site while its holder is down, and serves an earlier
+  and checks what a keeper sends exactly as it checks a holder. A
+  gateway started with `--index-holders` also asks, last, the holders the index names: it asks both its
+  nodes who announces the space (`GET /v1/holders`) and reads the version from at most four of the
+  `https:` doors they name, at routed addresses only, checking each answer as a holder's
+  (`albedoIndexSource` (`src/hostless/albedo-index-source.ts:111`)). Off unless named, because those are
+  requests to doors strangers named. Every such request is held to limits, so a door named for somebody
+  else's origin cannot turn the gateway on it: a door that fails or answers falsely is not asked again for
+  ten minutes, each door is sent at most four manifest requests at once and twelve a minute after that, at
+  most eight requests are open at once and at most 600 a minute in all, and visitors asking for one space
+  at once share one lookup and one ask of each door (`AlbedoIndexGuard` (`src/hostless/albedo-index-guard.ts:84`)).
+  With it on, every door asked sees the gateway's own address, and so learns that this gateway reads that
+  space. A gateway with neither keepers nor `--index-holders` still cannot serve
+  a site while its holder is down, and serves an earlier
   version only from a holder of this build that still holds it, or from memory.
 - **Old versions are durable where keepers retain them, and where a node holder still holds them.** That
   weakens what publishing a one-page version does to take a site down: the site's address shows the new

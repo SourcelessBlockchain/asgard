@@ -56,9 +56,9 @@ and `hashHex`.*
    35628 held **528** between them, with 531 seats running. ~~Nothing breaks, because finality is depth-based and reads no
    attestation.~~ *Corrected 2026-10-29: what this cost is now stated rather than waved past.* The
    `final` a node reports is **twelve confirmations of depth and nothing else**, and since 2026-10-10
-   it does **not** mean irreversible (`finalityStatus` `src/core/blockchain.ts:16105`). A node refuses a
+   it does **not** mean irreversible (`src/core/blockchain.ts:16932`). A node refuses a
    reorganisation only below its **irreversible line**, which rises only at a height where it measured
-   the 876-seat quorum (`irreversibleHeight` `src/core/blockchain.ts:14613`; fork choice reads it as `irreversible` `src/core/skuld.ts:1509`). Live
+   the 876-seat quorum (`irreversibleHeight` `src/core/blockchain.ts:15405`; fork choice reads it as `irreversible` `src/core/skuld.ts:1509`). Live
    `getStatus` on 2026-10-29 at height 17109 answered `finalityBacking: { depthLine: 17098,
    irreversibleLine: -1, backed: false }`, and recorded a fork at height 15882, 1181 blocks below its
    depth line, that was judged and lost. **Before treating a payment as irreversible, read
@@ -67,7 +67,7 @@ and `hashHex`.*
    between blocks is set by when work arrives.~~ *Corrected 2026-10-29: true when written, and false
    since the heartbeat shipped (commit `76a2c952`, 2026-10-11).* A node with nothing held seals an
    **empty heartbeat block** once the head is 60 s old and it leads the slot
-   (`heartbeatDue` `src/node/hestia.ts:5136`), so an idle chain advances about once a minute. Measured
+   (`heartbeatDue` `src/node/hestia.ts:5273`), so an idle chain advances about once a minute. Measured
    on 2026-10-29 over heights 16609 to 17114 (506 blocks, `blockByHeight` on `rpc.xplstr.org`): 505
    carried no record of any kind; the gap between blocks had a median of **64 s**, a minimum of 26 s and
    a maximum of **1,390 s**, the long ones being runs of slots whose leader was unreachable. So a payment
@@ -79,7 +79,7 @@ and `hashHex`.*
    enforces as a refusal, so **attestation bytes alone reach it at roughly 1,361 to 1,384 seats** — and
    the roll is 1,313. Growing the attesting set is a change to the encoding, not a configuration.
 4. **Two release gates.** Of nine, two are not met: a production node claiming no seat may hold its
-   identity key unsealed, and 13 trust boundaries are attacked only by the author of their defence
+   identity key unsealed, and 21 trust boundaries are attacked only by the author of their defence
    (`npm run boundaries` names them). **Launch was a decision taken over them, not a pass.** There is also **no HSM path** and **no
    third-party external audit.**
 

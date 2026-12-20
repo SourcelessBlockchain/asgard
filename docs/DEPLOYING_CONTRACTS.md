@@ -323,7 +323,7 @@ In order of likelihood:
 
 1. **The block has not been sealed yet.** A record is sealed by the node you sent it to, when that
    node's slot comes round. A moving height is not proof that it was: an idle chain seals an
-   **empty heartbeat block** about once a minute (`heartbeatDue` `src/node/hestia.ts:5136`), so check the block your
+   **empty heartbeat block** about once a minute (`heartbeatDue` `src/node/hestia.ts:5273`), so check the block your
    record should be in, not only the height. *Until 2026-10-29 this said a node "does not seal empty
    blocks", which stopped being true on 2026-10-11.*
 2. **The authorization signed the wrong bytes.** `contractAddress` (§6), or a stale nonce, or a
@@ -358,10 +358,20 @@ curl -s $RPC -X POST -H 'content-type: application/json'   -d '{"jsonrpc":"2.0",
 
 ## 8. What is not here
 
-- **There is no `strblk compile`.** You cannot see bytecode, an ABI, or a syntax error without
-  deploying. The compiler is reachable from code (`compileAresContract`), not from the CLI.
-- **There is no `wallet read` or `wallet view`.** After calling, you leave the CLI for XPlorer or
-  raw JSON-RPC to see what happened. `simulateCall` is the closest thing to a read verb.
+- **Compiling is `deploy --dry-run`; there is no `strblk compile`.** `strblk wallet deploy
+  <file.ares> --dry-run` compiles with no key and sends nothing, so a syntax error surfaces there. It
+  prints the bytecode digest and the derived address; its `--json` carries the bytecode and the ABI as
+  the compiler returns it, and the human report lists that ABI, a row per function (parameter types,
+  return type, mutability) and per event (`printDryRunAbi` (`src/cli/daedalus.ts:131`)). Over
+  JSON-RPC, `simulateDeploy` runs a deployment against current state and commits nothing.
+- **An Ar3SLang contract deploys as AresLang.** `strblk wallet deploy <file.ar3s> --arg … --dry-run`
+  binds the constructor values into the source, lowers it to AresLang on the same machine and then
+  digests it like any `.ares` file; see [Ar3SLang](AR3SLANG.md) §9.
+- **The read verbs live under `strblk contract`, not `strblk wallet`**, because they need no key.
+  `strblk contract view <address>` prints a contract's ABI, storage and event feed, and
+  `strblk contract simulate <address> <fn>` runs a function without committing anything
+  (`cmdContract` (`src/cli/strblk.ts:1385`)). Over JSON-RPC, `contractInfo` answers a deployed
+  contract's header and `contractReceipts` what each sealed deploy or call did.
 - **Gas is bounded per record and per block**, and nothing lets you choose a gas price, because
   there is no fee market — see [How it works §4](HOW_IT_WORKS.md#4-there-are-no-transaction-fees).
 

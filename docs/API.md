@@ -155,7 +155,7 @@ is no sign-up.
 | `/v1/address/{address}/nonce` | the settled nonce, the next nonce a signature must carry, and how many are in flight |
 | `/v1/address/{address}/history` | transfers touching an address, newest first; ?depth bounds the scan and reachedGenesis says whether it covered the whole chain |
 | `/v1/address/{address}/domain` | the proved STR.domain an address holds, or null |
-| `/v1/domain/{name}` | the whole standing of a name: available, booked, held, in burn cooldown. A string that is not an STR.domain is answered 200 with standing invalid and the reason, because this is the route a typed search asks |
+| `/v1/domain/{name}` | the whole standing of a name: available, booked, held, in burn cooldown, and `booking`: whether it is self-service (a name of 1 to 4 characters needs approval before it is booked). A string that is not an STR.domain is answered 200 with standing invalid and the reason, because this is the route a typed search asks |
 | `/v1/domain/{name}/holder` | who holds an STR.domain, allocated or proved, or null. 400 for a name that is not an STR.domain |
 | `/v1/wnft/{id}` | a wNFT as the chain holds it: entries, versions, slaves and the lock. 404 when unknown |
 | `/v1/contract/{address}` | the callable ABI of a deployed contract. 404 when no contract is deployed there; 400 for an address that is not one |

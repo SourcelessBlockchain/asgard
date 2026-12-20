@@ -32,6 +32,12 @@ carries it**, and its entry states the warning the name is for — a template is
 being read closely, so each ships with the adversarial test that proves its guard is
 load-bearing.
 
+**Ergane, beside this catalogue and not inside it.** XPlorer also lists Ergane, the Ar3SLang
+contract catalogue of 310 contracts in 13 families, at `/contracts/ergane`, linked from the
+template page in one row. None of its contracts is a Daedalus template: an Ergane contract is
+lowered from Ar3SLang into AresLang and carries figures measured once on a local test chain, where
+a template here is pinned against a published vector. See [Ar3SLang](AR3SLANG.md) §10.
+
 ---
 
 ## 1. What was verified, and when
@@ -349,15 +355,18 @@ a template implying otherwise is claiming something the chain does not implement
 **Purpose.** Collective control over a pot of value.
 
 **Why in flight rather than Today.** It needs all of: custody of native value (§2, blocked),
-proposal state (Today), voting (Today), and execution of an arbitrary action (no call opcode).
+proposal state (Today), voting (Today), and execution of an arbitrary action (no cross-contract
+call: `CALL`, in `OPCODES` (`runtime/bytecode.ts:102`) since AresLang 1.3.0, reaches only functions
+inside the same contract).
 Three of four is not a template.
 
 **What it must never claim, and this is the important part.** A DAO treasury governs **its own
 contract storage and nothing else**. Chain-wide parameters belong to the Althing, at a strict
-majority of its electorate, and there are exactly **ten** governance action kinds in `Odin`:
+majority of its electorate, and there are exactly **eleven** governance action kinds in `Odin`:
 `set-parameter` over an enumerated bounded registry, `admit-member`, `remove-member`, `burn-pool`,
-`halt-chain`, `rotate-attestors`, `schedule-rules`, `admit-validator`, `evict-validator` and
-`rekey-validator`.
+`halt-chain`, `rotate-attestors`, `schedule-rules`, `admit-validator`, `evict-validator`,
+`rekey-validator`, and the names rule's action that sets who approves short names (under the rule
+versions that carry the names rule: 9, 10 and 12).
 **None of them mints a token, credits an account or writes arbitrary state**, deliberately,
 because *"a governance system that can change anything is a governance system that can be used to
 steal."* A DAO template that presents itself as SourceLess governance is presenting authority it
@@ -469,15 +478,15 @@ still missing.
 |---|---|
 | ~~Every template in this catalogue~~ **Built.** Seven `.ares` files in `templates/`, each with an adversarial test: `template-zk13-token` (20), `template-dao-treasury` (19), `template-staking` (18), `template-catalogue` (15), `template-escrow` (12), `template-multisig` (11), `template-nft` (11), `template-vesting` (9) — 115 tests, deployed on a real chain | This row said "this is a specification". The status line at the top of this document says otherwise and has since it was rewritten; the row was the half that was not updated |
 | ~~Funding a contract with native STR (§2)~~ **Built.** `LedgerManager.validate` admits a recipient in the deployed set — `contracts.has(tx.to)`, membership of state in the root (`src/core/ledger-manager.ts:443`) | This row contradicted §2 of this same document, whose heading is "The blocker that gated half this catalogue, and is gone", and the errata entry below that says §4.3 vesting, §4.4 escrow, §4.5 multisig custody and §4.7 DAO treasury are all shipped and adversarially tested holding **native STR** |
-| A cross-contract call opcode | Blocks a general multisig and a DAO that executes anything outside itself. Still true: `AresOp` has no `CALL` (`runtime/bytecode.ts`), and the gas table prices none |
+| A cross-contract call opcode | Blocks a general multisig and a DAO that executes anything outside itself. `CALL` (AresLang 1.3.0, `OPCODES` (`runtime/bytecode.ts:102`)) reaches only functions inside the same contract, `AresHost` (`runtime/vm.ts:50`) has no method that reaches another one, and the gas table prices no cross-contract call |
 | A domain accessor on `AresHost` | Blocks the domain binding in §4.2 and the receive-side rule in the token standard. Still true: `isProvedDomain` / `domainOf` exist on no host interface, and `ZK13_TOKEN_STANDARD.md` §8 still carries the row |
 | ~~Address well-formedness in `validateArgs`~~ **Built.** The `address` branch checksum-validates before the first opcode (`src/core/contract-state.ts:1642`), and `Nidavellir.transfer` re-checks at the moment value moves, because an address can also arrive from storage | This row said every template must guard `require(to != "")` itself. It need not; see the errata below and [`ARESLANG_STDLIB.md`](ARESLANG_STDLIB.md) §5.6 |
 | ~~A caller-side STR.domain gate on contract calls~~ **Built.** `contractCallerGate` (`src/core/blockchain.ts`) refuses any deploy or call whose actor is not proved, enforced on submit, produce and accept | This row said an address with no domain can deploy and call contracts today. It cannot; `ZK13_TOKEN_STANDARD.md` §8 recorded the same closure and this table did not |
 | ~~A `NAMING.md` entry for **Daedalus**~~ **Written.** `docs/NAMING.md:77` | Owed to the naming owner, and paid |
 | An aggregate argument type (array or list) | Blocks every batch operation in the catalogue: a batch transfer, a batch mint, an airdrop in one call. Every AresLang parameter is one scalar, so n movements are n signed call records, atomic individually and never together. Still true as of `areslang-1.2.0` |
 | An integer-to-string builtin | Blocks `tokenUri` derived as `baseUri + id`, so `zk13-nft.ares` stores every token's whole URI in permanent state. The builtins are `len`, `concat`, `balance` and the statement `transfer`, and none of them renders a number |
-| A hashing opcode | Blocks a Merkle allowlist, a commit-reveal, and any check of the form "the issuer signed this". `allowlist-token.ares` therefore stores the list one address at a time |
-| A committed test for the nine templates added 2026-09-17 | They are not in `TEMPLATES` in `tests/helpers/templates.ts`, so neither their own suites nor the catalogue-wide properties exist for them. **Two handoffs**, and the reason the status block at the top calls their evidence a weaker tier |
+| A signature-verify opcode | Blocks any check of the form "the issuer signed this". Hashing exists since AresLang 1.3.0: `SHA256` (0x2b) and the `sha256` builtin, in `ARES_BUILTIN_CALLS` (`runtime/compiler.ts:121`), take a string or an address and return the hex digest, so a commit-reveal is writable |
+| A committed test for the nine templates added 2026-09-17 — **closed 2026-10-07** | `TEMPLATES` (`tests/helpers/templates.ts:45`) lists all nineteen templates, so the catalogue-wide properties reach each one, and the nine have their own suites |
 | A `NAMING.md` amendment for the asset standards family | `docs/NAMING.md:136` entry (3) names the *ZK13 token standard*; there are now four — fungible, NFT, multi-token, vault. Owed to the naming owner, who is the only desk that may edit that file |
 
 ---
@@ -614,9 +623,11 @@ Recorded here because each one blocks a specific, obvious thing a user will try.
    batch operation anywhere in the catalogue and cannot be one. A user who wants to pay 200
    people sends 200 records. Added 2026-09-17 with the multi-token standard, which is where the
    absence costs the most.
-9. **No integer-to-string conversion and no hashing opcode.** The first forces every NFT to store
-   its whole metadata URI rather than deriving it from an id; the second rules out a Merkle
-   allowlist, a commit-reveal and any "the issuer signed this" check, which is why
+9. **No integer-to-string conversion and no signature verification.** The first forces every NFT to
+   store its whole metadata URI rather than deriving it from an id; the second rules out any "the
+   issuer signed this" check. Hashing exists since AresLang 1.3.0, as the `sha256` builtin in
+   `ARES_BUILTIN_CALLS` (`runtime/compiler.ts:121`), so a commit-reveal is writable; a Merkle allowlist
+   needs one proof argument per tree level, because there is no array type, and
    `allowlist-token.ares` stores its list one 220-gas write at a time.
 10. ~~**Nine of the sixteen templates have no committed test.**~~ *Closed 2026-10-07: each of the nine
     now has a suite, and `TEMPLATES` lists all nineteen. The rest of this item is the record.* `zk13-nft`, `zk13-multi-token`,
