@@ -269,12 +269,12 @@ and no gas figure and no deploy command. Six were refused:
 
 | Contract | Stage | Reason |
 |---|---|---|
-| escrow/belief-gated-escrow | lowering | a `belief` init parameter cannot be bound into the source |
-| voting/confidence-vote | lowering | the same |
-| insurance/forecast | lowering | the same |
-| insurance/expert-survey | lowering | the same |
-| vesting/height-vesting | run | step 3, `release`: the scenario expects a revert and the chain succeeded, because on the test chain every funding and payment step seals its own block, so the height has moved by the time `release` is called |
-| games/puzzle-bounty | run | step 8, `reveal`: the scenario's commitment is computed over the solver's address in the Ar3SLang simulator, which is not the solver's address on this chain, so the contract refuses the reveal as it should |
+| escrow/belief-gated-escrow | lowering | thr: a belief cannot be bound at deployment |
+| voting/confidence-vote | lowering | thr: a belief cannot be bound at deployment |
+| insurance/forecast | lowering | thr: a belief cannot be bound at deployment |
+| insurance/expert-survey | lowering | thr: a belief cannot be bound at deployment |
+| vesting/height-vesting | run | step 3 release: the scenario expects a revert, the chain succeeded |
+| games/puzzle-bounty | run | step 8 reveal: the scenario expects success, the chain reverted (the reveal does not match your commitment) |
 
 The catalogue text on these pages is Ar3SLang's own and is published as it is, marked as English
 on the German pages.
