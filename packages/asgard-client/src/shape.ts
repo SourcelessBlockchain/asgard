@@ -54,6 +54,36 @@ function bool(method: string, o: Rec, field: string): boolean {
   return v;
 }
 
+function count(method: string, o: Rec, field: string): number {
+  const v = o[field];
+  if (typeof v !== 'number' || !Number.isSafeInteger(v) || v < 0) fail(method, field, v);
+  return v;
+}
+
+function optional(method: string, o: Rec, field: string, check: (m: string, o: Rec, f: string) => unknown): void {
+  if (o[field] !== undefined) check(method, o, field);
+}
+
+/**
+ * `getStatus.finalityBacking`: the two lines are decimal strings and `-1` means "no line", `backed`
+ * is a boolean. A reorganisation is refused only below `irreversibleLine`; depth alone backs nothing.
+ */
+function checkFinalityBacking(method: string, b: Rec): void {
+  const m = `${method}.finalityBacking`;
+  decimal(m, b, 'depthLine', SIGNED_DECIMAL);
+  decimal(m, b, 'irreversibleLine', SIGNED_DECIMAL);
+  const backed = bool(m, b, 'backed');
+  // The node calls a line backed only when the irreversible line covers the depth line.
+  if (backed && (BigInt(b.depthLine as string) < 0n || BigInt(b.irreversibleLine as string) < BigInt(b.depthLine as string))) {
+    fail(m, 'backed', backed);
+  }
+  if (b.quorumCount !== undefined && b.quorumCount !== null) count(m, b, 'quorumCount');
+  optional(m, b, 'quorumThreshold', count);
+  optional(m, b, 'seats', count);
+  optional(m, b, 'retention', str);
+  optional(m, b, 'detail', str);
+}
+
 function strOrNull(method: string, o: Rec, field: string): string | null {
   const v = o[field];
   if (v !== null && typeof v !== 'string') fail(method, field, v);
@@ -69,6 +99,7 @@ export function checkStatus(value: unknown): ChainStatus {
   num(m, o, 'headProducedAtMs');
   num(m, o, 'secondsSinceHead');
   num(m, o, 'seatsOnRoll');
+  if (o.finalityBacking !== undefined) checkFinalityBacking(m, record(m, o.finalityBacking, 'finalityBacking'));
   return o as unknown as ChainStatus;
 }
 
@@ -124,6 +155,15 @@ export function checkTransaction(value: unknown): TxStatus {
   bool(m, o, 'settledForGood');
   str(m, o, 'render');
   if (o.height !== undefined) decimal(m, o, 'height');
+  // The fields a value decision reads are held to their types when present: a `"false"` string
+  // must not pass a truthiness test as true, and a depth must be a count.
+  if (o.safeForValue !== undefined) bool(m, o, 'safeForValue');
+  // The node sets safeForValue only on an answer that is also settledForGood.
+  if (o.safeForValue === true && o.settledForGood !== true) fail(m, 'safeForValue', o.safeForValue);
+  if (o.contested !== undefined) bool(m, o, 'contested');
+  if (o.valueDepth !== undefined) count(m, o, 'valueDepth');
+  if (o.finalityBasis !== undefined) str(m, o, 'finalityBasis');
+  if (o.blockHashHex !== undefined) str(m, o, 'blockHashHex');
   return o as unknown as TxStatus;
 }
 
