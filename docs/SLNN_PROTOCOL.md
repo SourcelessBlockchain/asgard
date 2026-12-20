@@ -257,7 +257,7 @@ network's bandwidth:
   them
 - `sync` — the checkpoint must deserialize into a well-formed proof
 
-## 8.
+## 8. What is not built
 
 Seven items the original draft listed here as missing have since shipped:
 a TCP socket transport (`src/network/tcp.ts`, exercised over real sockets in

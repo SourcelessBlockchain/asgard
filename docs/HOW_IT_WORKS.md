@@ -210,7 +210,7 @@ that must validate completely before anything is swapped in. A reorg that half-a
 the fork it was meant to heal.
 
 **The `final` status is a depth, and since 2026-10-10 it is not a promise that the block cannot be
-reorganised** (`finalityStatus` `src/core/blockchain.ts:16932`). The line that actually refuses a reorganisation is
+reorganised** (`src/core/blockchain.ts:16932`). The line that actually refuses a reorganisation is
 a second one, the **irreversible line**, and it rises only at a height where the node measured a
 quorum of **Valkyrie** attestations — a seated validator's signed judgement that a block is good
 (`irreversibleHeight` `src/core/blockchain.ts:15405`; fork choice reads it as `irreversible` `src/core/skuld.ts:1509`). Live `getStatus` on 2026-10-29 at height 17109

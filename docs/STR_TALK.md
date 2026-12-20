@@ -334,8 +334,11 @@ the old one, is the next phase of STR.talk.
 
 ## 9. Honest limits
 
-- **No forward secrecy yet.** §8. The chain cannot tell a fresh key from the old one sealed again, so a creator who chose to reuse the
-  old key could let a removed member keep reading. This page's own code always makes a fresh key. Removal is a property of an honest creator, not something the chain enforces.
+- **No forward secrecy yet.** §8. The ratchet is not built.
+- **Removal holds for an honest room creator.** A new key is made and sealed by the room's creator.
+  The chain cannot tell a fresh key from the old one sealed again, so a creator who chose to reuse the
+  old key could let a removed member keep reading. This page's own code always makes a fresh key.
+  Removal is a property of an honest creator, not something the chain enforces.
 - **A private room's membership is held by name, and the name can change hands.** Members are
   STR.domains on chain, so whoever holds a member's name next is that member to the courier: they may
   fetch the room's sealed posts and post at the current epoch, as

@@ -56,7 +56,7 @@ and `hashHex`.*
    35628 held **528** between them, with 531 seats running. ~~Nothing breaks, because finality is depth-based and reads no
    attestation.~~ *Corrected 2026-10-29: what this cost is now stated rather than waved past.* The
    `final` a node reports is **twelve confirmations of depth and nothing else**, and since 2026-10-10
-   it does **not** mean irreversible (`finalityStatus` `src/core/blockchain.ts:16932`). A node refuses a
+   it does **not** mean irreversible (`src/core/blockchain.ts:16932`). A node refuses a
    reorganisation only below its **irreversible line**, which rises only at a height where it measured
    the 876-seat quorum (`irreversibleHeight` `src/core/blockchain.ts:15405`; fork choice reads it as `irreversible` `src/core/skuld.ts:1509`). Live
    `getStatus` on 2026-10-29 at height 17109 answered `finalityBacking: { depthLine: 17098,

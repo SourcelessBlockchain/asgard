@@ -476,7 +476,7 @@ directory's own writer. And another account's version is released only once the 
 at or below the chain's settled line and still on its chain
 (`replacementSettled` (`src/network/roche.ts:974`)); a later version on a branch that loses leaves the earlier one held. The
 settled line is a depth line, the head less the confirmations the node waits for. It is not a promise, and it
-inherits that line's known limit: a branch fork choice ranks higher can still replace blocks below it, which
+carries that line's known limit: a branch fork choice ranks higher can still replace blocks below it, which
 a node reports as the `competing-branch-won` fault. A version released after such a
 branch is gone from that holder. What is left:
 your own next version still releases your earlier one at once, settled or not, so after a lost branch publish

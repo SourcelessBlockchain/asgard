@@ -935,7 +935,7 @@ Work in progress. None of it changes a block, a state root, a validity rule or a
 and none of it runs on Asgard: every part refuses the Asgard genesis and chain id until a later step
 opens it.
 
-16. **The Ghost node (Pinnace)**, a node under one million bytes that every named wallet carries. It
+16. **The Ghost node (Pinnace)**, a node under one million bytes that every named wallet would carry. It
     starts from a committed sample of the chain checked against two operators, rather than from a fold
     of every block, follows the tip, and checks whose turn each block was.
 17. **The Ghost witness (Picket)**: for each sender and nonce, five candidate witnesses drawn from the
@@ -944,7 +944,7 @@ opens it.
     carried inside them, shows *Witnessed, not settled*; only a
     block at depth 12 shows *Settled*. Two statements by one key for two different transfers are
     evidence against that key.
-18. **Wallet Ghost mode**, off by default: the wallet's Send tab asks the witnesses through the relays
+18. **Wallet Ghost mode**, off by default: the wallet's Send tab would ask the witnesses through the relays
     it dials out to, checks every Writ in its own code, and labels a payment *Pending*, *Witnessed, not
     settled*, *In block* or *Settled at depth 12*. A payment that does not pass every check goes the
     ordinary way, and the wallet says why.

@@ -570,7 +570,7 @@ Stated so nobody assumes otherwise.
   whichever node leads next. The CLI wallet produces both the burn and the transfer:
   `strblk wallet burn` signs a burn (`cmdBurn` (`src/cli/wallet.ts:4765`)), and `sell` with `buy`
   signs a transfer (`cmdSell` (`src/cli/wallet.ts:4637`), `cmdBuy` (`src/cli/wallet.ts:4707`)).
-  `Skidbladnir` itself has no method for either. See `docs/book/IDENTITY_AND_WALLET.md` §11.
+  `Skidbladnir` itself has no method for either.
 - **The lock comes back on three paths, and a bare release is refused on purpose.** `strblk wallet
   burn` refunds it, a sale releases the seller's lock when the buyer's seals, and `relinquish`
   followed by `lapse-burn` after 30 days refunds it to the former holder. A release that keeps the
